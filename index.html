@@ -276,7 +276,7 @@
         }
 
         .tap-cue.visible {
-            opacity: 0.9;
+            opacity: 0.94;
             animation: gentlePulse 2.8s ease-in-out infinite;
         }
 
@@ -284,11 +284,11 @@
 
             0%,
             100% {
-                opacity: 0.5;
+                opacity: 0.72;
             }
 
             50% {
-                opacity: 0.95;
+                opacity: 1;
             }
         }
 
@@ -719,6 +719,7 @@
             0% {
                 transform: translateY(-78%) rotate(0deg);
             }
+
             100% {
                 transform: translateY(calc(-78% - 7px)) rotate(-1.1deg);
             }
@@ -728,6 +729,7 @@
             0% {
                 transform: translateY(-78%) rotate(0deg);
             }
+
             100% {
                 transform: translateY(calc(-78% - 8px)) rotate(1.1deg);
             }
@@ -737,6 +739,7 @@
             0% {
                 transform: translateY(0) rotate(-1.2deg);
             }
+
             100% {
                 transform: translateY(-3px) rotate(1.2deg);
             }
@@ -746,6 +749,7 @@
             0% {
                 transform: translateY(0) rotate(1.2deg);
             }
+
             100% {
                 transform: translateY(-3.5px) rotate(-1.1deg);
             }
@@ -868,27 +872,23 @@
        SCENE 3A: PIKACHU NPC INTRODUCTION (RPG STYLE — PRE-GAME ONLY)
        ===================================================================== */
         #scene-npc {
-            justify-content: flex-end;
-            padding-bottom: calc(20px + var(--safe-bottom));
             cursor: pointer;
         }
 
         .npc-stage {
             width: min(92vw, 420px);
-            height: 100%;
             display: flex;
             flex-direction: column;
-            justify-content: flex-end;
+            justify-content: center;
             align-items: center;
-            gap: 14px;
+            gap: 18px;
         }
 
         .npc-character-wrap {
-            flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-end;
+            justify-content: center;
             padding-bottom: 4px;
             position: relative;
             width: 100%;
@@ -1065,6 +1065,15 @@
        ===================================================================== */
         #scene-postgame.postgame-tappable {
             cursor: pointer;
+        }
+
+        .postgame-bottom-cue {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: calc(22px + var(--safe-bottom));
+            white-space: nowrap;
+            pointer-events: none;
         }
 
         .postgame-wrap {
@@ -1530,11 +1539,16 @@
 
         .laugh-card {
             width: min(88vw, 350px);
+            min-height: 204px;
             background: var(--card-white);
             border: 1px solid var(--border-gold);
             border-radius: 18px;
-            padding: 28px 22px;
+            padding: 26px 22px;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             box-shadow: 0 18px 42px rgba(72, 58, 42, 0.1);
             transform: translateY(12px);
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1548,12 +1562,36 @@
             display: none !important;
         }
 
+        .laugh-response-text {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(1.1rem, 3.9vw, 1.22rem);
+            line-height: 1.44;
+            color: #5E5349;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2px 0 0 0;
+        }
+
+        .laugh-gift-text {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(1.26rem, 4.3vw, 1.38rem);
+            line-height: 1.38;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
         .laugh-actions {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 12px;
-            margin-top: 24px;
+            margin-top: 22px;
         }
 
         .laugh-next-wrap {
@@ -1571,7 +1609,7 @@
 
         .prediction-perspective {
             width: min(88vw, 354px);
-            height: min(56dvh, 416px);
+            height: min(58dvh, 430px);
             min-height: 315px;
             perspective: 1200px;
             cursor: pointer;
@@ -1629,12 +1667,12 @@
 
         .prediction-copy {
             font-family: var(--font-serif);
-            font-size: clamp(0.92rem, 3.5vw, 1.06rem);
-            line-height: 1.54;
+            font-size: clamp(0.88rem, 3.35vw, 1.02rem);
+            line-height: 1.48;
             color: var(--text-primary);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 9px;
         }
 
         /* =====================================================================
@@ -1844,7 +1882,7 @@
             }
         }
 
-        /* Large Open Secret Letter Presentation */
+        /* Open Secret Letter Presentation — Reusing First-Page Letter Design */
         .secret-letter-overlay {
             position: fixed;
             inset: 0;
@@ -1853,12 +1891,21 @@
             align-items: center;
             justify-content: center;
             padding: calc(20px + var(--safe-top)) 20px calc(28px + var(--safe-bottom)) 20px;
-            background: rgba(250, 247, 242, 0.74);
+            background: rgba(250, 247, 242, 0.72);
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.55s ease;
+        }
+
+        .closing-petals-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
         }
 
         .secret-letter-overlay.visible {
@@ -1868,19 +1915,17 @@
 
         .secret-letter-sheet {
             position: relative;
-            width: min(82vw, 348px);
-            background:
-                radial-gradient(circle at 18% 14%, rgba(255, 255, 255, 0.72) 0%, transparent 55%),
-                linear-gradient(164deg, #FFFEFC 0%, #FAF4E8 56%, #F0E6D3 100%);
-            border: 1px solid rgba(182, 152, 98, 0.86);
-            border-radius: 14px;
-            padding: clamp(28px, 6.5vw, 36px) clamp(22px, 5.5vw, 30px) clamp(94px, 23vw, 114px) clamp(22px, 5.5vw, 30px);
+            z-index: 3;
+            width: min(82vw, 336px);
+            background: var(--card-white);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: clamp(24px, 5.4vw, 30px) clamp(22px, 5vw, 28px) clamp(36px, 8vw, 44px);
             text-align: left;
             overflow: visible;
             box-shadow:
-                0 24px 56px rgba(68, 53, 38, 0.16),
-                0 6px 18px rgba(68, 53, 38, 0.09),
-                inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+                0 20px 50px rgba(68, 53, 38, 0.11),
+                0 4px 14px rgba(68, 53, 38, 0.06);
             opacity: 0;
             transform: translate(-18%, 24%) scale(0.46) rotate(-7deg);
             transition:
@@ -1893,40 +1938,32 @@
             transform: translate(0, 0) scale(1) rotate(0deg);
         }
 
-        /* Subtle cotton stationery inner border */
+        /* Matching inner champagne-gold hairline frame from first-page greeting card */
         .secret-letter-sheet::before {
             content: '';
             position: absolute;
-            inset: 9px;
-            border-radius: 9px;
+            inset: 8px;
+            border-radius: 12px;
             border: 1px solid rgba(184, 154, 100, 0.52);
             pointer-events: none;
             z-index: 1;
-        }
-
-        .secret-letter-paper-grain {
-            position: absolute;
-            inset: 0;
-            border-radius: 14px;
-            pointer-events: none;
-            opacity: 0.55;
-            z-index: 0;
         }
 
         .secret-letter-body {
             position: relative;
             z-index: 2;
             font-family: var(--font-serif);
-            font-size: clamp(1.06rem, 4.15vw, 1.2rem);
-            line-height: 1.58;
+            font-size: clamp(1rem, 3.85vw, 1.12rem);
+            line-height: 1.54;
             color: #322C27;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 11px;
         }
 
         .secret-letter-signoff {
-            margin-top: 6px;
+            margin-top: 4px;
+            padding-right: clamp(76px, 20vw, 96px);
             font-style: italic;
             color: #5E5247;
         }
@@ -1934,9 +1971,9 @@
         /* Intentionally imperfect peeking cat sticker extending beyond lower-right corner */
         .secret-letter-cat {
             position: absolute;
-            right: clamp(-30px, -6.5vw, -22px);
-            bottom: clamp(-30px, -6.5vw, -22px);
-            width: clamp(196px, 52vw, 242px);
+            right: clamp(-24px, -5.5vw, -16px);
+            bottom: clamp(-24px, -5.5vw, -16px);
+            width: clamp(128px, 34vw, 158px);
             height: auto;
             z-index: 4;
             pointer-events: none;
@@ -2147,26 +2184,213 @@
         }
 
         @media (max-width: 640px) {
+            :root {
+                --bg-ivory: #F5EFE4;
+                --bg-pearl: #ECE3D3;
+                --text-primary: #221E1B;
+                --text-secondary: #53483F;
+                --text-muted: #65594E;
+                --border-gold: #AC8B52;
+                --border-gold-soft: rgba(162, 131, 78, 0.80);
+                --gold-deep: #7F602D;
+                --bubble-mind: #EDE5D7;
+            }
+
+            .world-backdrop {
+                background:
+                    radial-gradient(ellipse 88% 64% at 50% 34%, rgba(250, 245, 235, 0.96) 0%, rgba(242, 234, 220, 0.98) 58%, rgba(231, 220, 203, 1) 100%);
+            }
+
+            /* Clearer typography against warm ivory on mobile displays */
+            .scene-subtitle {
+                color: #53483F;
+            }
+
+            .tap-cue {
+                color: #53483F;
+                font-weight: 600;
+            }
+
+            .eyebrow {
+                color: #7D5E2C;
+            }
+
+            [class*="text-[#8A7D70]"],
+            [class*="text-[#9A8F84]"],
+            [class*="text-[#8E8175]"] {
+                color: #5B5046 !important;
+            }
+
+            [class*="text-[#6E6359]"],
+            [class*="text-[#6B6158]"],
+            [class*="text-[#5E544C]"] {
+                color: #493F37 !important;
+            }
+
+            [class*="text-[#8D7549]"],
+            [class*="text-[#9A7F4F]"],
+            [class*="text-[#A68A56]"] {
+                color: #7A5C2B !important;
+            }
+
+            .lyric-line.past-1 {
+                opacity: 0.64;
+                color: #564B42;
+            }
+
+            .lyric-line.past-2 {
+                opacity: 0.38;
+                color: #6B5F55;
+            }
+
+            /* Crisp buttons and HUD controls */
+            .btn-ivory-gold {
+                border: 1.25px solid #A8874E;
+                color: #221E1B;
+                box-shadow: 0 5px 16px rgba(68, 53, 38, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            }
+
+            .hud-btn {
+                border: 1.2px solid rgba(162, 131, 78, 0.85);
+                color: #7B5D2B;
+                box-shadow: 0 3px 10px rgba(45, 41, 38, 0.10);
+            }
+
+            /* Opening rose branch & white rose petal definition */
+            .branch-svg {
+                filter: drop-shadow(0 4px 10px rgba(68, 53, 38, 0.10));
+            }
+
+            /* Envelopes & wax seal separation */
             .secret-env-body {
                 border-width: 1.25px;
+                border-color: rgba(154, 122, 68, 0.92);
                 box-shadow:
                     0 11px 26px rgba(68, 53, 38, 0.19),
                     0 4px 10px rgba(68, 53, 38, 0.12),
-                    inset 0 0 0 2px rgba(255, 253, 250, 0.7);
+                    inset 0 0 0 2px rgba(255, 253, 250, 0.72);
             }
 
             .envelope-body {
-                border-width: 1.2px;
+                border-width: 1.25px;
+                border-color: rgba(154, 122, 68, 0.90);
                 box-shadow:
-                    0 18px 38px rgba(68, 53, 38, 0.16),
-                    0 5px 12px rgba(68, 53, 38, 0.09),
-                    inset 0 0 0 4px rgba(255, 253, 250, 0.72);
+                    0 18px 36px rgba(68, 53, 38, 0.17),
+                    0 5px 12px rgba(68, 53, 38, 0.10),
+                    inset 0 0 0 1px rgba(255, 253, 250, 0.78);
             }
 
+            #delivered-envelope svg path[stroke*="176, 146, 94"] {
+                stroke: rgba(152, 120, 66, 0.68) !important;
+            }
+
+            #delivered-envelope .envelope-flap svg path[stroke] {
+                stroke: rgba(152, 120, 66, 0.92) !important;
+                stroke-width: 1.15;
+            }
+
+            .wax-seal {
+                filter: drop-shadow(0 2px 5px rgba(68, 53, 38, 0.24));
+            }
+
+            /* Cards, dialogue boxes, captions & inner gold borders */
             .greeting-card,
             .prediction-face,
-            .secret-letter-sheet {
-                border-width: 1.15px;
+            .secret-letter-sheet,
+            .laugh-card {
+                border-width: 1.25px;
+                border-color: #AC8B52;
+                box-shadow:
+                    0 18px 42px rgba(68, 53, 38, 0.15),
+                    0 4px 12px rgba(68, 53, 38, 0.08);
+            }
+
+            .greeting-card::before,
+            .prediction-face::before,
+            .secret-letter-sheet::before {
+                border-color: rgba(168, 136, 80, 0.72);
+            }
+
+            [class*="bg-[#CBB386]"] {
+                background-color: rgba(166, 133, 76, 0.85) !important;
+            }
+
+            .rpg-dialogue-box {
+                border: 1.5px solid #AC8B52;
+                box-shadow:
+                    0 14px 30px rgba(68, 55, 42, 0.13),
+                    inset 0 0 0 4px rgba(250, 245, 236, 0.85);
+            }
+
+            .rpg-nameplate {
+                border-color: #AC8B52;
+                color: #7B5D2B;
+            }
+
+            .postgame-caption {
+                border: 1.25px solid rgba(168, 136, 80, 0.82);
+                box-shadow: 0 10px 26px rgba(68, 53, 38, 0.11);
+            }
+
+            /* Memory cards */
+            .mem-face {
+                border-width: 1.25px;
+                border-color: #AC8B52;
+                box-shadow: 0 5px 14px rgba(68, 53, 38, 0.11);
+            }
+
+            .mem-face-back::after {
+                border-color: rgba(168, 136, 80, 0.56);
+            }
+
+            /* Door scene engravings & frame */
+            .door-frame {
+                border-color: #AC8B52;
+                box-shadow:
+                    0 18px 40px rgba(68, 53, 38, 0.15),
+                    inset 0 0 24px rgba(154, 122, 68, 0.22);
+            }
+
+            .door-leaf {
+                border: 1.25px solid rgba(168, 136, 80, 0.85);
+            }
+
+            .door-leaf svg path[stroke="#CBB386"] {
+                stroke: #AE8E55 !important;
+                opacity: 0.9 !important;
+            }
+
+            .door-leaf svg path[stroke="#D6C29C"],
+            .door-leaf svg rect[stroke="#D6C29C"] {
+                stroke: #B59763 !important;
+            }
+
+            .door-leaf svg rect[stroke="#DFCDAE"] {
+                stroke: #C2A676 !important;
+            }
+
+            /* Me vs My Mind bubbles */
+            .chat-bubble {
+                color: #221E1B;
+                box-shadow: 0 4px 12px rgba(68, 53, 38, 0.10);
+            }
+
+            .chat-bubbles-node.speaker-me .chat-bubble {
+                border: 1.2px solid rgba(170, 138, 82, 0.76);
+            }
+
+            .chat-bubbles-node.speaker-mind .chat-bubble {
+                border: 1.2px solid rgba(154, 124, 72, 0.58);
+            }
+
+            .chat-speaker-label {
+                color: #7D5E2C;
+            }
+
+            /* Modal frosted overlays */
+            .laugh-overlay,
+            .secret-letter-overlay {
+                background: rgba(244, 237, 224, 0.78);
             }
         }
 
@@ -2710,7 +2934,8 @@
                             <svg viewBox="0 0 240 160" width="100%" height="100%"
                                 style="position:absolute;inset:0;border-radius:6px;overflow:hidden;" aria-hidden="true">
                                 <defs>
-                                    <pattern id="deliveredPaperTex" width="12" height="12" patternUnits="userSpaceOnUse">
+                                    <pattern id="deliveredPaperTex" width="12" height="12"
+                                        patternUnits="userSpaceOnUse">
                                         <circle cx="2.5" cy="3.5" r="0.45" fill="#6E5A44" fill-opacity="0.04" />
                                         <circle cx="8.5" cy="9" r="0.4" fill="#FFFDF8" fill-opacity="0.22" />
                                         <path d="M 0,6 L 12,6 M 6,0 L 6,12" stroke="#8C775B" stroke-width="0.18"
@@ -2760,7 +2985,8 @@
 
                                 <!-- Soft subtle paper shadow directly beneath the triangular closing flap -->
                                 <path class="envelope-flap-shadow" d="M 3,3 L 114,89 Q 120,94 126,89 L 237,3"
-                                    fill="none" stroke="rgba(72, 56, 38, 0.10)" stroke-width="2.6" stroke-linecap="round" />
+                                    fill="none" stroke="rgba(72, 56, 38, 0.10)" stroke-width="2.6"
+                                    stroke-linecap="round" />
                             </svg>
 
                             <!-- Traditional Triangular Top Closing Flap -->
@@ -3515,8 +3741,8 @@
                                 transform="translate(0,2)" />
                             <ellipse cx="0" cy="-6" rx="8.5" ry="6.2" fill="#FFFDF9" stroke="#CBB99C"
                                 stroke-width="0.82" />
-                            <ellipse cx="7" cy="-1" rx="8.5" ry="6.2" fill="#FAF3E7" stroke="#CBB99C" stroke-width="0.82"
-                                transform="rotate(52)" />
+                            <ellipse cx="7" cy="-1" rx="8.5" ry="6.2" fill="#FAF3E7" stroke="#CBB99C"
+                                stroke-width="0.82" transform="rotate(52)" />
                             <ellipse cx="4" cy="6" rx="8.5" ry="6.2" fill="#F3E9D8" stroke="#CBB99C" stroke-width="0.82"
                                 transform="rotate(120)" />
                             <ellipse cx="-6" cy="5" rx="8.5" ry="6.2" fill="#FAF3E7" stroke="#CBB99C"
@@ -3726,8 +3952,9 @@
                 aria-label="Continue reaction">
                 <div id="postgame-pikachu-mount" class="postgame-pika"></div>
                 <div id="postgame-caption" class="postgame-caption"></div>
-                <p id="postgame-tap-cue" class="tap-cue visible">Tap to continue</p>
             </div>
+
+            <p id="postgame-tap-cue" class="tap-cue postgame-bottom-cue visible">Tap anywhere to continue</p>
 
             <!-- Golden Key Collection Stage -->
             <div id="key-reveal-stage" class="key-reveal-stage">
@@ -3859,14 +4086,13 @@
                     <h3 id="laugh-question" class="font-serif-editorial text-[1.6rem] leading-snug text-[#2D2926]">
                         Did that make you laugh?
                     </h3>
-                    <p id="laugh-response"
-                        class="font-serif-editorial italic text-[1.08rem] text-[#6E6359] mt-3 min-h-[28px] hidden"></p>
-                    <p id="laugh-gift-message"
-                        class="font-serif-editorial italic text-[1.35rem] leading-snug text-[#2D2926] hidden"></p>
+                    <p id="laugh-response" class="laugh-response-text hidden"></p>
+                    <p id="laugh-gift-message" class="laugh-gift-text hidden"></p>
 
                     <div id="laugh-buttons-initial" class="laugh-actions">
-                        <button id="btn-laugh-yes" type="button" class="btn-ivory-gold px-7 py-2.5 text-[1rem]">YES</button>
-                        <button id="btn-laugh-no" type="button" class="btn-ivory-gold px-7 py-2.5 text-[1rem] opacity-85">NO</button>
+                        <button id="btn-laugh-yes" type="button"
+                            class="btn-ivory-gold px-7 py-2.5 text-[1rem]">YES</button>
+                        <button id="btn-laugh-no" type="button" class="btn-ivory-gold px-7 py-2.5 text-[1rem]">NO</button>
                     </div>
 
                     <div id="laugh-buttons-next" class="laugh-next-wrap hidden">
@@ -3883,8 +4109,7 @@
          =================================================================== -->
         <section id="scene-prediction" class="scene" aria-label="Birthday Prediction">
             <div class="text-center">
-                <h2 class="scene-title">One last little surprise...</h2>
-                <p class="scene-subtitle mt-0.5">"Your birthday prediction is waiting."</p>
+                <h2 class="scene-title">A prediction made by me...</h2>
             </div>
 
             <div id="prediction-perspective" class="prediction-perspective" role="button" tabindex="0"
@@ -3935,7 +4160,6 @@
 
                     <!-- Revealed Prediction Back Face (Exact Preserved Text) -->
                     <div class="prediction-face prediction-back">
-                        <p class="eyebrow mb-2">December 8 · XV</p>
                         <div class="w-10 h-[1px] bg-[#CBB386]/70 mb-3"></div>
                         <div class="prediction-copy">
                             <p>
@@ -3944,7 +4168,9 @@
                             </p>
                             <p>
                                 You may not know exactly what awaits you, but one thing is certain: there are still so
-                                many beautiful moments waiting to become part of your story.
+                                many beautiful moments waiting to become part of your story. You'll also begin to
+                                experience a passionate feeling you've never felt before, and discover that you actually
+                                enjoy a little chaotic drama along the way.
                             </p>
                             <p class="italic text-[#463F39]">
                                 And remember, never lose the little spark that makes you YOU.
@@ -4034,21 +4260,29 @@
                     <span>!</span><span>!</span>
                 </span>
                 <div class="secret-env-body">
-                    <svg viewBox="0 0 100 70" width="100%" height="100%" style="position:absolute;inset:0;border-radius:6px;">
-                        <path d="M 0,70 L 50,36 L 100,70 Z" fill="#EAE0CE" stroke="rgba(176,146,94,0.74)" stroke-width="1.18" />
-                        <path d="M 0,0 L 42,34 L 0,70 Z" fill="#F5ECDD" stroke="rgba(176,146,94,0.64)" stroke-width="1.12" />
-                        <path d="M 100,0 L 58,34 L 100,70 Z" fill="#F5ECDD" stroke="rgba(176,146,94,0.64)" stroke-width="1.12" />
-                        <path d="M 1,3 L 50,40 L 99,3" fill="none" stroke="rgba(92,72,48,0.14)" stroke-width="2.4" stroke-linejoin="round" />
+                    <svg viewBox="0 0 100 70" width="100%" height="100%"
+                        style="position:absolute;inset:0;border-radius:6px;">
+                        <path d="M 0,70 L 50,36 L 100,70 Z" fill="#EAE0CE" stroke="rgba(176,146,94,0.74)"
+                            stroke-width="1.18" />
+                        <path d="M 0,0 L 42,34 L 0,70 Z" fill="#F5ECDD" stroke="rgba(176,146,94,0.64)"
+                            stroke-width="1.12" />
+                        <path d="M 100,0 L 58,34 L 100,70 Z" fill="#F5ECDD" stroke="rgba(176,146,94,0.64)"
+                            stroke-width="1.12" />
+                        <path d="M 1,3 L 50,40 L 99,3" fill="none" stroke="rgba(92,72,48,0.14)" stroke-width="2.4"
+                            stroke-linejoin="round" />
                     </svg>
                     <div class="secret-env-flap">
                         <svg viewBox="0 0 100 42" width="100%" height="100%" preserveAspectRatio="none">
-                            <path d="M 1,1 L 50,38 L 99,1 Z" fill="#FFFEFA" stroke="rgba(174,144,90,0.88)" stroke-width="1.25" />
-                            <path d="M 9,3.2 L 50,34.5 L 91,3.2" fill="none" stroke="rgba(176,146,94,0.34)" stroke-width="0.9" />
+                            <path d="M 1,1 L 50,38 L 99,1 Z" fill="#FFFEFA" stroke="rgba(174,144,90,0.88)"
+                                stroke-width="1.25" />
+                            <path d="M 9,3.2 L 50,34.5 L 91,3.2" fill="none" stroke="rgba(176,146,94,0.34)"
+                                stroke-width="0.9" />
                         </svg>
                     </div>
                     <div class="secret-env-seal" aria-hidden="true">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                            <path d="M12,6 C15,6 17,9 15,12 C13,15 9,14 9,11 C9,9 11,8 12.5,9.5" stroke="#8C6D37" stroke-width="1.75" stroke-linecap="round" />
+                            <path d="M12,6 C15,6 17,9 15,12 C13,15 9,14 9,11 C9,9 11,8 12.5,9.5" stroke="#8C6D37"
+                                stroke-width="1.75" stroke-linecap="round" />
                             <path d="M8,16 Q12,18 16,16" stroke="#5F7456" stroke-width="1.5" stroke-linecap="round" />
                         </svg>
                     </div>
@@ -4057,23 +4291,14 @@
 
             <!-- Secret Expanded Handwritten Note Presentation -->
             <div id="secret-letter-overlay" class="secret-letter-overlay" aria-hidden="true">
+                <canvas id="closing-petals" class="closing-petals-canvas" aria-hidden="true"></canvas>
                 <article id="secret-letter-sheet" class="secret-letter-sheet" aria-label="Personal handwritten note">
-                    <svg class="secret-letter-paper-grain" width="100%" height="100%" aria-hidden="true">
-                        <defs>
-                            <pattern id="secretPaperGrain" width="14" height="14" patternUnits="userSpaceOnUse">
-                                <circle cx="3" cy="4" r="0.55" fill="#7D6B54" fill-opacity="0.06" />
-                                <circle cx="10" cy="11" r="0.5" fill="#FFFDF8" fill-opacity="0.24" />
-                                <path d="M 0,7 L 14,7 M 7,0 L 7,14" stroke="#8C775B" stroke-width="0.22"
-                                    stroke-opacity="0.05" />
-                            </pattern>
-                        </defs>
-                        <rect width="100%" height="100%" rx="14" fill="url(#secretPaperGrain)" />
-                    </svg>
-
                     <div class="secret-letter-body">
-                        <p>I know it's not perfect, but I put a lot of time into making it — probably more than a week.
+                        <p>I know it's not perfect, but I put a lot of time and every bit of creativity into making it —
+                            more than a week.
                         </p>
                         <p>So... please give me your honest reaction.</p>
+                        <p>Aur bad mein batata hu iske liye kitne papad belne padhe.</p>
                         <p class="secret-letter-signoff">Thank you, Birthday Girl.</p>
                     </div>
 
@@ -7224,9 +7449,11 @@
                 const scenePostgame = document.getElementById('scene-postgame');
                 const reactionStage = document.getElementById('postgame-reaction-stage');
                 const keyStage = document.getElementById('key-reveal-stage');
+                const tapCue = document.getElementById('postgame-tap-cue');
                 scenePostgame.classList.add('postgame-tappable');
                 reactionStage.style.display = 'flex';
                 keyStage.classList.remove('visible');
+                if (tapCue) tapCue.classList.add('visible');
                 renderPostgameLine(0);
             }
 
@@ -7275,6 +7502,8 @@
                     if (!state.gameCompleted) return;
                     state.keyReady = true;
                     document.getElementById('scene-postgame').classList.remove('postgame-tappable');
+                    const tapCue = document.getElementById('postgame-tap-cue');
+                    if (tapCue) tapCue.classList.remove('visible');
                     SoundEngine.playChord([587.33, 739.99, 880]);
                     document.getElementById('postgame-reaction-stage').style.display = 'none';
                     document.getElementById('key-reveal-stage').classList.add('visible');
@@ -7359,46 +7588,46 @@
             const CONVERSATION_SCRIPT = [
                 // SEQUENCE 1 — THE INITIAL EXCHANGE
                 { id: 1, sender: 'me', mood: 'cheerful', text: "Hello beautiful girl!! Happy Birthday!!" },
-                { id: 2, sender: 'me', mood: 'cheerful', text: "Many many returns of the Day!" },
-                { id: 3, sender: 'mind', mood: 'suspicious', text: "why are you wishing her twice? isn't this whole website is to WISH HER?!" },
+                { id: 2, sender: 'me', mood: 'cheerful', text: "Many many happy returns of the Day!" },
+                { id: 3, sender: 'mind', mood: 'suspicious', text: "Why are you wishing her twice? isn't this whole website is to WISH HER?!" },
                 { id: 4, sender: 'me', mood: 'cheerful', text: "..." },
-                { id: 5, sender: 'mind', mood: 'suspicious', text: "and how did you know she is beautiful? did you see her?" },
-                { id: 6, sender: 'me', mood: 'disappointed', text: "*ignore*" },
+                { id: 5, sender: 'mind', mood: 'suspicious', text: "And how did you know she is beautiful? did you see her?" },
+                { id: 6, sender: 'me', mood: 'disappointed', text: "*Ignore*" },
 
                 // CLEAR SCREEN: fresh visual sequence
                 { clearScreen: true },
 
                 // SEQUENCE 2 — THE BIRTHDAY WISHES
-                { id: 7, sender: 'me', mood: 'cheerful', text: "anyway" },
+                { id: 7, sender: 'me', mood: 'cheerful', text: "Anyway" },
                 { id: 8, sender: 'me', mood: 'cheerful', text: "Congratulations, 15 saal ki hogayi ho tum..." },
-                { id: 9, sender: 'me', mood: 'cheerful', text: "aur 3 saal baad tum Adult ho jaogi" },
+                { id: 9, sender: 'me', mood: 'cheerful', text: "Aur 3 saal baad tum Adult ho jaogi" },
                 { id: 10, sender: 'mind', mood: 'nonsense', text: "I think you should say something more nice" },
-                { id: 11, sender: 'me', mood: 'cheerful', text: "i hope you will grow into a kind and wonderful woman" },
-                { id: 12, sender: 'me', mood: 'cheerful', text: "more sense of humour and more mature" },
-                { id: 13, sender: 'mind', mood: 'suspicious', text: "Uhh... you do know ki yeh bacchi nahi hai, even though uski age bacchi wali hai?" },
+                { id: 11, sender: 'me', mood: 'cheerful', text: "I hope you will grow into a kind and wonderful woman" },
+                { id: 12, sender: 'me', mood: 'cheerful', text: "More sense of humour and more mature" },
+                { id: 13, sender: 'mind', mood: 'suspicious', text: "Uhh... you do know ki yeh Bacchi nahi hai, even though uski Age Bacchi hi hai" },
 
                 // CLEAR SCREEN: fresh visual sequence
                 { clearScreen: true },
 
                 // SEQUENCE 3 — THE PERSONALITY WISH
-                { id: 14, sender: 'me', mood: 'cheerful', text: "par jyada change maat hona warna tum aur TUM nehi rahogi" },
-                { id: 15, sender: 'me', mood: 'cheerful', text: "and i wish tumhare sare sapne sach ho" },
-                { id: 16, sender: 'mind', mood: 'suspicious', text: "are you ignoring me?" },
+                { id: 14, sender: 'me', mood: 'cheerful', text: "Par jyada change maat hona warna tum aur TUM nehi rahogi" },
+                { id: 15, sender: 'me', mood: 'cheerful', text: "And I wish tumhare sare sapne sach ho" },
+                { id: 16, sender: 'mind', mood: 'suspicious', text: "Are you ignoring me?" },
 
                 // CLEAR SCREEN: fresh visual sequence
                 { clearScreen: true },
 
                 // SEQUENCE 4 — THE FINAL EXCHANGE
-                { id: 17, sender: 'me', mood: 'cheerful', text: "aur jyada serious maat ho jana Bacchi Madam" },
+                { id: 17, sender: 'me', mood: 'cheerful', text: "Aur jyada serious maat ho jana Bacchi Madam" },
                 { id: 18, sender: 'me', mood: 'cheerful', text: "You know, because I like who you are." },
-                { id: 19, sender: 'mind', mood: 'nonsense', text: "yeh makkhan laga raha hai" },
-                { id: 20, sender: 'me', mood: 'disappointed', text: "so what.." },
-                { id: 21, sender: 'mind', mood: 'suspicious', text: "tujhe pata hai na ki yeh 15 saal ki hai" },
-                { id: 22, sender: 'me', mood: 'disappointed', text: "toh?" },
+                { id: 19, sender: 'mind', mood: 'nonsense', text: "Yeh makkhan laga raha hai" },
+                { id: 20, sender: 'me', mood: 'disappointed', text: "So what.." },
+                { id: 21, sender: 'mind', mood: 'suspicious', text: "Tujhe pata hai na ki yeh 15 saal ki hai" },
+                { id: 22, sender: 'me', mood: 'disappointed', text: "Toh?" },
                 { id: 23, sender: 'mind', mood: 'nonsense', text: "POCSO lag jayega gadhe" },
                 { id: 24, sender: 'me', mood: 'shocked', text: "..." },
                 { id: 25, sender: 'mind', mood: 'nonsense', text: "..." },
-                { id: 26, sender: 'me', mood: 'shocked', text: "ohh shit", dramatic: true }
+                { id: 26, sender: 'me', mood: 'shocked', text: "Ohh shit", dramatic: true }
             ];
 
             function createTailSVG(isMe) {
@@ -7728,8 +7957,9 @@
                     resp.textContent = LAUGH_NO_RESPONSES[lineIdx];
                     resp.classList.remove('hidden');
 
-                    document.getElementById('laugh-eyebrow').classList.remove('hidden');
-                    document.getElementById('laugh-question').classList.remove('hidden');
+                    // Permanently hide eyebrow & question after first NO click while keeping YES / NO active
+                    document.getElementById('laugh-eyebrow').classList.add('hidden');
+                    document.getElementById('laugh-question').classList.add('hidden');
                     document.getElementById('laugh-buttons-initial').classList.remove('hidden');
                     document.getElementById('laugh-buttons-next').classList.add('hidden');
                 });
@@ -7829,6 +8059,95 @@
                 }, prefersReducedMotion ? 80 : 420);
             }
 
+            const ClosingPetals = (function () {
+                const canvas = document.getElementById('closing-petals');
+                const ctx = canvas ? canvas.getContext('2d') : null;
+                let w = window.innerWidth;
+                let h = window.innerHeight;
+                let petals = [];
+                let rafId = null;
+                let running = false;
+
+                function resize() {
+                    if (!canvas || !ctx) return;
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    w = window.innerWidth;
+                    h = window.innerHeight;
+                    canvas.width = w * dpr;
+                    canvas.height = h * dpr;
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+
+                function createPetal(randomY = false) {
+                    const depth = 0.7 + Math.random() * 0.52;
+                    return {
+                        x: Math.random() * w,
+                        y: randomY ? Math.random() * h : -30 - Math.random() * 75,
+                        size: (8 + Math.random() * 6.5) * depth,
+                        vy: (0.36 + Math.random() * 0.42) * depth,
+                        vx: -0.2 + Math.random() * 0.42,
+                        swayAmp: 0.38 + Math.random() * 0.65,
+                        swaySpeed: 0.01 + Math.random() * 0.013,
+                        phase: Math.random() * Math.PI * 2,
+                        rot: Math.random() * Math.PI * 2,
+                        rotSpeed: (Math.random() - 0.5) * 0.016,
+                        flipPhase: Math.random() * Math.PI * 2,
+                        flipSpeed: 0.015 + Math.random() * 0.02,
+                        alpha: Math.min(0.86, 0.54 + Math.random() * 0.30),
+                        variant: Math.floor(Math.random() * 4)
+                    };
+                }
+
+                function drawFrame() {
+                    if (!running || !ctx) return;
+                    ctx.clearRect(0, 0, w, h);
+                    for (let i = 0; i < petals.length; i++) {
+                        const p = petals[i];
+                        p.phase += p.swaySpeed;
+                        p.flipPhase += p.flipSpeed;
+                        p.y += p.vy;
+                        p.x += p.vx + Math.sin(p.phase) * p.swayAmp;
+                        p.rot += p.rotSpeed;
+                        p.scaleX = 0.58 + 0.42 * Math.cos(p.flipPhase);
+                        p.scaleY = 0.86 + 0.14 * Math.sin(p.flipPhase * 0.8);
+
+                        PetalSprites.draw(ctx, p);
+
+                        if (p.y > h + 42 || p.x < -50 || p.x > w + 50) {
+                            petals[i] = createPetal(false);
+                        }
+                    }
+                    rafId = requestAnimationFrame(drawFrame);
+                }
+
+                function start() {
+                    if (!canvas || !ctx || prefersReducedMotion) return;
+                    PetalSprites.init();
+                    resize();
+                    if (!petals.length) {
+                        const count = w < 480 ? 11 : 17;
+                        petals = Array.from({ length: count }, () => createPetal(true));
+                    }
+                    if (!running) {
+                        running = true;
+                        drawFrame();
+                    }
+                }
+
+                function stop() {
+                    running = false;
+                    if (rafId !== null) {
+                        cancelAnimationFrame(rafId);
+                        rafId = null;
+                    }
+                    if (ctx) ctx.clearRect(0, 0, w, h);
+                }
+
+                window.addEventListener('resize', resize);
+
+                return { start, stop };
+            })();
+
             function openSecretLetter(e) {
                 if (e) e.stopPropagation();
                 if (state.currentScene !== 'scene-closing' || !state.secretLetterShown || !state.secretLetterClickable) return;
@@ -7848,6 +8167,7 @@
                 SoundEngine.playChord([523.25, 659.25, 783.99]);
 
                 setTimeout(() => {
+                    ClosingPetals.start();
                     overlay.classList.add('visible');
                     overlay.setAttribute('aria-hidden', 'false');
                     trigger.setAttribute('aria-hidden', 'true');
