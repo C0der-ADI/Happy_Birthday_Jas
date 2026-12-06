@@ -436,10 +436,10 @@
 
         .envelope-wrapper {
             position: relative;
-            width: min(44vw, 178px);
-            aspect-ratio: 180 / 236;
+            width: min(44vw, 176px);
+            aspect-ratio: 180 / 240;
             opacity: 0;
-            transform: translate(-16px, -14px) rotate(-10deg) scale(0.8);
+            transform: translate(0, 14px) scale(0.92);
             transition:
                 opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
@@ -449,12 +449,12 @@
 
         .envelope-wrapper.arrived {
             opacity: 1;
-            transform: translate(0, 0) rotate(-6deg) scale(1);
+            transform: translate(0, 0) rotate(0deg) scale(1);
             pointer-events: auto;
         }
 
         .envelope-wrapper.opening {
-            transform: translate(0, -10px) rotate(0deg) scale(1.06);
+            transform: translate(0, -10px) rotate(0deg) scale(1.05);
             transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease 0.46s;
         }
 
@@ -467,13 +467,13 @@
             position: relative;
             width: 100%;
             height: 100%;
-            background: linear-gradient(164deg, #FFFEFA 0%, #F7EFE2 64%, #EDE2CE 100%);
-            border-radius: 10px;
-            border: 1px solid rgba(176, 145, 92, 0.86);
+            background: linear-gradient(170deg, #FFFEFB 0%, #F9F2E5 60%, #EFE4D1 100%);
+            border-radius: 7px;
+            border: 1px solid rgba(176, 145, 92, 0.72);
             box-shadow:
-                0 16px 32px rgba(68, 53, 38, 0.13),
-                0 5px 12px rgba(68, 53, 38, 0.08),
-                inset 0 0 0 3px rgba(255, 253, 250, 0.72);
+                0 14px 28px rgba(68, 53, 38, 0.11),
+                0 4px 10px rgba(68, 53, 38, 0.06),
+                inset 0 0 0 1px rgba(255, 253, 250, 0.78);
             overflow: visible;
         }
 
@@ -490,7 +490,7 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 46.5%;
+            height: 44%;
             transform-origin: top center;
             transition: transform 0.65s cubic-bezier(0.32, 0.05, 0.25, 1) 0.14s;
             z-index: 3;
@@ -503,15 +503,15 @@
         .wax-seal {
             position: absolute;
             left: 50%;
-            top: 43.5%;
+            top: 42%;
             transform: translate(-50%, -50%);
-            width: 32px;
-            height: 32px;
+            width: 24px;
+            height: 24px;
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 4;
-            filter: drop-shadow(0 3px 6px rgba(68, 53, 38, 0.20));
+            filter: drop-shadow(0 2px 4px rgba(68, 53, 38, 0.18));
             transition: transform 0.36s ease, opacity 0.36s ease;
         }
 
@@ -591,11 +591,21 @@
             flex-shrink: 0;
             pointer-events: none;
             margin-top: clamp(2px, 1dvh, 10px);
+            opacity: 0;
+            transform: translateY(-20px) scale(0.97);
+            transition:
+                opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.86s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cake-banner-wrap.ready {
+            opacity: 1;
+            transform: translateY(0) scale(1);
         }
 
         .banner-string {
             opacity: 0;
-            transition: opacity 0.65s ease;
+            transition: opacity 0.65s ease 0.08s;
         }
 
         .cake-banner-wrap.ready .banner-string {
@@ -605,10 +615,10 @@
         .banner-flag {
             opacity: 0;
             transform-origin: 0px 0px;
-            transform: translateY(-7px) rotate(-5deg) scale(0.92);
+            transform: translateY(-8px) rotate(-5.5deg) scale(0.92);
             transition:
-                opacity 0.58s ease,
-                transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+                opacity 0.56s ease,
+                transform 0.84s cubic-bezier(0.22, 1.14, 0.36, 1);
         }
 
         .cake-banner-wrap.ready .banner-flag {
@@ -628,11 +638,128 @@
         }
 
         .cake-svg {
+            position: relative;
+            z-index: 2;
             width: 100%;
             height: auto;
             max-height: min(49dvh, 355px);
             overflow: visible;
             filter: drop-shadow(0 16px 26px rgba(72, 58, 42, 0.08));
+            opacity: 0;
+            transform: translateY(18px) scale(0.95);
+            transition:
+                opacity 0.88s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.02s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cake-svg.ready {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Side Botanical & Champagne Balloon Clusters Flanking Cake */
+        .cake-balloons {
+            position: absolute;
+            top: 50%;
+            width: clamp(66px, 20.2vw, 94px);
+            height: auto;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition:
+                opacity 0.84s ease,
+                transform 1.16s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cake-balloons--left {
+            left: 0;
+            transform: translateY(calc(-78% + 42px)) scale(0.92);
+        }
+
+        .cake-balloons--right {
+            right: 0;
+            transform: translateY(calc(-78% + 42px)) scale(0.92);
+            transition-delay: 0.09s;
+        }
+
+        .cake-balloons.ready {
+            opacity: 1;
+            transform: translateY(-78%) scale(1);
+        }
+
+        .cake-balloons--left.floating {
+            animation: balloonFloatLeft 5.2s ease-in-out infinite alternate;
+        }
+
+        .cake-balloons--right.floating {
+            animation: balloonFloatRight 5.6s ease-in-out infinite alternate;
+        }
+
+        .balloon-bob {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+        }
+
+        .cake-balloons.floating .balloon-bob--1 {
+            animation: balloonGentleSwayA 4.4s ease-in-out infinite alternate;
+        }
+
+        .cake-balloons.floating .balloon-bob--2 {
+            animation: balloonGentleSwayB 4.9s ease-in-out infinite alternate 0.4s;
+        }
+
+        .cake-balloons.floating .balloon-bob--3 {
+            animation: balloonGentleSwayA 4.6s ease-in-out infinite alternate 0.85s;
+        }
+
+        @keyframes balloonFloatLeft {
+            0% {
+                transform: translateY(-78%) rotate(0deg);
+            }
+            100% {
+                transform: translateY(calc(-78% - 7px)) rotate(-1.1deg);
+            }
+        }
+
+        @keyframes balloonFloatRight {
+            0% {
+                transform: translateY(-78%) rotate(0deg);
+            }
+            100% {
+                transform: translateY(calc(-78% - 8px)) rotate(1.1deg);
+            }
+        }
+
+        @keyframes balloonGentleSwayA {
+            0% {
+                transform: translateY(0) rotate(-1.2deg);
+            }
+            100% {
+                transform: translateY(-3px) rotate(1.2deg);
+            }
+        }
+
+        @keyframes balloonGentleSwayB {
+            0% {
+                transform: translateY(0) rotate(1.2deg);
+            }
+            100% {
+                transform: translateY(-3.5px) rotate(-1.1deg);
+            }
+        }
+
+        @media (min-width: 640px) {
+            .cake-balloons {
+                width: clamp(90px, 10vw, 108px);
+            }
+
+            .cake-balloons--left {
+                left: -34px;
+            }
+
+            .cake-balloons--right {
+                right: -34px;
+            }
         }
 
         /* Flickering flames with individual staggered timing */
@@ -933,6 +1060,10 @@
         /* =====================================================================
        SCENE 3C: POST-GAME PIKACHU REACTION & GOLDEN KEY
        ===================================================================== */
+        #scene-postgame.postgame-tappable {
+            cursor: pointer;
+        }
+
         .postgame-wrap {
             width: min(90vw, 390px);
             display: flex;
@@ -1408,6 +1539,22 @@
 
         .laugh-overlay.visible .laugh-card {
             transform: translateY(0);
+        }
+
+        .laugh-overlay .hidden {
+            display: none !important;
+        }
+
+        .laugh-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .laugh-next-wrap {
+            margin-top: 20px;
         }
 
         /* =====================================================================
@@ -2553,85 +2700,80 @@
             <!-- Stage D/E/F: Delivered Envelope & Transforming Birthday Stationery Card -->
             <div class="letter-stage">
                 <div class="envelope-prompt-stack">
-                    <!-- Refined Portrait Stationery Envelope (~6deg gentle tilt) -->
+                    <!-- Refined Upright Portrait Stationery Envelope -->
                     <div id="delivered-envelope" class="envelope-wrapper" role="button" tabindex="0"
                         aria-label="Open birthday letter">
                         <div class="envelope-body">
-                            <svg viewBox="0 0 180 236" width="100%" height="100%"
-                                style="position:absolute;inset:0;border-radius:10px;" aria-hidden="true">
+                            <svg viewBox="0 0 180 240" width="100%" height="100%"
+                                style="position:absolute;inset:0;border-radius:6px;overflow:hidden;" aria-hidden="true">
                                 <defs>
                                     <pattern id="deliveredPaperTex" width="12" height="12" patternUnits="userSpaceOnUse">
-                                        <circle cx="2.5" cy="3.5" r="0.5" fill="#6E5A44" fill-opacity="0.045" />
-                                        <circle cx="8.5" cy="9" r="0.45" fill="#FFFDF8" fill-opacity="0.24" />
-                                        <path d="M 0,6 L 12,6 M 6,0 L 6,12" stroke="#8C775B" stroke-width="0.2"
-                                            stroke-opacity="0.045" />
+                                        <circle cx="2.5" cy="3.5" r="0.45" fill="#6E5A44" fill-opacity="0.04" />
+                                        <circle cx="8.5" cy="9" r="0.4" fill="#FFFDF8" fill-opacity="0.22" />
+                                        <path d="M 0,6 L 12,6 M 6,0 L 6,12" stroke="#8C775B" stroke-width="0.18"
+                                            stroke-opacity="0.04" />
                                     </pattern>
                                     <linearGradient id="deliveredPocketGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" stop-color="#F6EDE0" />
-                                        <stop offset="100%" stop-color="#EBDEC9" />
-                                    </linearGradient>
-                                    <linearGradient id="deliveredFlapGrad" x1="20%" y1="0%" x2="80%" y2="100%">
                                         <stop offset="0%" stop-color="#FFFEFB" />
-                                        <stop offset="72%" stop-color="#FAF3E6" />
-                                        <stop offset="100%" stop-color="#F3E8D5" />
+                                        <stop offset="55%" stop-color="#F8F0E2" />
+                                        <stop offset="100%" stop-color="#EFE3CF" />
+                                    </linearGradient>
+                                    <linearGradient id="deliveredLowerWash" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#F6EDE0" stop-opacity="0.25" />
+                                        <stop offset="100%" stop-color="#EADCC7" stop-opacity="0.62" />
+                                    </linearGradient>
+                                    <linearGradient id="deliveredFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#FFFEFC" />
+                                        <stop offset="70%" stop-color="#FAF3E7" />
+                                        <stop offset="100%" stop-color="#F2E7D3" />
                                     </linearGradient>
                                     <radialGradient id="deliveredWaxGrad" cx="38%" cy="32%" r="68%">
-                                        <stop offset="0%" stop-color="#F5E9D0" />
-                                        <stop offset="56%" stop-color="#DBC091" />
-                                        <stop offset="100%" stop-color="#B9975E" />
+                                        <stop offset="0%" stop-color="#F5E8CE" />
+                                        <stop offset="58%" stop-color="#DBC08F" />
+                                        <stop offset="100%" stop-color="#B6935A" />
                                     </radialGradient>
                                 </defs>
 
-                                <!-- Subtle inner pocket cream & cotton paper fiber overlay -->
-                                <rect width="180" height="236" rx="10" fill="url(#deliveredPaperTex)" />
+                                <!-- Refined ivory cotton paper base -->
+                                <rect width="180" height="240" rx="6" fill="url(#deliveredPocketGrad)" />
+                                <rect width="180" height="240" rx="6" fill="url(#deliveredPaperTex)" />
 
-                                <!-- Gently folded portrait stationery side seams (natural flat wing taper) -->
-                                <path d="M 0,10 L 0,226 L 34,200 Q 48,144 36,96 L 0,10 Z" fill="#F8F0E2"
-                                    stroke="rgba(176,146,94,0.44)" stroke-width="0.95" stroke-linejoin="round" />
-                                <path d="M 180,10 L 180,226 L 146,200 Q 132,144 144,96 L 180,10 Z" fill="#F8F0E2"
-                                    stroke="rgba(176,146,94,0.44)" stroke-width="0.95" stroke-linejoin="round" />
+                                <!-- Gentle lower panel shading and clean symmetrical fold lines tucked under flap -->
+                                <path d="M 0,240 L 76,94 L 104,94 L 180,240 Z" fill="url(#deliveredLowerWash)" />
+                                <path d="M 1,239 L 76,94 M 179,239 L 104,94" fill="none"
+                                    stroke="rgba(176, 146, 94, 0.36)" stroke-width="0.9" stroke-linecap="round" />
 
-                                <!-- Deep rounded portrait lower pocket (authentic classic letter envelope) -->
-                                <path d="M 0,226 L 0,152 Q 44,94 90,94 Q 136,94 180,152 L 180,226 Q 180,236 170,236 L 10,236 Q 0,236 0,226 Z"
-                                    fill="url(#deliveredPocketGrad)" stroke="rgba(176,146,94,0.56)" stroke-width="1.05" />
-                                <path d="M 3,154 Q 46,99 90,99 Q 134,99 177,154" fill="none"
-                                    stroke="#FFFDF9" stroke-opacity="0.52" stroke-width="0.95" />
-
-                                <!-- Soft shadow cast under closed curved top flap -->
-                                <path class="envelope-flap-shadow" d="M 2,16 Q 48,98 90,105 Q 132,98 178,16"
-                                    fill="none" stroke="rgba(72,56,38,0.12)" stroke-width="3" stroke-linecap="round" />
+                                <!-- Soft subtle paper shadow directly beneath the symmetrical closed flap -->
+                                <path class="envelope-flap-shadow" d="M 2,12 L 84,96 Q 90,101.5 96,96 L 178,12"
+                                    fill="none" stroke="rgba(72, 56, 38, 0.09)" stroke-width="2.6" stroke-linecap="round" />
                             </svg>
 
-                            <!-- Natural curved rounded top envelope flap (rounded corners flush with body) -->
+                            <!-- Symmetrical Portrait Top Flap -->
                             <div class="envelope-flap">
-                                <svg viewBox="0 0 180 110" width="100%" height="100%" preserveAspectRatio="none"
+                                <svg viewBox="0 0 180 106" width="100%" height="100%" preserveAspectRatio="none"
                                     aria-hidden="true">
-                                    <path d="M 0.8,10 Q 0.8,0.8 10,0.8 L 170,0.8 Q 179.2,0.8 179.2,10 L 179.2,16 Q 146,84 102,101 Q 90,106 78,101 Q 34,84 0.8,16 Z"
-                                        fill="url(#deliveredFlapGrad)" stroke="rgba(174,144,90,0.84)" stroke-width="1.15"
+                                    <path d="M 0.6,7 Q 0.6,0.6 7,0.6 L 173,0.6 Q 179.4,0.6 179.4,7 L 179.4,11 L 96,95 Q 90,101 84,95 L 0.6,11 Z"
+                                        fill="url(#deliveredFlapGrad)" stroke="rgba(174, 144, 90, 0.76)" stroke-width="1"
                                         stroke-linejoin="round" />
-                                    <path d="M 0.8,10 Q 0.8,0.8 10,0.8 L 170,0.8 Q 179.2,0.8 179.2,10 L 179.2,16 Q 146,84 102,101 Q 90,106 78,101 Q 34,84 0.8,16 Z"
+                                    <path d="M 0.6,7 Q 0.6,0.6 7,0.6 L 173,0.6 Q 179.4,0.6 179.4,7 L 179.4,11 L 96,95 Q 90,101 84,95 L 0.6,11 Z"
                                         fill="url(#deliveredPaperTex)" />
-                                    <path d="M 6,12 Q 6,6 12,6 L 168,6 Q 174,6 174,12 L 174,16 Q 142,78 99,94 Q 90,98 81,94 Q 38,78 6,16 Z"
-                                        fill="none" stroke="rgba(182,152,98,0.44)" stroke-width="0.85" />
                                 </svg>
                             </div>
 
-                            <!-- Delicate Smaller Botanical Wax Seal -->
+                            <!-- Smaller Delicate Botanical Wax Seal -->
                             <div class="wax-seal" aria-hidden="true">
-                                <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-                                    <!-- Organic subtly uneven stamped wax perimeter -->
+                                <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+                                    <circle cx="18" cy="18" r="14.2" fill="url(#deliveredWaxGrad)" stroke="#9A7944"
+                                        stroke-width="0.95" />
+                                    <circle cx="18" cy="18" r="10.8" stroke="#9B7A46" stroke-opacity="0.52"
+                                        stroke-width="0.7" />
+                                    <circle cx="18" cy="18" r="9.6" stroke="#FFFDF8" stroke-opacity="0.32"
+                                        stroke-width="0.5" />
                                     <path
-                                        d="M18,2.2 C22.4,2.1 26.8,3.6 29.6,6.8 C32.6,10.2 33.9,14.2 33.6,18.4 C33.3,22.8 31.4,27.1 28,29.9 C24.6,32.7 20.6,34 16.4,33.6 C12.1,33.2 7.8,31.3 5.2,27.8 C2.6,24.4 2,20.1 2.4,15.8 C2.9,11.6 5.1,7.5 8.6,5 C11.6,2.9 14.8,2.3 18,2.2 Z"
-                                        fill="url(#deliveredWaxGrad)" stroke="#9A7944" stroke-width="0.9" />
-                                    <!-- Inner stamped bevel ring -->
-                                    <circle cx="18" cy="18" r="11.4" stroke="#9B7A46" stroke-opacity="0.58" stroke-width="0.75" />
-                                    <circle cx="18" cy="18" r="10.4" stroke="#FFFDF8" stroke-opacity="0.34" stroke-width="0.55" />
-                                    <!-- Delicate embossed botanical rose spiral & tiny sage leaves -->
-                                    <path
-                                        d="M18,12.2 C20.4,12.2 22.5,14.4 22.4,17.2 C22.3,20.8 19.6,22.8 17.2,22.5 C14.5,22.2 13,19.4 13.8,16.8 C14.6,14.3 17.4,13.6 18.9,15.6 C20.2,17.4 18.2,19.6 16.7,18.8 C15.4,18.1 16,16.1 17.5,16.2"
-                                        stroke="#7B5C2E" stroke-width="1.2" stroke-linecap="round" />
-                                    <path d="M12.6,23.2 Q15.3,24.8 18,24 Q20.7,24.8 23.4,23.2" stroke="#5E7255"
-                                        stroke-width="1.05" stroke-linecap="round" />
+                                        d="M18,12.6 C20.2,12.6 22.1,14.6 22,17.1 C21.9,20.3 19.4,22.2 17.2,21.9 C14.8,21.6 13.4,19.1 14.1,16.8 C14.9,14.5 17.4,13.9 18.8,15.7 C19.9,17.2 18.2,19.2 16.8,18.5"
+                                        stroke="#7B5C2E" stroke-width="1.15" stroke-linecap="round" />
+                                    <path d="M13,22.8 Q15.5,24.2 18,23.5 Q20.5,24.2 23,22.8" stroke="#5E7255"
+                                        stroke-width="1" stroke-linecap="round" />
                                 </svg>
                             </div>
                         </div>
@@ -3154,39 +3296,39 @@
                             <path d="M 0,5 L 10,5 M 5,0 L 5,10" stroke="#6E5A44" stroke-width="0.25"
                                 stroke-opacity="0.05" />
                         </pattern>
-                        <!-- Muted Botanical Flag Paper Gradients -->
-                        <linearGradient id="flagGradSage" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#A6B89D" />
-                            <stop offset="100%" stop-color="#839879" />
-                        </linearGradient>
-                        <linearGradient id="flagGradTeal" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#8EACAB" />
-                            <stop offset="100%" stop-color="#6B8B8B" />
+                        <!-- Vintage Botanical Stationery Flag Paper Gradients (Ivory, Pearl, Champagne Gold, Sage, Warm Beige) -->
+                        <linearGradient id="flagGradPearl" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF" />
+                            <stop offset="100%" stop-color="#F7F0E5" />
                         </linearGradient>
                         <linearGradient id="flagGradIvory" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="100%" stop-color="#F1E6D4" />
+                            <stop offset="0%" stop-color="#FFFDF7" />
+                            <stop offset="100%" stop-color="#EFE4D1" />
                         </linearGradient>
-                        <linearGradient id="flagGradMustard" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#EBD08E" />
-                            <stop offset="100%" stop-color="#CEAD62" />
+                        <linearGradient id="flagGradBeige" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#F6EDE0" />
+                            <stop offset="100%" stop-color="#E6D8C2" />
                         </linearGradient>
-                        <linearGradient id="flagGradTerracotta" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#DA9F88" />
-                            <stop offset="100%" stop-color="#BC7C64" />
+                        <linearGradient id="flagGradChampagne" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#F1E2C4" />
+                            <stop offset="100%" stop-color="#D9C192" />
+                        </linearGradient>
+                        <linearGradient id="flagGradSage" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#BCC9B3" />
+                            <stop offset="100%" stop-color="#96A98C" />
                         </linearGradient>
                     </defs>
 
                     <!-- Gently Curved Hanging Twine Strings -->
-                    <path class="banner-string" d="M 34,14 Q 190,40 346,14" fill="none" stroke="#B6A07C"
-                        stroke-width="1.35" stroke-linecap="round" />
-                    <path class="banner-string" d="M 16,62 Q 190,96 364,62" fill="none" stroke="#B6A07C"
-                        stroke-width="1.35" stroke-linecap="round" />
-                    <g fill="#C8B28E" class="banner-string">
-                        <circle cx="34" cy="14" r="2" />
-                        <circle cx="346" cy="14" r="2" />
-                        <circle cx="16" cy="62" r="2" />
-                        <circle cx="364" cy="62" r="2" />
+                    <path class="banner-string" d="M 34,14 Q 190,40 346,14" fill="none" stroke="#B89F73"
+                        stroke-width="1.2" stroke-linecap="round" />
+                    <path class="banner-string" d="M 16,62 Q 190,96 364,62" fill="none" stroke="#B89F73"
+                        stroke-width="1.2" stroke-linecap="round" />
+                    <g fill="#C6AE81" class="banner-string">
+                        <circle cx="34" cy="14" r="1.9" />
+                        <circle cx="346" cy="14" r="1.9" />
+                        <circle cx="16" cy="62" r="1.9" />
+                        <circle cx="364" cy="62" r="1.9" />
                     </g>
 
                     <!-- Populated Sequentially by buildCakeBirthdayBanner() -->
@@ -3194,8 +3336,117 @@
                 </svg>
             </div>
 
-            <!-- Sculpted White Buttercream Rose Cake SVG -->
+            <!-- Sculpted White Buttercream Rose Cake SVG + Flanking Decorative Balloons -->
             <div id="cake-stage" class="cake-stage">
+                <!-- Left Asymmetric Satin Balloon Cluster -->
+                <svg id="cake-balloons-left" class="cake-balloons cake-balloons--left" viewBox="0 0 104 190"
+                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="blnPearlGrad" cx="34%" cy="28%" r="68%">
+                            <stop offset="0%" stop-color="#FFFFFF" />
+                            <stop offset="60%" stop-color="#FAF4EA" />
+                            <stop offset="100%" stop-color="#E4D6BF" />
+                        </radialGradient>
+                        <radialGradient id="blnIvoryGrad" cx="34%" cy="28%" r="68%">
+                            <stop offset="0%" stop-color="#FFFDF8" />
+                            <stop offset="62%" stop-color="#F5ECDC" />
+                            <stop offset="100%" stop-color="#DECBB0" />
+                        </radialGradient>
+                        <radialGradient id="blnGoldGrad" cx="34%" cy="28%" r="68%">
+                            <stop offset="0%" stop-color="#FAF1DE" />
+                            <stop offset="58%" stop-color="#E4CE9F" />
+                            <stop offset="100%" stop-color="#C2A36C" />
+                        </radialGradient>
+                        <radialGradient id="blnSageGrad" cx="34%" cy="28%" r="68%">
+                            <stop offset="0%" stop-color="#DCE4D7" />
+                            <stop offset="58%" stop-color="#AEC0A4" />
+                            <stop offset="100%" stop-color="#869A7B" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Back Sage Balloon -->
+                    <g class="balloon-bob balloon-bob--2">
+                        <path d="M 65,92 C 62,126 70,152 67,182" fill="none" stroke="#B6A07C" stroke-width="0.9"
+                            stroke-linecap="round" opacity="0.68" />
+                        <g transform="translate(65, 68) rotate(6)">
+                            <path d="M -2.5,21 L 0,18 L 2.5,21 Z" fill="#98AB8E" />
+                            <ellipse cx="0" cy="0" rx="15.5" ry="19" fill="url(#blnSageGrad)" stroke="#7B8E71"
+                                stroke-width="0.85" />
+                            <ellipse cx="-5.5" cy="-6" rx="4.2" ry="6.8" fill="#FFFFFF" fill-opacity="0.28"
+                                transform="rotate(-18 -5.5 -6)" />
+                        </g>
+                    </g>
+
+                    <!-- Lower Champagne Gold Balloon -->
+                    <g class="balloon-bob balloon-bob--3">
+                        <path d="M 28,124 C 34,148 44,166 56,184" fill="none" stroke="#B6A07C" stroke-width="0.9"
+                            stroke-linecap="round" opacity="0.68" />
+                        <g transform="translate(28, 102) rotate(-5)">
+                            <path d="M -2.4,19 L 0,16 L 2.4,19 Z" fill="#C9AB74" />
+                            <ellipse cx="0" cy="0" rx="14.5" ry="17.5" fill="url(#blnGoldGrad)" stroke="#AD8E58"
+                                stroke-width="0.85" />
+                            <ellipse cx="-5" cy="-5.5" rx="3.8" ry="6" fill="#FFFFFF" fill-opacity="0.30"
+                                transform="rotate(-18 -5 -5.5)" />
+                        </g>
+                    </g>
+
+                    <!-- Lead Ivory Balloon -->
+                    <g class="balloon-bob balloon-bob--1">
+                        <path d="M 32,74 C 38,116 49,148 59,185" fill="none" stroke="#B6A07C" stroke-width="0.95"
+                            stroke-linecap="round" opacity="0.74" />
+                        <g transform="translate(32, 44) rotate(-8)">
+                            <path d="M -2.8,26 L 0,22.5 L 2.8,26 Z" fill="#DFCEB4" />
+                            <ellipse cx="0" cy="0" rx="19.5" ry="24" fill="url(#blnIvoryGrad)" stroke="#BDA374"
+                                stroke-width="0.92" />
+                            <ellipse cx="-6.5" cy="-8" rx="5.2" ry="8.5" fill="#FFFFFF" fill-opacity="0.38"
+                                transform="rotate(-18 -6.5 -8)" />
+                        </g>
+                    </g>
+                </svg>
+
+                <!-- Right Asymmetric Satin Balloon Cluster -->
+                <svg id="cake-balloons-right" class="cake-balloons cake-balloons--right" viewBox="0 0 104 190"
+                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Back Pearl White Balloon -->
+                    <g class="balloon-bob balloon-bob--2">
+                        <path d="M 38,94 C 42,126 35,154 39,182" fill="none" stroke="#B6A07C" stroke-width="0.9"
+                            stroke-linecap="round" opacity="0.68" />
+                        <g transform="translate(38, 70) rotate(-6)">
+                            <path d="M -2.5,21 L 0,18 L 2.5,21 Z" fill="#E6D9C4" />
+                            <ellipse cx="0" cy="0" rx="15.8" ry="19.5" fill="url(#blnPearlGrad)" stroke="#C2AA7F"
+                                stroke-width="0.88" />
+                            <ellipse cx="-5.5" cy="-6" rx="4.2" ry="6.8" fill="#FFFFFF" fill-opacity="0.42"
+                                transform="rotate(-18 -5.5 -6)" />
+                        </g>
+                    </g>
+
+                    <!-- Lower Muted Sage Balloon -->
+                    <g class="balloon-bob balloon-bob--3">
+                        <path d="M 74,124 C 68,148 56,166 44,184" fill="none" stroke="#B6A07C" stroke-width="0.9"
+                            stroke-linecap="round" opacity="0.68" />
+                        <g transform="translate(74, 102) rotate(5)">
+                            <path d="M -2.4,19 L 0,16 L 2.4,19 Z" fill="#95A88B" />
+                            <ellipse cx="0" cy="0" rx="14.2" ry="17.2" fill="url(#blnSageGrad)" stroke="#788B6E"
+                                stroke-width="0.85" />
+                            <ellipse cx="-5" cy="-5.5" rx="3.8" ry="6" fill="#FFFFFF" fill-opacity="0.28"
+                                transform="rotate(-18 -5 -5.5)" />
+                        </g>
+                    </g>
+
+                    <!-- Lead Champagne Gold Balloon -->
+                    <g class="balloon-bob balloon-bob--1">
+                        <path d="M 70,70 C 64,114 54,148 45,185" fill="none" stroke="#B6A07C" stroke-width="0.95"
+                            stroke-linecap="round" opacity="0.74" />
+                        <g transform="translate(70, 41) rotate(7)">
+                            <path d="M -2.8,25 L 0,21.5 L 2.8,25 Z" fill="#C9AB74" />
+                            <ellipse cx="0" cy="0" rx="19" ry="23.5" fill="url(#blnGoldGrad)" stroke="#AE8E57"
+                                stroke-width="0.92" />
+                            <ellipse cx="-6.5" cy="-7.8" rx="5" ry="8.2" fill="#FFFFFF" fill-opacity="0.32"
+                                transform="rotate(-18 -6.5 -7.8)" />
+                        </g>
+                    </g>
+                </svg>
+
                 <svg id="cake-svg" class="cake-svg" viewBox="0 0 380 355" xmlns="http://www.w3.org/2000/svg" role="img"
                     aria-label="White rose buttercream birthday cake with fifteen candles">
                     <defs>
@@ -3454,7 +3705,7 @@
          =================================================================== -->
         <section id="scene-postgame" class="scene" aria-label="Post-Game Reaction and Golden Key">
             <!-- Sarcastic Reaction Stage (Visually separate from RPG box) -->
-            <div id="postgame-reaction-stage" class="postgame-wrap cursor-pointer" role="button" tabindex="0"
+            <div id="postgame-reaction-stage" class="postgame-wrap" role="button" tabindex="0"
                 aria-label="Continue reaction">
                 <div id="postgame-pikachu-mount" class="postgame-pika"></div>
                 <div id="postgame-caption" class="postgame-caption"></div>
@@ -3593,20 +3844,16 @@
                     </h3>
                     <p id="laugh-response"
                         class="font-serif-editorial italic text-[1.08rem] text-[#6E6359] mt-3 min-h-[28px] hidden"></p>
+                    <p id="laugh-gift-message"
+                        class="font-serif-editorial italic text-[1.35rem] leading-snug text-[#2D2926] hidden"></p>
 
-                    <div id="laugh-buttons-initial" class="flex items-center justify-center gap-3 mt-6">
-                        <button id="btn-laugh-yes" class="btn-ivory-gold px-7 py-2.5 text-[1rem]">YES</button>
-                        <button id="btn-laugh-no" class="btn-ivory-gold px-7 py-2.5 text-[1rem] opacity-85">NO</button>
+                    <div id="laugh-buttons-initial" class="laugh-actions">
+                        <button id="btn-laugh-yes" type="button" class="btn-ivory-gold px-7 py-2.5 text-[1rem]">YES</button>
+                        <button id="btn-laugh-no" type="button" class="btn-ivory-gold px-7 py-2.5 text-[1rem] opacity-85">NO</button>
                     </div>
 
-                    <div id="laugh-buttons-retry" class="hidden flex-col items-center gap-2.5 mt-5">
-                        <button id="btn-laugh-retry" class="btn-ivory-gold text-[0.98rem] px-6 py-2.5">
-                            Let me try again
-                        </button>
-                    </div>
-
-                    <div id="laugh-buttons-next" class="hidden mt-5">
-                        <button id="btn-to-prediction" class="btn-ivory-gold text-[1rem] px-7 py-2.5">
+                    <div id="laugh-buttons-next" class="laugh-next-wrap hidden">
+                        <button id="btn-to-prediction" type="button" class="btn-ivory-gold text-[1rem] px-7 py-2.5">
                             Continue
                         </button>
                     </div>
@@ -3877,6 +4124,7 @@
 
                 // Scene 3C: Post-Game Reaction & Golden Key
                 postgameStep: 0,
+                postgameAnimating: false,
                 keyReady: false,
                 hasKey: false,
 
@@ -4675,25 +4923,57 @@
                                     clearTimeout(backupTimer);
                                     backupTimer = null;
                                 }
-                                audio.removeEventListener('ended', finishClap);
-                                audio.removeEventListener('error', finishClap);
+                                audio.removeEventListener('ended', onAudioEnded);
+                                audio.removeEventListener('error', onAudioError);
                                 notifyClapEnded();
                             };
-                            audio.addEventListener('ended', finishClap, { once: true });
-                            audio.addEventListener('error', finishClap, { once: true });
+                            const onAudioEnded = () => {
+                                finishClap();
+                            };
+                            const onAudioError = () => {
+                                // Never reveal prematurely if clap audio failed to load cleanly
+                                if (!backupTimer) {
+                                    backupTimer = setTimeout(finishClap, 4900);
+                                }
+                            };
+                            const scheduleRealPlaybackCheck = () => {
+                                if (endedNotified) return;
+                                const dur = audio.duration;
+                                const ct = audio.currentTime || 0;
+                                if (audio.ended || (Number.isFinite(dur) && dur > 0 && ct >= dur - 0.12)) {
+                                    finishClap();
+                                    return;
+                                }
+                                // Wait for remaining audio duration if playback is delayed/still running
+                                const remainingMs = (Number.isFinite(dur) && dur > 0)
+                                    ? Math.max(250, Math.ceil((dur - ct) * 1000) + 220)
+                                    : 1200;
+                                backupTimer = setTimeout(() => {
+                                    if (audio.ended || audio.paused) {
+                                        finishClap();
+                                    } else {
+                                        scheduleRealPlaybackCheck();
+                                    }
+                                }, remainingMs);
+                            };
+
+                            audio.addEventListener('ended', onAudioEnded, { once: true });
+                            audio.addEventListener('error', onAudioError, { once: true });
 
                             const playPromise = audio.play();
                             if (playPromise && typeof playPromise.then === 'function') {
                                 playPromise.then(() => {
-                                    const durMs = (Number.isFinite(audio.duration) && audio.duration > 0)
-                                        ? Math.ceil(audio.duration * 1000) + 250
-                                        : 5400;
-                                    backupTimer = setTimeout(finishClap, durMs);
+                                    const dur = audio.duration;
+                                    const initialMs = (Number.isFinite(dur) && dur > 0)
+                                        ? Math.ceil(dur * 1000) + 250
+                                        : 5200;
+                                    backupTimer = setTimeout(scheduleRealPlaybackCheck, initialMs);
                                 }).catch(() => {
-                                    setTimeout(finishClap, 450);
+                                    // Playback blocked or failed -> hold until natural applause length elapses
+                                    backupTimer = setTimeout(finishClap, 4900);
                                 });
                             } else {
-                                backupTimer = setTimeout(finishClap, 5400);
+                                backupTimer = setTimeout(scheduleRealPlaybackCheck, 5200);
                             }
 
                             if (fadeInMs > 0) {
@@ -5629,7 +5909,7 @@
                 if (sceneId === 'scene-lyrics') {
                     animateLyricsGarland();
                 } else if (sceneId === 'scene-cake') {
-                    triggerCakeBannerEntrance();
+                    triggerCakeSceneEntrance();
                     if (!state.candlesDone) {
                         SoundEngine.startBirthdayMusic(350);
                     }
@@ -6295,17 +6575,17 @@
                 container.innerHTML = '';
 
                 const palette = {
-                    sage: { fill: 'url(#flagGradSage)', border: '#6B8061', text: '#FFFDF8' },
-                    teal: { fill: 'url(#flagGradTeal)', border: '#557373', text: '#FFFDF8' },
-                    ivory: { fill: 'url(#flagGradIvory)', border: '#B99E72', text: '#352D26' },
-                    mustard: { fill: 'url(#flagGradMustard)', border: '#AF8E46', text: '#382F24' },
-                    terracotta: { fill: 'url(#flagGradTerracotta)', border: '#9E624B', text: '#FFFDF8' }
+                    pearl: { fill: 'url(#flagGradPearl)', border: '#C7B084', text: '#352D26' },
+                    ivory: { fill: 'url(#flagGradIvory)', border: '#BCA273', text: '#352D26' },
+                    beige: { fill: 'url(#flagGradBeige)', border: '#B49869', text: '#383029' },
+                    champagne: { fill: 'url(#flagGradChampagne)', border: '#AC8C54', text: '#2F2821' },
+                    sage: { fill: 'url(#flagGradSage)', border: '#6F8266', text: '#FFFEFA' }
                 };
 
                 const rows = [
                     {
                         letters: 'HAPPY'.split(''),
-                        swatches: ['sage', 'ivory', 'mustard', 'terracotta', 'teal'],
+                        swatches: ['sage', 'pearl', 'champagne', 'beige', 'ivory'],
                         p0: { x: 34, y: 14 },
                         p1: { x: 190, y: 40 },
                         p2: { x: 346, y: 14 },
@@ -6313,11 +6593,11 @@
                         tEnd: 0.78,
                         w: 27,
                         h: 31,
-                        baseDelay: 120
+                        baseDelay: 160
                     },
                     {
                         letters: 'BIRTHDAY'.split(''),
-                        swatches: ['terracotta', 'ivory', 'teal', 'mustard', 'sage', 'terracotta', 'ivory', 'teal'],
+                        swatches: ['ivory', 'beige', 'sage', 'pearl', 'champagne', 'ivory', 'sage', 'beige'],
                         p0: { x: 16, y: 62 },
                         p1: { x: 190, y: 96 },
                         p2: { x: 364, y: 62 },
@@ -6325,7 +6605,7 @@
                         tEnd: 0.86,
                         w: 26,
                         h: 30,
-                        baseDelay: 380
+                        baseDelay: 410
                     }
                 ];
 
@@ -6374,24 +6654,54 @@
                 });
             }
 
-            let cakeBannerTimer = null;
-            function triggerCakeBannerEntrance() {
-                const wrap = document.getElementById('cake-bday-banner');
-                if (!wrap) return;
-                if (cakeBannerTimer) {
-                    clearTimeout(cakeBannerTimer);
-                    cakeBannerTimer = null;
-                }
+            let cakeEntranceTimers = [];
+            let cakeEntranceDone = false;
+
+            function triggerCakeSceneEntrance() {
+                const banner = document.getElementById('cake-bday-banner');
+                const leftBalloons = document.getElementById('cake-balloons-left');
+                const rightBalloons = document.getElementById('cake-balloons-right');
+                const cakeSvg = document.getElementById('cake-svg');
+                if (!banner || !cakeSvg) return;
+                if (cakeEntranceDone) return;
+                cakeEntranceDone = true;
+
+                cakeEntranceTimers.forEach((id) => clearTimeout(id));
+                cakeEntranceTimers = [];
+
                 if (prefersReducedMotion) {
-                    wrap.classList.add('ready');
+                    banner.classList.add('ready');
+                    if (leftBalloons) leftBalloons.classList.add('ready');
+                    if (rightBalloons) rightBalloons.classList.add('ready');
+                    cakeSvg.classList.add('ready');
                     return;
                 }
-                wrap.classList.remove('ready');
-                void wrap.offsetHeight;
-                cakeBannerTimer = setTimeout(() => {
-                    wrap.classList.add('ready');
-                    cakeBannerTimer = null;
-                }, 80);
+
+                // 1. Banner gently descends from above & flags stagger smoothly
+                cakeEntranceTimers.push(setTimeout(() => {
+                    banner.classList.add('ready');
+                }, 70));
+
+                // 2. Balloons float upwards from left & right edges
+                cakeEntranceTimers.push(setTimeout(() => {
+                    if (leftBalloons) leftBalloons.classList.add('ready');
+                    if (rightBalloons) rightBalloons.classList.add('ready');
+                }, 380));
+
+                // 3. Cake gracefully appears in the centre
+                cakeEntranceTimers.push(setTimeout(() => {
+                    cakeSvg.classList.add('ready');
+                }, 640));
+
+                // Start slow gentle floating idle sway after entrance settles
+                cakeEntranceTimers.push(setTimeout(() => {
+                    if (leftBalloons) leftBalloons.classList.add('floating');
+                    if (rightBalloons) rightBalloons.classList.add('floating');
+                }, 1580));
+            }
+
+            function triggerCakeBannerEntrance() {
+                triggerCakeSceneEntrance();
             }
 
             const CANDLE_POSITIONS = [
@@ -6887,11 +7197,17 @@
                 { text: 'Here, take the key. No need to say thanks.', mood: 'suspicious' }
             ];
 
+            let postgameRenderTimer = null;
+            let lastPostgameTapAt = 0;
+
             function startPostgameReaction() {
                 state.postgameStep = 0;
+                state.postgameAnimating = false;
                 state.keyReady = false;
+                const scenePostgame = document.getElementById('scene-postgame');
                 const reactionStage = document.getElementById('postgame-reaction-stage');
                 const keyStage = document.getElementById('key-reveal-stage');
+                scenePostgame.classList.add('postgame-tappable');
                 reactionStage.style.display = 'flex';
                 keyStage.classList.remove('visible');
                 renderPostgameLine(0);
@@ -6902,40 +7218,58 @@
                 const pikaMount = document.getElementById('postgame-pikachu-mount');
                 const captionEl = document.getElementById('postgame-caption');
 
+                if (postgameRenderTimer) {
+                    clearTimeout(postgameRenderTimer);
+                    postgameRenderTimer = null;
+                }
+                state.postgameAnimating = true;
                 captionEl.style.opacity = '0';
                 captionEl.style.transform = 'translateY(6px)';
                 pikaMount.style.transform = 'scale(0.95)';
 
-                setTimeout(() => {
+                postgameRenderTimer = setTimeout(() => {
+                    postgameRenderTimer = null;
                     mountPikachu(pikaMount, item.mood);
                     captionEl.textContent = item.text;
                     captionEl.style.opacity = '1';
                     captionEl.style.transform = 'translateY(0)';
                     pikaMount.style.transform = 'scale(1)';
+                    setTimeout(() => {
+                        state.postgameAnimating = false;
+                    }, 120);
                 }, 160);
             }
 
-            function advancePostgame() {
-                if (state.isTransitioning || state.keyReady) return;
+            function advancePostgame(e) {
+                if (state.currentScene !== 'scene-postgame' || state.isTransitioning || state.keyReady || state.postgameAnimating) return;
+                if (e && e.target && typeof e.target.closest === 'function' && e.target.closest('#music-toggle-btn, #asset-loader-pill, #golden-key-btn')) {
+                    return;
+                }
+                const now = performance.now();
+                if (now - lastPostgameTapAt < 80) return;
+                lastPostgameTapAt = now;
+
                 if (state.postgameStep < POSTGAME_LINES.length - 1) {
                     state.postgameStep++;
                     SoundEngine.playSoftChime(523.25 + state.postgameStep * 45, 0.22);
                     renderPostgameLine(state.postgameStep);
                 } else {
-                    // Reveal the golden key (only after game is genuinely completed)
+                    // Reveal the golden key (only after game is genuinely completed and final line is shown)
                     if (!state.gameCompleted) return;
                     state.keyReady = true;
+                    document.getElementById('scene-postgame').classList.remove('postgame-tappable');
                     SoundEngine.playChord([587.33, 739.99, 880]);
                     document.getElementById('postgame-reaction-stage').style.display = 'none';
                     document.getElementById('key-reveal-stage').classList.add('visible');
                 }
             }
 
-            document.getElementById('postgame-reaction-stage').addEventListener('click', advancePostgame);
+            document.getElementById('scene-postgame').addEventListener('click', advancePostgame);
             document.getElementById('postgame-reaction-stage').addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    advancePostgame();
+                    e.stopPropagation();
+                    advancePostgame(e);
                 }
             });
 
@@ -7304,22 +7638,33 @@
             /* =====================================================================
                CONVERSATION ENDING: "Did that make you laugh?" (YES / NO)
                ===================================================================== */
+            const LAUGH_NO_RESPONSES = [
+                'Not even a tiny secret smile? Come on, be honest...',
+                'Tough crowd, Bacchi Madam! Let\'s pretend you giggled a little?',
+                'Alright, alright, my mind tried its best!'
+            ];
+            let laughHandlersBound = false;
+
             function resetLaughOverlayUI() {
                 document.getElementById('laugh-eyebrow').classList.remove('hidden');
                 const questionEl = document.getElementById('laugh-question');
                 questionEl.textContent = 'Did that make you laugh?';
                 questionEl.classList.remove('hidden');
+
                 const resp = document.getElementById('laugh-response');
                 resp.textContent = '';
-                resp.className = 'font-serif-editorial italic text-[1.08rem] text-[#6E6359] mt-3 min-h-[28px] hidden';
+                resp.classList.add('hidden');
+
+                const giftEl = document.getElementById('laugh-gift-message');
+                giftEl.textContent = '';
+                giftEl.classList.add('hidden');
+
                 document.getElementById('laugh-buttons-initial').classList.remove('hidden');
-                document.getElementById('laugh-buttons-initial').classList.add('flex');
-                document.getElementById('laugh-buttons-retry').classList.add('hidden');
-                document.getElementById('laugh-buttons-retry').classList.remove('flex');
                 document.getElementById('laugh-buttons-next').classList.add('hidden');
             }
 
             function showLaughOverlay() {
+                state.laughNoCount = 0;
                 resetLaughOverlayUI();
                 const overlay = document.getElementById('laugh-overlay');
                 overlay.classList.add('visible');
@@ -7328,47 +7673,52 @@
                 SoundEngine.playSoftChime(587.33, 0.32);
             }
 
-            document.getElementById('btn-laugh-yes').addEventListener('click', (e) => {
-                e.stopPropagation();
-                SoundEngine.playChord([523.25, 659.25, 783.99]);
-                document.getElementById('laugh-eyebrow').classList.add('hidden');
-                document.getElementById('laugh-question').classList.add('hidden');
-                const resp = document.getElementById('laugh-response');
-                resp.textContent = '"That was a gift from me... to make you laugh."';
-                resp.className = 'font-serif-editorial italic text-[1.35rem] leading-snug text-[#2D2926]';
+            function bindLaughOverlayHandlers() {
+                if (laughHandlersBound) return;
+                laughHandlersBound = true;
 
-                document.getElementById('laugh-buttons-initial').classList.add('hidden');
-                document.getElementById('laugh-buttons-initial').classList.remove('flex');
-                document.getElementById('laugh-buttons-retry').classList.add('hidden');
-                document.getElementById('laugh-buttons-retry').classList.remove('flex');
-                document.getElementById('laugh-buttons-next').classList.remove('hidden');
-            });
+                document.getElementById('btn-laugh-yes').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const overlay = document.getElementById('laugh-overlay');
+                    if (!overlay.classList.contains('visible')) return;
 
-            document.getElementById('btn-laugh-no').addEventListener('click', (e) => {
-                e.stopPropagation();
-                state.laughNoCount++;
-                SoundEngine.playSoftChime(440, 0.25);
+                    SoundEngine.playChord([523.25, 659.25, 783.99]);
+                    document.getElementById('laugh-eyebrow').classList.add('hidden');
+                    document.getElementById('laugh-question').classList.add('hidden');
+                    document.getElementById('laugh-buttons-initial').classList.add('hidden');
 
-                const playfulLines = [
-                    '"Not even a tiny secret smile? Come on, be honest..."',
-                    '"Tough crowd, Bacchi Madam! Let\'s pretend you giggled a little?"',
-                    '"Alright, alright, my mind tried its best!"'
-                ];
-                const resp = document.getElementById('laugh-response');
-                resp.textContent = playfulLines[Math.min(state.laughNoCount - 1, playfulLines.length - 1)];
-                resp.classList.remove('hidden');
+                    const resp = document.getElementById('laugh-response');
+                    resp.textContent = '';
+                    resp.classList.add('hidden');
 
-                document.getElementById('laugh-buttons-initial').classList.add('hidden');
-                document.getElementById('laugh-buttons-initial').classList.remove('flex');
-                document.getElementById('laugh-buttons-retry').classList.remove('hidden');
-                document.getElementById('laugh-buttons-retry').classList.add('flex');
-            });
+                    const giftEl = document.getElementById('laugh-gift-message');
+                    giftEl.textContent = 'That was a gift from me... to make you laugh.';
+                    giftEl.classList.remove('hidden');
 
-            document.getElementById('btn-laugh-retry').addEventListener('click', (e) => {
-                e.stopPropagation();
-                SoundEngine.playSoftChime(523.25, 0.2);
-                resetLaughOverlayUI();
-            });
+                    document.getElementById('laugh-buttons-next').classList.remove('hidden');
+                });
+
+                document.getElementById('btn-laugh-no').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const overlay = document.getElementById('laugh-overlay');
+                    if (!overlay.classList.contains('visible')) return;
+
+                    state.laughNoCount++;
+                    SoundEngine.playSoftChime(440, 0.25);
+
+                    const lineIdx = Math.min(state.laughNoCount - 1, LAUGH_NO_RESPONSES.length - 1);
+                    const resp = document.getElementById('laugh-response');
+                    resp.textContent = LAUGH_NO_RESPONSES[lineIdx];
+                    resp.classList.remove('hidden');
+
+                    document.getElementById('laugh-eyebrow').classList.remove('hidden');
+                    document.getElementById('laugh-question').classList.remove('hidden');
+                    document.getElementById('laugh-buttons-initial').classList.remove('hidden');
+                    document.getElementById('laugh-buttons-next').classList.add('hidden');
+                });
+
+                document.getElementById('btn-to-prediction').addEventListener('click', goToPredictionScene);
+            }
 
             function goToPredictionScene(e) {
                 if (e) e.stopPropagation();
@@ -7377,7 +7727,7 @@
                 transitionToScene('scene-prediction', 'full');
             }
 
-            document.getElementById('btn-to-prediction').addEventListener('click', goToPredictionScene);
+            bindLaughOverlayHandlers();
 
             /* =====================================================================
                EXPERIENCE FIVE: THE FINAL PREDICTION (3D FLIP STATIONERY CARD)
