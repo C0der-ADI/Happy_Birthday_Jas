@@ -28,10 +28,10 @@
             --text-primary: #2D2926;
             --text-secondary: #766B62;
             --text-muted: #9A8F84;
-            --border-gold: #CBB386;
-            --border-gold-soft: rgba(203, 179, 134, 0.44);
+            --border-gold: #C1A470;
+            --border-gold-soft: rgba(186, 157, 104, 0.56);
             --gold-highlight: #E5D6B8;
-            --gold-deep: #A68A56;
+            --gold-deep: #967844;
             --sage-leaf: #8D9B84;
             --sage-light: #B0BDA7;
             --sage-dark: #697761;
@@ -76,7 +76,7 @@
             position: fixed;
             inset: 0;
             background:
-                radial-gradient(ellipse 84% 62% at 50% 34%, rgba(255, 253, 248, 0.92) 0%, rgba(250, 247, 242, 0.97) 64%, rgba(242, 236, 226, 1) 100%);
+                radial-gradient(ellipse 84% 62% at 50% 34%, rgba(253, 249, 242, 0.95) 0%, rgba(248, 242, 232, 0.98) 60%, rgba(238, 230, 217, 1) 100%);
             pointer-events: none;
             z-index: 0;
         }
@@ -459,12 +459,12 @@
             position: relative;
             width: 100%;
             height: 100%;
-            background: linear-gradient(155deg, #FFFEFB 0%, #F7F2E9 100%);
+            background: linear-gradient(155deg, #FFFEFB 0%, #F3EAD9 100%);
             border-radius: 10px;
-            border: 1px solid rgba(203, 179, 134, 0.68);
+            border: 1px solid rgba(178, 149, 96, 0.86);
             box-shadow:
-                0 18px 38px rgba(72, 58, 42, 0.11),
-                0 4px 12px rgba(72, 58, 42, 0.06),
+                0 18px 38px rgba(68, 53, 38, 0.14),
+                0 4px 12px rgba(68, 53, 38, 0.08),
                 inset 0 0 0 5px rgba(255, 253, 250, 0.72);
             overflow: visible;
         }
@@ -492,10 +492,10 @@
             width: 52px;
             height: 52px;
             border-radius: 50%;
-            background: radial-gradient(circle at 35% 32%, #FFFDF7 0%, #EFE5D3 65%, #DFCFAF 100%);
-            border: 1.5px solid rgba(188, 162, 114, 0.75);
+            background: radial-gradient(circle at 35% 32%, #FFFDF7 0%, #EDE1CC 65%, #D8C4A0 100%);
+            border: 1.5px solid rgba(168, 138, 86, 0.9);
             box-shadow:
-                0 4px 10px rgba(72, 58, 42, 0.14),
+                0 4px 11px rgba(68, 53, 38, 0.18),
                 inset 0 1px 2px rgba(255, 255, 255, 0.9);
             display: flex;
             align-items: center;
@@ -539,8 +539,8 @@
             padding: clamp(28px, 6.2vw, 40px) clamp(20px, 5vw, 32px);
             text-align: center;
             box-shadow:
-                0 20px 50px rgba(76, 61, 45, 0.08),
-                0 4px 14px rgba(76, 61, 45, 0.04);
+                0 20px 50px rgba(68, 53, 38, 0.11),
+                0 4px 14px rgba(68, 53, 38, 0.06);
             opacity: 0;
             transform: scale(0.84) rotate(12deg);
             pointer-events: none;
@@ -554,7 +554,7 @@
             position: absolute;
             inset: 8px;
             border-radius: 12px;
-            border: 1px solid rgba(203, 179, 134, 0.38);
+            border: 1px solid rgba(184, 154, 100, 0.52);
             pointer-events: none;
         }
 
@@ -574,9 +574,12 @@
         }
 
         .cake-banner-wrap {
-            width: min(94vw, 390px);
-            aspect-ratio: 380 / 116;
-            max-height: 19dvh;
+            position: relative;
+            top: clamp(14px, calc((100dvh - 560px) * 0.46), 148px);
+            z-index: 3;
+            width: min(88vw, 372px);
+            aspect-ratio: 380 / 120;
+            max-height: 20dvh;
             flex-shrink: 0;
             pointer-events: none;
             margin-top: clamp(2px, 1dvh, 10px);
@@ -729,6 +732,7 @@
         #scene-npc {
             justify-content: flex-end;
             padding-bottom: calc(20px + var(--safe-bottom));
+            cursor: pointer;
         }
 
         .npc-stage {
@@ -1436,8 +1440,8 @@
             background: var(--card-white);
             border: 1px solid var(--border-gold);
             box-shadow:
-                0 18px 44px rgba(72, 58, 42, 0.09),
-                0 4px 14px rgba(72, 58, 42, 0.04);
+                0 18px 44px rgba(68, 53, 38, 0.12),
+                0 4px 14px rgba(68, 53, 38, 0.06);
             padding: 22px 20px;
             display: flex;
             flex-direction: column;
@@ -1451,7 +1455,7 @@
             position: absolute;
             inset: 9px;
             border-radius: 12px;
-            border: 1px solid rgba(203, 179, 134, 0.38);
+            border: 1px solid rgba(184, 154, 100, 0.52);
             pointer-events: none;
         }
 
@@ -1488,7 +1492,7 @@
             width: min(85vw, 420px);
             height: min(85vw, 420px);
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(229, 214, 184, 0.34) 0%, rgba(250, 247, 242, 0) 70%);
+            background: radial-gradient(circle, rgba(220, 200, 165, 0.28) 0%, rgba(250, 247, 242, 0) 70%);
             pointer-events: none;
             z-index: 0;
         }
@@ -1500,7 +1504,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 15px;
+            gap: 16px;
             opacity: 0;
             transform: translateY(14px);
             transition: opacity 1.1s ease 0.2s, transform 1.1s ease 0.2s;
@@ -1509,6 +1513,288 @@
         #scene-closing.active .closing-content {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        #scene-closing.closing-awaiting-tap {
+            cursor: pointer;
+        }
+
+        /* Secret Personal Post-Credit Letter on Final Closing Screen */
+        .closing-continue-cue {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: clamp(22px, 5.5dvh, 42px);
+            white-space: nowrap;
+            z-index: 4;
+        }
+
+        .secret-letter-trigger {
+            position: absolute;
+            left: max(22px, calc(50% - 186px));
+            bottom: clamp(26px, 7.2dvh, 72px);
+            z-index: 12;
+            width: clamp(72px, 19vw, 86px);
+            aspect-ratio: 1.42 / 1;
+            border: 0;
+            padding: 0;
+            background: transparent;
+            opacity: 0;
+            pointer-events: none;
+            cursor: default;
+            transform: translateY(14px) scale(0.68) rotate(-10deg);
+            transition:
+                opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .secret-letter-trigger.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1) rotate(-5deg);
+        }
+
+        .secret-letter-trigger.ready {
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        .secret-letter-trigger.opening {
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(18px, -16px) scale(1.18) rotate(0deg);
+            transition:
+                opacity 0.38s ease 0.22s,
+                transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .secret-letter-trigger.opened {
+            opacity: 0;
+            pointer-events: none;
+            visibility: hidden;
+        }
+
+        .secret-env-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 7px;
+            background: linear-gradient(155deg, #FFFEFB 0%, #EFE5D3 100%);
+            border: 1.15px solid rgba(174, 144, 90, 0.92);
+            box-shadow:
+                0 10px 26px rgba(68, 53, 38, 0.17),
+                0 3px 9px rgba(68, 53, 38, 0.10),
+                inset 0 0 0 2.5px rgba(255, 253, 250, 0.72);
+            overflow: visible;
+        }
+
+        .secret-env-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            transform-origin: top center;
+            transition: transform 0.48s cubic-bezier(0.32, 0.05, 0.25, 1);
+            z-index: 3;
+        }
+
+        .secret-letter-trigger.opening .secret-env-flap {
+            transform: rotateX(162deg);
+        }
+
+        .secret-env-seal {
+            position: absolute;
+            left: 50%;
+            top: 53%;
+            transform: translate(-50%, -50%);
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #FFFDF8 0%, #EADCBF 70%, #D5BF97 100%);
+            border: 1.15px solid rgba(164, 134, 80, 0.94);
+            box-shadow: 0 2px 6px rgba(68, 53, 38, 0.20);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 4;
+            transition: opacity 0.26s ease, transform 0.26s ease;
+        }
+
+        .secret-letter-trigger.opening .secret-env-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.65);
+        }
+
+        /* Playful popping !! alert above sealed letter */
+        .secret-letter-bangs {
+            position: absolute;
+            top: -26px;
+            right: -12px;
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            pointer-events: none;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 700;
+            font-size: 1.48rem;
+            line-height: 1;
+            color: #8E6E37;
+            text-shadow: 0 2px 6px rgba(130, 102, 54, 0.26);
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+
+        .secret-letter-trigger.visible .secret-letter-bangs span {
+            display: inline-block;
+            transform-origin: bottom center;
+            animation: secretExclaimPop 1.28s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+        }
+
+        .secret-letter-trigger.visible .secret-letter-bangs span:nth-child(2) {
+            animation-delay: 0.14s;
+            transform: rotate(10deg);
+        }
+
+        .secret-letter-trigger.opening .secret-letter-bangs,
+        .secret-letter-trigger.opened .secret-letter-bangs,
+        .secret-letter-bangs.dismissed {
+            opacity: 0;
+            transform: translateY(-6px) scale(0.75);
+        }
+
+        .secret-letter-bangs.dismissed span {
+            animation: none !important;
+        }
+
+        @keyframes secretExclaimPop {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(0.92);
+                opacity: 0.82;
+            }
+
+            35% {
+                transform: translateY(-7px) scale(1.18);
+                opacity: 1;
+            }
+
+            65% {
+                transform: translateY(-1px) scale(0.98);
+                opacity: 0.94;
+            }
+        }
+
+        /* Large Open Secret Letter Presentation */
+        .secret-letter-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 26;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: calc(20px + var(--safe-top)) 20px calc(28px + var(--safe-bottom)) 20px;
+            background: rgba(250, 247, 242, 0.74);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.55s ease;
+        }
+
+        .secret-letter-overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .secret-letter-sheet {
+            position: relative;
+            width: min(82vw, 348px);
+            background:
+                radial-gradient(circle at 18% 14%, rgba(255, 255, 255, 0.72) 0%, transparent 55%),
+                linear-gradient(164deg, #FFFEFC 0%, #FAF4E8 56%, #F0E6D3 100%);
+            border: 1px solid rgba(182, 152, 98, 0.86);
+            border-radius: 14px;
+            padding: clamp(28px, 6.5vw, 36px) clamp(22px, 5.5vw, 30px) clamp(94px, 23vw, 114px) clamp(22px, 5.5vw, 30px);
+            text-align: left;
+            overflow: visible;
+            box-shadow:
+                0 24px 56px rgba(68, 53, 38, 0.16),
+                0 6px 18px rgba(68, 53, 38, 0.09),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+            opacity: 0;
+            transform: translate(-18%, 24%) scale(0.46) rotate(-7deg);
+            transition:
+                opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.92s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .secret-letter-overlay.visible .secret-letter-sheet {
+            opacity: 1;
+            transform: translate(0, 0) scale(1) rotate(0deg);
+        }
+
+        /* Subtle cotton stationery inner border */
+        .secret-letter-sheet::before {
+            content: '';
+            position: absolute;
+            inset: 9px;
+            border-radius: 9px;
+            border: 1px solid rgba(184, 154, 100, 0.52);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .secret-letter-paper-grain {
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            pointer-events: none;
+            opacity: 0.55;
+            z-index: 0;
+        }
+
+        .secret-letter-body {
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-serif);
+            font-size: clamp(1.06rem, 4.15vw, 1.2rem);
+            line-height: 1.58;
+            color: #322C27;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .secret-letter-signoff {
+            margin-top: 6px;
+            font-style: italic;
+            color: #5E5247;
+        }
+
+        /* Intentionally imperfect peeking cat sticker extending beyond lower-right corner */
+        .secret-letter-cat {
+            position: absolute;
+            right: clamp(-30px, -6.5vw, -22px);
+            bottom: clamp(-30px, -6.5vw, -22px);
+            width: clamp(196px, 52vw, 242px);
+            height: auto;
+            z-index: 4;
+            pointer-events: none;
+            user-select: none;
+            transform: rotate(-6.5deg) scale(0.88);
+            opacity: 0;
+            filter:
+                drop-shadow(0 7px 14px rgba(72, 58, 42, 0.18)) drop-shadow(0 1px 3px rgba(72, 58, 42, 0.10));
+            transition:
+                opacity 0.55s ease 0.36s,
+                transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.34s;
+        }
+
+        .secret-letter-overlay.visible .secret-letter-cat {
+            opacity: 1;
+            transform: rotate(-6.5deg) scale(1);
         }
 
         /* Unobtrusive sandbox-only PNG loader (stays hidden when PNGs load from folder) */
@@ -1611,11 +1897,11 @@
         }
 
         .lyrics-divider-line--left {
-            background: linear-gradient(to right, transparent, rgba(203, 179, 134, 0.72));
+            background: linear-gradient(to right, transparent, rgba(182, 152, 98, 0.82));
         }
 
         .lyrics-divider-line--right {
-            background: linear-gradient(to left, transparent, rgba(203, 179, 134, 0.72));
+            background: linear-gradient(to left, transparent, rgba(182, 152, 98, 0.82));
         }
 
         .lyrics-bottom-flora {
@@ -1702,6 +1988,30 @@
                 opacity 0.45s ease;
         }
 
+        @media (max-width: 640px) {
+            .secret-env-body {
+                border-width: 1.25px;
+                box-shadow:
+                    0 11px 26px rgba(68, 53, 38, 0.19),
+                    0 4px 10px rgba(68, 53, 38, 0.12),
+                    inset 0 0 0 2px rgba(255, 253, 250, 0.7);
+            }
+
+            .envelope-body {
+                border-width: 1.2px;
+                box-shadow:
+                    0 18px 38px rgba(68, 53, 38, 0.16),
+                    0 5px 12px rgba(68, 53, 38, 0.09),
+                    inset 0 0 0 4px rgba(255, 253, 250, 0.72);
+            }
+
+            .greeting-card,
+            .prediction-face,
+            .secret-letter-sheet {
+                border-width: 1.15px;
+            }
+        }
+
         /* =====================================================================
        REDUCED MOTION SUPPORT
        ===================================================================== */
@@ -1762,23 +2072,23 @@
                         <!-- Soft warm ivory, pearl & cream shading for realistic white rose petals -->
                         <radialGradient id="roseOuterGrad" cx="35%" cy="22%" r="80%">
                             <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="56%" stop-color="#FAF3E7" />
-                            <stop offset="100%" stop-color="#E2D1B7" />
+                            <stop offset="56%" stop-color="#F7EFE2" />
+                            <stop offset="100%" stop-color="#DECBAE" />
                         </radialGradient>
                         <radialGradient id="roseCupGrad" cx="42%" cy="26%" r="76%">
                             <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="50%" stop-color="#F6ECDC" />
-                            <stop offset="100%" stop-color="#DBC5A3" />
+                            <stop offset="50%" stop-color="#F4E7D2" />
+                            <stop offset="100%" stop-color="#D4BA92" />
                         </radialGradient>
                         <radialGradient id="roseInnerGrad" cx="48%" cy="32%" r="72%">
                             <stop offset="0%" stop-color="#FFFDF9" />
-                            <stop offset="52%" stop-color="#F2E4CC" />
-                            <stop offset="100%" stop-color="#D4BA93" />
+                            <stop offset="52%" stop-color="#EFE0C6" />
+                            <stop offset="100%" stop-color="#C9AC81" />
                         </radialGradient>
                         <radialGradient id="roseHeartGrad" cx="50%" cy="42%" r="68%">
                             <stop offset="0%" stop-color="#FFFDF8" />
-                            <stop offset="58%" stop-color="#EEDCC0" />
-                            <stop offset="100%" stop-color="#CAAE83" />
+                            <stop offset="58%" stop-color="#EAD6B6" />
+                            <stop offset="100%" stop-color="#BE9C6C" />
                         </radialGradient>
 
                         <!-- Natural muted sage-green botanical rose foliage gradients -->
@@ -1808,18 +2118,18 @@
                        C 71,3 66.5,6 61.5,8.5 L 59.5,12 L 57,10.5
                        C 53,13 48.5,15 43.5,15.5 L 40.5,18.5 L 38,16
                        C 34,17.5 29.5,17 24.5,15 L 21,17.5 L 19,15
-                       C 13,13 7,7 0,0 Z" fill="url(#roseLeafUpper)" stroke="#485B40" stroke-width="1"
+                       C 13,13 7,7 0,0 Z" fill="url(#roseLeafUpper)" stroke="#415439" stroke-width="1.08"
                                 stroke-linejoin="round" />
                             <!-- Subtle upper-half leaf highlight -->
                             <path d="M 3,-0.6 C 18,-13 44,-14 74,-0.4 C 46,-2 22,-2 3,-0.6 Z" fill="#C6D6BC"
                                 opacity="0.22" />
                             <!-- Central Midrib Vein -->
-                            <path d="M 1,0 Q 38,-1 74,0" fill="none" stroke="#DBE6D3" stroke-width="1.2"
-                                stroke-linecap="round" opacity="0.9" />
+                            <path d="M 1,0 Q 38,-1 74,0" fill="none" stroke="#DBE6D3" stroke-width="1.25"
+                                stroke-linecap="round" opacity="0.92" />
                             <!-- Feathered Lateral Veins -->
                             <path d="M 16,-0.4 Q 23,-6.5 31,-12 M 30,-0.6 Q 38,-7 46,-11.5 M 45,-0.6 Q 53,-5.5 60,-8
                        M 18,0.4 Q 25,6.5 33,12 M 33,0.6 Q 41,7 49,11.5 M 48,0.6 Q 55,5.5 62,8" fill="none"
-                                stroke="#D3E0C9" stroke-width="0.82" stroke-linecap="round" opacity="0.78" />
+                                stroke="#D3E0C9" stroke-width="0.86" stroke-linecap="round" opacity="0.82" />
                         </g>
 
                         <!-- Slightly darker shaded rose leaf variant for natural botanical depth -->
@@ -1832,13 +2142,13 @@
                        C 71,3 66.5,6 61.5,8.5 L 59.5,12 L 57,10.5
                        C 53,13 48.5,15 43.5,15.5 L 40.5,18.5 L 38,16
                        C 34,17.5 29.5,17 24.5,15 L 21,17.5 L 19,15
-                       C 13,13 7,7 0,0 Z" fill="url(#roseLeafShade)" stroke="#44563C" stroke-width="1"
+                       C 13,13 7,7 0,0 Z" fill="url(#roseLeafShade)" stroke="#3D4E35" stroke-width="1.08"
                                 stroke-linejoin="round" />
-                            <path d="M 1,0 Q 38,-1 74,0" fill="none" stroke="#CBD9C2" stroke-width="1.1"
-                                stroke-linecap="round" opacity="0.82" />
+                            <path d="M 1,0 Q 38,-1 74,0" fill="none" stroke="#CBD9C2" stroke-width="1.15"
+                                stroke-linecap="round" opacity="0.86" />
                             <path d="M 17,-0.4 Q 24,-6.5 32,-12 M 31,-0.6 Q 39,-7 47,-11.5 M 46,-0.6 Q 54,-5.5 61,-8
                        M 19,0.4 Q 26,6.5 34,12 M 34,0.6 Q 42,7 50,11.5 M 49,0.6 Q 56,5.5 63,8" fill="none"
-                                stroke="#C5D4BB" stroke-width="0.78" stroke-linecap="round" opacity="0.72" />
+                                stroke="#C5D4BB" stroke-width="0.84" stroke-linecap="round" opacity="0.78" />
                         </g>
 
                         <!-- Realistic Compound 3-Leaflet Rose Sprig -->
@@ -1885,57 +2195,57 @@
                                 <!-- 7 organically scalloped, overlapping outer guard petals -->
                                 <path
                                     d="M 0,-31 C 10,-33 21,-28 24,-18 C 26,-9 19,-1 10,2 C 0,4 -10,2 -18,-4 C -24,-12 -21,-26 -10,-30 C -6,-31 -3,-30 0,-31 Z"
-                                    fill="url(#roseOuterGrad)" stroke="#C3AE8E" stroke-width="0.88" />
+                                    fill="url(#roseOuterGrad)" stroke="#B2976F" stroke-width="0.98" />
                                 <path
                                     d="M 16,-25 C 27,-22 34,-12 31,-1 C 28,9 18,13 8,10 C 2,7 2,-4 6,-13 C 8,-19 11,-24 16,-25 Z"
-                                    fill="url(#roseOuterGrad)" stroke="#C3AE8E" stroke-width="0.88" />
+                                    fill="url(#roseOuterGrad)" stroke="#B2976F" stroke-width="0.98" />
                                 <path
                                     d="M -16,-25 C -27,-22 -34,-12 -31,-1 C -28,9 -18,13 -8,10 C -2,7 -2,-4 -6,-13 C -8,-19 -11,-24 -16,-25 Z"
-                                    fill="url(#roseOuterGrad)" stroke="#C3AE8E" stroke-width="0.88" />
+                                    fill="url(#roseOuterGrad)" stroke="#B2976F" stroke-width="0.98" />
                                 <path
                                     d="M 28,-2 C 34,9 29,22 18,26 C 8,29 -1,22 -2,13 C -2,5 8,-2 18,-4 C 23,-4 26,-4 28,-2 Z"
-                                    fill="url(#roseOuterGrad)" stroke="#C3AE8E" stroke-width="0.88" />
+                                    fill="url(#roseOuterGrad)" stroke="#B2976F" stroke-width="0.98" />
                                 <path
                                     d="M -28,-2 C -34,9 -29,22 -18,26 C -8,29 1,22 2,13 C 2,5 -8,-2 -18,-4 C -23,-4 -26,-4 -28,-2 Z"
-                                    fill="url(#roseOuterGrad)" stroke="#C3AE8E" stroke-width="0.88" />
+                                    fill="url(#roseOuterGrad)" stroke="#B2976F" stroke-width="0.98" />
                                 <path
                                     d="M -18,17 C -12,30 0,33 12,29 C 20,25 22,15 16,9 C 8,5 -8,5 -16,9 C -19,12 -19,15 -18,17 Z"
-                                    fill="url(#roseOuterGrad)" stroke="#C3AE8E" stroke-width="0.88" />
+                                    fill="url(#roseOuterGrad)" stroke="#B2976F" stroke-width="0.98" />
                             </g>
 
                             <!-- Layer 2: 6 cupped mid-bowl petals with sunlit ivory rims -->
                             <g class="rose-mid">
                                 <path d="M -16,-16 C -8,-25 8,-25 17,-16 C 21,-8 15,2 0,3 C -15,2 -21,-8 -16,-16 Z"
-                                    fill="url(#roseCupGrad)" stroke="#BFA783" stroke-width="0.85" />
+                                    fill="url(#roseCupGrad)" stroke="#AC8F64" stroke-width="0.95" />
                                 <path d="M 12,-17 C 22,-11 25,2 17,12 C 10,18 -1,14 -3,6 C -4,-3 4,-14 12,-17 Z"
-                                    fill="url(#roseCupGrad)" stroke="#BFA783" stroke-width="0.85" />
+                                    fill="url(#roseCupGrad)" stroke="#AC8F64" stroke-width="0.95" />
                                 <path d="M -12,-17 C -22,-11 -25,2 -17,12 C -10,18 1,14 3,6 C 4,-3 -4,-14 -12,-17 Z"
-                                    fill="url(#roseCupGrad)" stroke="#BFA783" stroke-width="0.85" />
+                                    fill="url(#roseCupGrad)" stroke="#AC8F64" stroke-width="0.95" />
                                 <path d="M -19,3 C -19,15 -8,23 5,21 C 14,19 18,10 13,2 C 6,-4 -12,-4 -19,3 Z"
-                                    fill="url(#roseCupGrad)" stroke="#BFA783" stroke-width="0.85" />
+                                    fill="url(#roseCupGrad)" stroke="#AC8F64" stroke-width="0.95" />
                                 <path d="M 19,2 C 19,14 9,22 -4,20 C -13,18 -16,9 -11,1 C -4,-5 12,-5 19,2 Z"
-                                    fill="#FFFDF9" stroke="#BFA783" stroke-width="0.82" />
+                                    fill="#FFFDF9" stroke="#AC8F64" stroke-width="0.92" />
                             </g>
 
                             <!-- Layer 3: 5 tightly cupped inner embracing petals -->
                             <g class="rose-inner">
                                 <path d="M -11,-9 C -5,-17 6,-17 12,-9 C 15,-2 9,5 0,5 C -9,5 -15,-2 -11,-9 Z"
-                                    fill="url(#roseInnerGrad)" stroke="#BA9F77" stroke-width="0.82" />
+                                    fill="url(#roseInnerGrad)" stroke="#A68659" stroke-width="0.92" />
                                 <path d="M -13,-1 C -14,7 -7,14 2,13 C 9,12 11,4 6,-2 C 0,-6 -10,-6 -13,-1 Z"
-                                    fill="url(#roseInnerGrad)" stroke="#BA9F77" stroke-width="0.82" />
+                                    fill="url(#roseInnerGrad)" stroke="#A68659" stroke-width="0.92" />
                                 <path d="M 13,-1 C 14,7 7,14 -2,13 C -9,12 -11,4 -6,-2 C 0,-6 10,-6 13,-1 Z"
-                                    fill="#FFFBF3" stroke="#BA9F77" stroke-width="0.82" />
+                                    fill="#FFFBF3" stroke="#A68659" stroke-width="0.92" />
                                 <path d="M -9,6 C -4,14 5,14 10,6 C 11,1 5,-3 0,-2 C -5,-3 -11,1 -9,6 Z"
-                                    fill="url(#roseCupGrad)" stroke="#BA9F77" stroke-width="0.8" />
+                                    fill="url(#roseCupGrad)" stroke="#A68659" stroke-width="0.9" />
                             </g>
 
                             <!-- Layer 4: High-centered multi-turn spiral rose heart -->
                             <g class="rose-core">
-                                <circle cx="0" cy="-1" r="9.5" fill="url(#roseHeartGrad)" stroke="#B89B71"
-                                    stroke-width="0.78" />
+                                <circle cx="0" cy="-1" r="9.5" fill="url(#roseHeartGrad)" stroke="#A38355"
+                                    stroke-width="0.88" />
                                 <path
                                     d="M -7,-2 C -6.5,-9 4.5,-10 7.2,-4.5 C 9.2,1 4.2,7.5 -2.2,7 C -7.2,6.4 -8.8,0.5 -5,-3.4 C -2.2,-6.2 3.8,-5 4.4,-1.2 C 4.8,2.2 0.8,4 -1.6,2.2 C -3.4,0.8 -2,-2.2 0.6,-1.6 C 2,-1.2 1.8,0.8 0.2,0.8"
-                                    fill="none" stroke="#AE8F60" stroke-width="1.1" stroke-linecap="round" />
+                                    fill="none" stroke="#9A7848" stroke-width="1.22" stroke-linecap="round" />
                                 <!-- Delicate sunlit lip highlights along spiral edges -->
                                 <path d="M -6,-5 C -2,-9 4,-8 6,-4 M -5,4 C -1,7 4,6 6,2" fill="none" stroke="#FFFFFF"
                                     stroke-width="0.9" stroke-linecap="round" opacity="0.85" />
@@ -1947,30 +2257,30 @@
                             <g class="rose-outer">
                                 <!-- Outer unfurling guard petals curving gently away -->
                                 <path d="M -14,7 C -23,-3 -18,-19 -5,-24 C 2,-15 2,-2 -5,9 Z" fill="url(#roseOuterGrad)"
-                                    stroke="#C3AE8E" stroke-width="0.85" />
+                                    stroke="#B2976F" stroke-width="0.95" />
                                 <path d="M 14,7 C 23,-3 18,-19 5,-24 C -2,-15 -2,-2 5,9 Z" fill="url(#roseOuterGrad)"
-                                    stroke="#C3AE8E" stroke-width="0.85" />
+                                    stroke="#B2976F" stroke-width="0.95" />
                                 <!-- Calyx receptacle & curved sage sepals -->
                                 <path d="M -4,11 C -13,7 -20,1 -24,-4 C -16,2 -10,5 -2,8 Z" fill="#687D5F"
-                                    stroke="#4A5C42" stroke-width="0.7" />
-                                <path d="M 4,11 C 13,7 20,1 24,-4 C 16,2 10,5 2,8 Z" fill="#687D5F" stroke="#4A5C42"
-                                    stroke-width="0.7" />
-                                <path d="M -6,8 C -5,14 5,14 6,8 Z" fill="#5D7154" stroke="#4A5C42"
-                                    stroke-width="0.65" />
+                                    stroke="#43563B" stroke-width="0.78" />
+                                <path d="M 4,11 C 13,7 20,1 24,-4 C 16,2 10,5 2,8 Z" fill="#687D5F" stroke="#43563B"
+                                    stroke-width="0.78" />
+                                <path d="M -6,8 C -5,14 5,14 6,8 Z" fill="#5D7154" stroke="#43563B"
+                                    stroke-width="0.72" />
                             </g>
                             <g class="rose-mid">
                                 <path d="M -12,6 C -14,-8 -7,-23 0,-27 C 7,-23 14,-8 12,6 C 5,10 -5,10 -12,6 Z"
-                                    fill="url(#roseCupGrad)" stroke="#BFA783" stroke-width="0.85" />
+                                    fill="url(#roseCupGrad)" stroke="#AC8F64" stroke-width="0.95" />
                                 <path d="M -11,4 C -7,-7 -1,-18 7,-20 C 11,-11 10,1 6,7 C 0,9 -7,8 -11,4 Z"
-                                    fill="#FFFDF9" stroke="#BFA783" stroke-width="0.8" />
+                                    fill="#FFFDF9" stroke="#AC8F64" stroke-width="0.9" />
                             </g>
                             <g class="rose-inner">
                                 <path d="M -7,-8 C -5,-19 2,-23 7,-15 C 8,-7 3,-2 -3,-3 C -6,-4 -7,-6 -7,-8 Z"
-                                    fill="url(#roseInnerGrad)" stroke="#BA9F77" stroke-width="0.8" />
+                                    fill="url(#roseInnerGrad)" stroke="#A68659" stroke-width="0.9" />
                             </g>
                             <g class="rose-core">
                                 <path d="M -4.5,-14 C -2,-20 3.5,-20 4.8,-14 C 3,-11 -2.5,-11 -4.5,-14 Z"
-                                    fill="url(#roseHeartGrad)" stroke="#AE8F60" stroke-width="0.82" />
+                                    fill="url(#roseHeartGrad)" stroke="#9A7848" stroke-width="0.92" />
                                 <path d="M -3,-15 Q 0,-18 3,-14" fill="none" stroke="#FFFFFF" stroke-width="0.85"
                                     stroke-linecap="round" />
                             </g>
@@ -1980,19 +2290,19 @@
                         <g id="white-rose-bud-art">
                             <g class="rose-outer">
                                 <path d="M -9,5 C -11,-7 -5,-20 0,-24 C 5,-20 11,-7 9,5 Z" fill="url(#roseCupGrad)"
-                                    stroke="#C3AE8E" stroke-width="0.85" />
+                                    stroke="#B2976F" stroke-width="0.95" />
                                 <!-- Slender embracing sage sepals -->
                                 <path d="M -3,7 C -10,2 -15,-6 -16,-12 C -10,-6 -6,0 -1,4 Z" fill="#63785A"
-                                    stroke="#485B40" stroke-width="0.65" />
-                                <path d="M 3,7 C 10,2 15,-6 16,-12 C 10,-6 6,0 1,4 Z" fill="#63785A" stroke="#485B40"
-                                    stroke-width="0.65" />
-                                <path d="M 0,6 C -2,-1 -2,-7 0,-12 C 2,-7 2,-1 0,6 Z" fill="#708566" stroke="#485B40"
-                                    stroke-width="0.55" />
-                                <ellipse cx="0" cy="8" rx="5.2" ry="4" fill="#5D7154" stroke="#485B40"
-                                    stroke-width="0.6" />
+                                    stroke="#43563B" stroke-width="0.72" />
+                                <path d="M 3,7 C 10,2 15,-6 16,-12 C 10,-6 6,0 1,4 Z" fill="#63785A" stroke="#43563B"
+                                    stroke-width="0.72" />
+                                <path d="M 0,6 C -2,-1 -2,-7 0,-12 C 2,-7 2,-1 0,6 Z" fill="#708566" stroke="#43563B"
+                                    stroke-width="0.62" />
+                                <ellipse cx="0" cy="8" rx="5.2" ry="4" fill="#5D7154" stroke="#43563B"
+                                    stroke-width="0.68" />
                             </g>
                             <g class="rose-mid">
-                                <path d="M -5,-4 C -3,-14 2,-17 5,-7" fill="none" stroke="#B69A6F" stroke-width="0.9"
+                                <path d="M -5,-4 C -3,-14 2,-17 5,-7" fill="none" stroke="#A68659" stroke-width="0.98"
                                     stroke-linecap="round" />
                             </g>
                             <g class="rose-inner">
@@ -2240,20 +2550,22 @@
                     <div class="envelope-body">
                         <svg viewBox="0 0 290 204" width="100%" height="100%"
                             style="position:absolute;inset:0;border-radius:10px;">
-                            <path d="M 0,204 L 145,104 L 290,204 Z" fill="#F4EDE2" stroke="rgba(203,179,134,0.4)"
-                                stroke-width="1" />
-                            <path d="M 0,0 L 118,98 L 0,204 Z" fill="#FAF6EE" stroke="rgba(203,179,134,0.32)"
-                                stroke-width="1" />
-                            <path d="M 290,0 L 172,98 L 290,204 Z" fill="#FAF6EE" stroke="rgba(203,179,134,0.32)"
-                                stroke-width="1" />
+                            <path d="M 0,204 L 145,104 L 290,204 Z" fill="#EEE3D0" stroke="rgba(178,149,96,0.68)"
+                                stroke-width="1.15" />
+                            <path d="M 0,0 L 118,98 L 0,204 Z" fill="#F8F1E4" stroke="rgba(178,149,96,0.56)"
+                                stroke-width="1.1" />
+                            <path d="M 290,0 L 172,98 L 290,204 Z" fill="#F8F1E4" stroke="rgba(178,149,96,0.56)"
+                                stroke-width="1.1" />
+                            <path d="M 2,3 L 145,118 L 288,3" fill="none" stroke="rgba(90,70,46,0.11)"
+                                stroke-width="3.2" stroke-linejoin="round" />
                         </svg>
                         <!-- Top triangular envelope flap -->
                         <div class="envelope-flap">
                             <svg viewBox="0 0 290 124" width="100%" height="100%" preserveAspectRatio="none">
-                                <path d="M 1,1 L 145,114 L 289,1 Z" fill="#FFFDF9" stroke="rgba(203,179,134,0.65)"
-                                    stroke-width="1.2" />
-                                <path d="M 16,6 L 145,104 L 274,6" fill="none" stroke="rgba(203,179,134,0.28)"
-                                    stroke-width="0.9" />
+                                <path d="M 1,1 L 145,114 L 289,1 Z" fill="#FFFEFA" stroke="rgba(174,144,90,0.84)"
+                                    stroke-width="1.35" />
+                                <path d="M 16,6 L 145,104 L 274,6" fill="none" stroke="rgba(182,152,98,0.48)"
+                                    stroke-width="1.05" />
                             </svg>
                         </div>
                         <!-- White Rose Wax Seal -->
@@ -2354,24 +2666,30 @@
                             fill="url(#garlandRibbonShade)" stroke="#CBB798" stroke-width="0.6" stroke-opacity="0.72" />
 
                         <!-- Far-left graceful ribbon loop sweeping out and folding back under the branch -->
-                        <path d="M 108,113 C 76,100 43,103 21,119 C 11,127 10,141 21,150 C 36,160 64,154 92,139 C 64,148 41,151 28,143 C 20,138 20,130 28,124 C 46,110 76,108 108,118 Z"
+                        <path
+                            d="M 108,113 C 76,100 43,103 21,119 C 11,127 10,141 21,150 C 36,160 64,154 92,139 C 64,148 41,151 28,143 C 20,138 20,130 28,124 C 46,110 76,108 108,118 Z"
                             fill="url(#garlandRibbonGrad)" stroke="#CBB798" stroke-width="0.65" stroke-opacity="0.76" />
 
                         <!-- Lower-left delicate tapering ribbon streamer beneath the left twig -->
-                        <path d="M 86,138 C 66,144 48,156 36,174 C 31,182 32,188 37,191 C 36,184 40,174 49,165 C 60,153 74,145 89,141 Z"
+                        <path
+                            d="M 86,138 C 66,144 48,156 36,174 C 31,182 32,188 37,191 C 36,184 40,174 49,165 C 60,153 74,145 89,141 Z"
                             fill="url(#garlandRibbonShade)" stroke="#CBB798" stroke-width="0.58" stroke-opacity="0.7" />
 
                         <!-- Lower-center slender S-curved ribbon tail beneath the hero cluster -->
-                        <path d="M 186,120 C 174,138 175,154 191,163 C 204,170 218,167 227,173 C 216,163 203,163 193,157 C 181,149 182,136 194,122 Z"
+                        <path
+                            d="M 186,120 C 174,138 175,154 191,163 C 204,170 218,167 227,173 C 216,163 203,163 193,157 C 181,149 182,136 194,122 Z"
                             fill="url(#garlandRibbonGrad)" stroke="#CBB798" stroke-width="0.58" stroke-opacity="0.72" />
 
                         <!-- Far-right wide arching silk loop passing above and behind the right cane -->
-                        <path d="M 270,74 C 310,51 358,45 398,58 C 419,65 424,82 408,93 C 390,104 358,101 328,89 L 331,84 C 358,95 386,98 401,88 C 412,80 409,69 392,63 C 355,52 312,58 274,79 Z"
+                        <path
+                            d="M 270,74 C 310,51 358,45 398,58 C 419,65 424,82 408,93 C 390,104 358,101 328,89 L 331,84 C 358,95 386,98 401,88 C 412,80 409,69 392,63 C 355,52 312,58 274,79 Z"
                             fill="url(#garlandRibbonGrad)" stroke="#CBB798" stroke-width="0.65" stroke-opacity="0.76" />
 
                         <!-- Right descending slender silk S-wave tail -->
-                        <path d="M 366,94 C 388,104 404,121 403,140 C 402,150 396,158 389,163 C 394,154 397,145 396,136 C 394,119 381,105 362,98 Z"
-                            fill="url(#garlandRibbonShade)" stroke="#CBB798" stroke-width="0.58" stroke-opacity="0.72" />
+                        <path
+                            d="M 366,94 C 388,104 404,121 403,140 C 402,150 396,158 389,163 C 394,154 397,145 396,136 C 394,119 381,105 362,98 Z"
+                            fill="url(#garlandRibbonShade)" stroke="#CBB798" stroke-width="0.58"
+                            stroke-opacity="0.72" />
                     </g>
 
                     <!-- Arching Sage-Green Rose Canes & Secondary Shoots -->
@@ -2395,120 +2713,164 @@
                     <!-- Left trailing branch & medium rose framing -->
                     <g transform="translate(106, 118) rotate(-146) scale(0.62)">
                         <g class="botanical-leaf" data-leaf-delay="220">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(94, 134) rotate(154) scale(0.60)">
                         <g class="botanical-leaf" data-leaf-delay="300">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(88, 146) rotate(120) scale(0.52)">
                         <g class="botanical-leaf" data-leaf-delay="380">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(68, 159) rotate(152) scale(0.46)">
                         <g class="botanical-leaf" data-leaf-delay="460">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
 
                     <!-- Mid-left bridge foliage between medium & hero roses -->
                     <g transform="translate(164, 108) rotate(-126) scale(0.58)">
                         <g class="botanical-leaf" data-leaf-delay="340">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(168, 124) rotate(128) scale(0.64)">
                         <g class="botanical-leaf" data-leaf-delay="400">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(186, 126) rotate(102) scale(0.58)">
                         <g class="botanical-leaf" data-leaf-delay="440">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
 
                     <!-- Hero center rose deep sage backing & right fan foliage -->
                     <g transform="translate(194, 82) rotate(-148) scale(0.72)">
                         <g class="botanical-leaf" data-leaf-delay="360">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(256, 76) rotate(-26) scale(0.68)">
                         <g class="botanical-leaf" data-leaf-delay="440">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(232, 122) rotate(86) scale(0.54)">
                         <g class="botanical-leaf" data-leaf-delay="480">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(254, 110) rotate(44) scale(0.78)">
                         <g class="botanical-leaf" data-leaf-delay="520">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(268, 100) rotate(16) scale(0.68)">
                         <g class="botanical-leaf" data-leaf-delay="560">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(276, 120) rotate(68) scale(0.62)">
                         <g class="botanical-leaf" data-leaf-delay="600">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
 
                     <!-- Upper-right bud foliage & dipping sub-twig leaves -->
                     <g transform="translate(320, 56) rotate(-122) scale(0.48)">
                         <g class="botanical-leaf" data-leaf-delay="580">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(346, 60) rotate(-14) scale(0.64)">
                         <g class="botanical-leaf" data-leaf-delay="620">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(342, 74) rotate(24) scale(0.60)">
                         <g class="botanical-leaf" data-leaf-delay="660">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(320, 96) rotate(42) scale(0.46)">
                         <g class="botanical-leaf" data-leaf-delay="700">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(332, 114) rotate(78) scale(0.42)">
                         <g class="botanical-leaf" data-leaf-delay="760">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
 
                     <!-- Right arching cane trailing leaves -->
                     <g transform="translate(382, 84) rotate(-22) scale(0.54)">
                         <g class="botanical-leaf" data-leaf-delay="680">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(396, 94) rotate(36) scale(0.58)">
                         <g class="botanical-leaf" data-leaf-delay="740">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(414, 106) rotate(-4) scale(0.56)">
                         <g class="botanical-leaf" data-leaf-delay="800">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(426, 118) rotate(34) scale(0.46)">
                         <g class="botanical-leaf" data-leaf-delay="860">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
 
@@ -2541,14 +2903,12 @@
                                 stroke="#C5AC7C" stroke-width="0.95" stroke-linecap="round" />
                             <path d="M 43,8 C 37,8 34,4 29.5,5.5 C 27.5,6.2 27,8 28.5,9.2 C 29.8,10.2 31.5,9.5 31.5,8"
                                 stroke="#C5AC7C" stroke-width="0.95" stroke-linecap="round" />
-                            <path d="M 20.5,8 C 19,5 15.5,4.2 13,6.2 C 15.8,8 18.2,8.5 20.5,8 Z"
-                                fill="#8FA383" fill-opacity="0.58" stroke="#6E8264" stroke-width="0.55"
-                                stroke-opacity="0.7" />
-                            <path d="M 25.5,8 C 27,5 30.5,4.2 33,6.2 C 30.2,8 27.8,8.5 25.5,8 Z"
-                                fill="#8FA383" fill-opacity="0.58" stroke="#6E8264" stroke-width="0.55"
-                                stroke-opacity="0.7" />
-                            <path d="M 23,3.6 L 25.4,8 L 23,12.4 L 20.6,8 Z"
-                                fill="#F6EDE0" stroke="#BFA574" stroke-width="0.9" stroke-linejoin="round" />
+                            <path d="M 20.5,8 C 19,5 15.5,4.2 13,6.2 C 15.8,8 18.2,8.5 20.5,8 Z" fill="#8FA383"
+                                fill-opacity="0.58" stroke="#6E8264" stroke-width="0.55" stroke-opacity="0.7" />
+                            <path d="M 25.5,8 C 27,5 30.5,4.2 33,6.2 C 30.2,8 27.8,8.5 25.5,8 Z" fill="#8FA383"
+                                fill-opacity="0.58" stroke="#6E8264" stroke-width="0.55" stroke-opacity="0.7" />
+                            <path d="M 23,3.6 L 25.4,8 L 23,12.4 L 20.6,8 Z" fill="#F6EDE0" stroke="#BFA574"
+                                stroke-width="0.9" stroke-linejoin="round" />
                             <circle cx="23" cy="8" r="1.15" fill="#CBB386" />
                         </g>
                     </defs>
@@ -2579,9 +2939,12 @@
                 <svg viewBox="0 0 360 150" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
                     <!-- Subtle Cream Silk Ribbon Flourish Echoing Upper Branch -->
                     <g class="garland-ribbon" opacity="0.74">
-                        <path d="M 102,94 C 74,90 50,98 38,112 C 32,119 36,126 44,124 C 40,120 42,113 52,106 C 68,96 86,94 102,98 Z"
-                            fill="url(#garlandRibbonShade)" stroke="#CBB798" stroke-width="0.55" stroke-opacity="0.68" />
-                        <path d="M 234,68 C 264,58 296,64 316,78 C 324,84 324,94 314,98 C 318,91 316,84 306,78 C 288,68 260,64 234,72 Z"
+                        <path
+                            d="M 102,94 C 74,90 50,98 38,112 C 32,119 36,126 44,124 C 40,120 42,113 52,106 C 68,96 86,94 102,98 Z"
+                            fill="url(#garlandRibbonShade)" stroke="#CBB798" stroke-width="0.55"
+                            stroke-opacity="0.68" />
+                        <path
+                            d="M 234,68 C 264,58 296,64 316,78 C 324,84 324,94 314,98 C 318,91 316,84 306,78 C 288,68 260,64 234,72 Z"
                             fill="url(#garlandRibbonGrad)" stroke="#CBB798" stroke-width="0.55" stroke-opacity="0.68" />
                     </g>
 
@@ -2596,77 +2959,107 @@
                     <!-- Muted Sage Serrated Rose Leaves Framing the Two Blooms -->
                     <g transform="translate(64, 112) rotate(168) scale(0.38)">
                         <g class="botanical-leaf" data-leaf-delay="480">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(82, 102) rotate(-146) scale(0.42)">
                         <g class="botanical-leaf" data-leaf-delay="540">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(96, 98) rotate(138) scale(0.40)">
                         <g class="botanical-leaf" data-leaf-delay="580">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(114, 72) rotate(-144) scale(0.46)">
                         <g class="botanical-leaf" data-leaf-delay="620">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(120, 50) rotate(-156) scale(0.38)">
                         <g class="botanical-leaf" data-leaf-delay="660">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(142, 102) rotate(112) scale(0.40)">
                         <g class="botanical-leaf" data-leaf-delay="680">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(166, 62) rotate(-122) scale(0.46)">
                         <g class="botanical-leaf" data-leaf-delay="720">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(164, 90) rotate(94) scale(0.42)">
                         <g class="botanical-leaf" data-leaf-delay="750">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(216, 48) rotate(-32) scale(0.50)">
                         <g class="botanical-leaf" data-leaf-delay="780">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(222, 82) rotate(42) scale(0.52)">
                         <g class="botanical-leaf" data-leaf-delay="820">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(228, 68) rotate(14) scale(0.46)">
                         <g class="botanical-leaf" data-leaf-delay="850">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(246, 82) rotate(68) scale(0.40)">
                         <g class="botanical-leaf" data-leaf-delay="880">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(274, 76) rotate(-12) scale(0.44)">
                         <g class="botanical-leaf" data-leaf-delay="910">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(294, 86) rotate(36) scale(0.42)">
                         <g class="botanical-leaf" data-leaf-delay="940">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf-dark" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf-dark" />
+                            </g>
                         </g>
                     </g>
                     <g transform="translate(312, 98) rotate(18) scale(0.36)">
                         <g class="botanical-leaf" data-leaf-delay="970">
-                            <g class="leaf-sway"><use href="#serrated-rose-leaf" /></g>
+                            <g class="leaf-sway">
+                                <use href="#serrated-rose-leaf" />
+                            </g>
                         </g>
                     </g>
 
@@ -2696,7 +3089,7 @@
         <section id="scene-cake" class="scene" aria-label="Birthday Cake and Fifteen Candles">
             <!-- Hanging Paper-Flag Birthday Banner (HAPPY / BIRTHDAY) -->
             <div id="cake-bday-banner" class="cake-banner-wrap" role="img" aria-label="Happy Birthday">
-                <svg id="cake-banner-svg" viewBox="0 0 380 116" width="100%" height="100%"
+                <svg id="cake-banner-svg" viewBox="0 0 380 120" width="100%" height="100%"
                     preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                     <defs>
                         <!-- Subtle cotton/paper grain overlay -->
@@ -2732,13 +3125,13 @@
                     <!-- Gently Curved Hanging Twine Strings -->
                     <path class="banner-string" d="M 34,14 Q 190,40 346,14" fill="none" stroke="#B6A07C"
                         stroke-width="1.35" stroke-linecap="round" />
-                    <path class="banner-string" d="M 16,58 Q 190,92 364,58" fill="none" stroke="#B6A07C"
+                    <path class="banner-string" d="M 16,62 Q 190,96 364,62" fill="none" stroke="#B6A07C"
                         stroke-width="1.35" stroke-linecap="round" />
                     <g fill="#C8B28E" class="banner-string">
                         <circle cx="34" cy="14" r="2" />
                         <circle cx="346" cy="14" r="2" />
-                        <circle cx="16" cy="58" r="2" />
-                        <circle cx="364" cy="58" r="2" />
+                        <circle cx="16" cy="62" r="2" />
+                        <circle cx="364" cy="62" r="2" />
                     </g>
 
                     <!-- Populated Sequentially by buildCakeBirthdayBanner() -->
@@ -2795,27 +3188,27 @@
                         </linearGradient>
                         <!-- Sculpted buttercream white rose -->
                         <g id="buttercream-rose">
-                            <ellipse cx="0" cy="0" rx="14" ry="11" fill="#EFE6D8" opacity="0.55"
+                            <ellipse cx="0" cy="0" rx="14" ry="11" fill="#EDE2D0" opacity="0.62"
                                 transform="translate(0,2)" />
-                            <ellipse cx="0" cy="-6" rx="8.5" ry="6.2" fill="#FFFDF9" stroke="#DFD2BE"
-                                stroke-width="0.7" />
-                            <ellipse cx="7" cy="-1" rx="8.5" ry="6.2" fill="#FAF4EA" stroke="#DFD2BE" stroke-width="0.7"
+                            <ellipse cx="0" cy="-6" rx="8.5" ry="6.2" fill="#FFFDF9" stroke="#CBB99C"
+                                stroke-width="0.82" />
+                            <ellipse cx="7" cy="-1" rx="8.5" ry="6.2" fill="#FAF3E7" stroke="#CBB99C" stroke-width="0.82"
                                 transform="rotate(52)" />
-                            <ellipse cx="4" cy="6" rx="8.5" ry="6.2" fill="#F5EDE0" stroke="#DFD2BE" stroke-width="0.7"
+                            <ellipse cx="4" cy="6" rx="8.5" ry="6.2" fill="#F3E9D8" stroke="#CBB99C" stroke-width="0.82"
                                 transform="rotate(120)" />
-                            <ellipse cx="-6" cy="5" rx="8.5" ry="6.2" fill="#FAF4EA" stroke="#DFD2BE" stroke-width="0.7"
-                                transform="rotate(192)" />
-                            <ellipse cx="-7" cy="-2" rx="8.5" ry="6.2" fill="#FFFDF9" stroke="#DFD2BE"
-                                stroke-width="0.7" transform="rotate(250)" />
-                            <ellipse cx="0" cy="-3" rx="5.6" ry="4.4" fill="#FFFFFF" stroke="#D8C7AE"
-                                stroke-width="0.6" />
-                            <ellipse cx="4.5" cy="2" rx="5.6" ry="4.4" fill="#FFFBF5" stroke="#D8C7AE"
-                                stroke-width="0.6" transform="rotate(115)" />
-                            <ellipse cx="-4.5" cy="2" rx="5.6" ry="4.4" fill="#FFFBF5" stroke="#D8C7AE"
-                                stroke-width="0.6" transform="rotate(-115)" />
-                            <circle cx="0" cy="0" r="4" fill="#F8EFE2" stroke="#D3BE9E" stroke-width="0.55" />
+                            <ellipse cx="-6" cy="5" rx="8.5" ry="6.2" fill="#FAF3E7" stroke="#CBB99C"
+                                stroke-width="0.82" transform="rotate(192)" />
+                            <ellipse cx="-7" cy="-2" rx="8.5" ry="6.2" fill="#FFFDF9" stroke="#CBB99C"
+                                stroke-width="0.82" transform="rotate(250)" />
+                            <ellipse cx="0" cy="-3" rx="5.6" ry="4.4" fill="#FFFFFF" stroke="#C4AF8F"
+                                stroke-width="0.72" />
+                            <ellipse cx="4.5" cy="2" rx="5.6" ry="4.4" fill="#FFFBF5" stroke="#C4AF8F"
+                                stroke-width="0.72" transform="rotate(115)" />
+                            <ellipse cx="-4.5" cy="2" rx="5.6" ry="4.4" fill="#FFFBF5" stroke="#C4AF8F"
+                                stroke-width="0.72" transform="rotate(-115)" />
+                            <circle cx="0" cy="0" r="4" fill="#F5EBDC" stroke="#BF9F77" stroke-width="0.68" />
                             <path d="M-2,0.5 C-1.8,-2 1.8,-2.2 2,0 C2,1.6 -0.6,2.2 -1.4,0.8" fill="none"
-                                stroke="#CBB386" stroke-width="0.7" stroke-linecap="round" />
+                                stroke="#AF9260" stroke-width="0.82" stroke-linecap="round" />
                         </g>
                         <!-- Piped muted sage leaf -->
                         <path id="cake-leaf" d="M0,0 C5,-5 13,-4 18,0 C13,4 5,5 0,0 Z" fill="#99A890" stroke="#76856D"
@@ -2836,11 +3229,11 @@
 
                     <!-- Bottom Cake Tier (Ivory Buttercream) -->
                     <path d="M74,208 L74,282 C74,296 126,304 190,304 C254,304 306,296 306,282 L306,208 Z"
-                        fill="url(#tierBase)" stroke="#DDD1BF" stroke-width="1" />
+                        fill="url(#tierBase)" stroke="#CEC0AA" stroke-width="1.1" />
                     <path d="M78,232 Q190,244 302,232" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity="0.65" />
-                    <path d="M78,256 Q190,268 302,256" fill="none" stroke="#E7DBCA" stroke-width="1" opacity="0.55" />
-                    <ellipse cx="190" cy="208" rx="116" ry="18" fill="url(#tierSurface)" stroke="#DFD2BF"
-                        stroke-width="1" />
+                    <path d="M78,256 Q190,268 302,256" fill="none" stroke="#E2D3BE" stroke-width="1" opacity="0.62" />
+                    <ellipse cx="190" cy="208" rx="116" ry="18" fill="url(#tierSurface)" stroke="#D1C2AA"
+                        stroke-width="1.1" />
 
                     <!-- Champagne-Gold Trim & Piped Pearl Border -->
                     <path d="M74,277 C112,293 268,293 306,277" fill="none" stroke="url(#goldRim)" stroke-width="2.2"
@@ -2864,12 +3257,12 @@
 
                     <!-- Upper Cake Tier (Ivory Buttercream) -->
                     <path d="M104,132 L104,202 C104,214 142,222 190,222 C238,222 276,214 276,202 L276,132 Z"
-                        fill="url(#tierTop)" stroke="#DDD1BF" stroke-width="1" />
+                        fill="url(#tierTop)" stroke="#CEC0AA" stroke-width="1.1" />
                     <path d="M108,162 Q190,173 272,162" fill="none" stroke="#FFFFFF" stroke-width="1.3" opacity="0.7" />
                     <path d="M105,197 C136,211 244,211 275,197" fill="none" stroke="url(#goldRim)" stroke-width="1.8"
                         opacity="0.8" />
-                    <ellipse cx="190" cy="132" rx="86" ry="16" fill="url(#tierSurface)" stroke="#DFD2BF"
-                        stroke-width="1" />
+                    <ellipse cx="190" cy="132" rx="86" ry="16" fill="url(#tierSurface)" stroke="#D1C2AA"
+                        stroke-width="1.1" />
 
                     <!-- Piped Buttercream Shell Rim on Upper Tier Top -->
                     <g fill="#FFFEFB" stroke="#DED0BC" stroke-width="0.6">
@@ -3069,34 +3462,38 @@
                         <div class="door-interior" aria-hidden="true"></div>
                         <div class="door-leaf-stage">
                             <div class="door-leaf">
-                        <!-- White Rose Engraved Arched Ivory Door Detail -->
-                        <svg viewBox="0 0 220 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
-                            <path d="M18,314 L18,112 C18,56 60,18 110,18 C160,18 202,56 202,112 L202,314" fill="none"
-                                stroke="#CBB386" stroke-width="1.3" opacity="0.72" />
-                            <path d="M36,162 L36,112 C36,68 69,36 110,36 C151,36 184,68 184,112 L184,162 Z"
-                                fill="#FAF5EC" stroke="#D6C29C" stroke-width="1.1" />
-                            <!-- Botanical White Rose Engraving -->
-                            <g transform="translate(110, 102)" stroke="#B89E6C" fill="none" stroke-linecap="round">
-                                <path d="M0,48 L0,16" stroke-width="1.2" />
-                                <path d="M0,36 C-12,32 -18,26 -20,20 C-12,21 -5,26 0,34" stroke="#8D9B84"
-                                    stroke-width="1" />
-                                <path d="M0,30 C12,26 18,20 20,14 C12,15 5,20 0,28" stroke="#8D9B84" stroke-width="1" />
-                                <circle cx="0" cy="0" r="18" stroke-width="0.9" opacity="0.55" />
-                                <path
-                                    d="M0,-14 C10,-14 15,-5 13,5 C11,13 2,16 -6,14 C-14,11 -16,1 -11,-7 C-7,-13 4,-13 8,-6 C11,0 6,8 -1,8 C-7,8 -9,1 -5,-3 C-2,-6 4,-4 4,0 C4,3 0,4 -2,2"
-                                    stroke-width="1.15" />
-                            </g>
-                            <rect x="36" y="182" width="148" height="114" rx="4" fill="#FAF5EC" stroke="#D6C29C"
-                                stroke-width="1.1" />
-                            <rect x="44" y="190" width="132" height="98" rx="2" fill="none" stroke="#DFCDAE"
-                                stroke-width="0.8" />
-                            <!-- Champagne-Gold Door Handle & Keyhole -->
-                            <rect x="166" y="160" width="14" height="34" rx="7" fill="#EFE2C7" stroke="#B69862"
-                                stroke-width="1" />
-                            <circle cx="173" cy="170" r="4.5" fill="#CBB386" stroke="#9B7E49" stroke-width="0.9" />
-                            <circle cx="173" cy="182" r="2" fill="#766345" />
-                            <path d="M172,183 L171.4,188 L174.6,188 L174,183 Z" fill="#766345" />
-                        </svg>
+                                <!-- White Rose Engraved Arched Ivory Door Detail -->
+                                <svg viewBox="0 0 220 320" width="100%" height="100%"
+                                    preserveAspectRatio="xMidYMid slice">
+                                    <path d="M18,314 L18,112 C18,56 60,18 110,18 C160,18 202,56 202,112 L202,314"
+                                        fill="none" stroke="#CBB386" stroke-width="1.3" opacity="0.72" />
+                                    <path d="M36,162 L36,112 C36,68 69,36 110,36 C151,36 184,68 184,112 L184,162 Z"
+                                        fill="#FAF5EC" stroke="#D6C29C" stroke-width="1.1" />
+                                    <!-- Botanical White Rose Engraving -->
+                                    <g transform="translate(110, 102)" stroke="#B89E6C" fill="none"
+                                        stroke-linecap="round">
+                                        <path d="M0,48 L0,16" stroke-width="1.2" />
+                                        <path d="M0,36 C-12,32 -18,26 -20,20 C-12,21 -5,26 0,34" stroke="#8D9B84"
+                                            stroke-width="1" />
+                                        <path d="M0,30 C12,26 18,20 20,14 C12,15 5,20 0,28" stroke="#8D9B84"
+                                            stroke-width="1" />
+                                        <circle cx="0" cy="0" r="18" stroke-width="0.9" opacity="0.55" />
+                                        <path
+                                            d="M0,-14 C10,-14 15,-5 13,5 C11,13 2,16 -6,14 C-14,11 -16,1 -11,-7 C-7,-13 4,-13 8,-6 C11,0 6,8 -1,8 C-7,8 -9,1 -5,-3 C-2,-6 4,-4 4,0 C4,3 0,4 -2,2"
+                                            stroke-width="1.15" />
+                                    </g>
+                                    <rect x="36" y="182" width="148" height="114" rx="4" fill="#FAF5EC" stroke="#D6C29C"
+                                        stroke-width="1.1" />
+                                    <rect x="44" y="190" width="132" height="98" rx="2" fill="none" stroke="#DFCDAE"
+                                        stroke-width="0.8" />
+                                    <!-- Champagne-Gold Door Handle & Keyhole -->
+                                    <rect x="166" y="160" width="14" height="34" rx="7" fill="#EFE2C7" stroke="#B69862"
+                                        stroke-width="1" />
+                                    <circle cx="173" cy="170" r="4.5" fill="#CBB386" stroke="#9B7E49"
+                                        stroke-width="0.9" />
+                                    <circle cx="173" cy="182" r="2" fill="#766345" />
+                                    <path d="M172,183 L171.4,188 L174.6,188 L174,183 Z" fill="#766345" />
+                                </svg>
                             </div>
                         </div>
                     </div>
@@ -3257,7 +3654,7 @@
 
             <div class="closing-content">
                 <!-- Peaceful Multi-Layered White Rose Bouquet Composition -->
-                <svg width="184" height="108" viewBox="0 0 200 116" fill="none" aria-hidden="true">
+                <svg width="184" height="104" viewBox="0 0 200 110" fill="none" aria-hidden="true" class="-mb-1">
                     <path d="M22,80 C56,64 84,60 100,60 C116,60 144,64 178,80" stroke="#6B7E62" stroke-width="1.45"
                         stroke-linecap="round" />
                     <!-- Lush serrated sage leaves -->
@@ -3285,8 +3682,6 @@
                     </g>
                 </svg>
 
-                <p class="eyebrow">December 8 · XV</p>
-
                 <h2
                     class="font-serif-editorial text-[2.02rem] sm:text-[2.45rem] leading-[1.12] font-medium text-[#2D2926]">
                     Happy 15th Birthday,<br />Bacchi Madam!
@@ -3307,6 +3702,64 @@
                     class="font-script-subtle text-[1.32rem] sm:text-[1.45rem] leading-snug text-[#8D7549] max-w-[330px]">
                     Made with a little creativity, a little chaos, and lots of birthday wishes.
                 </p>
+            </div>
+
+            <p id="closing-continue-cue" class="tap-cue closing-continue-cue">
+                Tap anywhere to continue
+            </p>
+
+            <!-- Secret Left-Side Sealed Envelope + Popping Exclamation Marks -->
+            <button id="secret-letter-trigger" class="secret-letter-trigger" type="button"
+                aria-label="Open secret personal letter" aria-hidden="true" tabindex="-1">
+                <span id="secret-letter-bangs" class="secret-letter-bangs" aria-hidden="true">
+                    <span>!</span><span>!</span>
+                </span>
+                <div class="secret-env-body">
+                    <svg viewBox="0 0 100 70" width="100%" height="100%" style="position:absolute;inset:0;border-radius:6px;">
+                        <path d="M 0,70 L 50,36 L 100,70 Z" fill="#EAE0CE" stroke="rgba(176,146,94,0.74)" stroke-width="1.18" />
+                        <path d="M 0,0 L 42,34 L 0,70 Z" fill="#F5ECDD" stroke="rgba(176,146,94,0.64)" stroke-width="1.12" />
+                        <path d="M 100,0 L 58,34 L 100,70 Z" fill="#F5ECDD" stroke="rgba(176,146,94,0.64)" stroke-width="1.12" />
+                        <path d="M 1,3 L 50,40 L 99,3" fill="none" stroke="rgba(92,72,48,0.14)" stroke-width="2.4" stroke-linejoin="round" />
+                    </svg>
+                    <div class="secret-env-flap">
+                        <svg viewBox="0 0 100 42" width="100%" height="100%" preserveAspectRatio="none">
+                            <path d="M 1,1 L 50,38 L 99,1 Z" fill="#FFFEFA" stroke="rgba(174,144,90,0.88)" stroke-width="1.25" />
+                            <path d="M 9,3.2 L 50,34.5 L 91,3.2" fill="none" stroke="rgba(176,146,94,0.34)" stroke-width="0.9" />
+                        </svg>
+                    </div>
+                    <div class="secret-env-seal" aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                            <path d="M12,6 C15,6 17,9 15,12 C13,15 9,14 9,11 C9,9 11,8 12.5,9.5" stroke="#8C6D37" stroke-width="1.75" stroke-linecap="round" />
+                            <path d="M8,16 Q12,18 16,16" stroke="#5F7456" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Secret Expanded Handwritten Note Presentation -->
+            <div id="secret-letter-overlay" class="secret-letter-overlay" aria-hidden="true">
+                <article id="secret-letter-sheet" class="secret-letter-sheet" aria-label="Personal handwritten note">
+                    <svg class="secret-letter-paper-grain" width="100%" height="100%" aria-hidden="true">
+                        <defs>
+                            <pattern id="secretPaperGrain" width="14" height="14" patternUnits="userSpaceOnUse">
+                                <circle cx="3" cy="4" r="0.55" fill="#7D6B54" fill-opacity="0.06" />
+                                <circle cx="10" cy="11" r="0.5" fill="#FFFDF8" fill-opacity="0.24" />
+                                <path d="M 0,7 L 14,7 M 7,0 L 7,14" stroke="#8C775B" stroke-width="0.22"
+                                    stroke-opacity="0.05" />
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" rx="14" fill="url(#secretPaperGrain)" />
+                    </svg>
+
+                    <div class="secret-letter-body">
+                        <p>I know it's not perfect, but I put a lot of time into making it — probably more than a week.
+                        </p>
+                        <p>So... please give me your honest reaction.</p>
+                        <p class="secret-letter-signoff">Thank you, Birthday Girl.</p>
+                    </div>
+
+                    <img src="assests/photos/cat.png" alt="Peeking thumbs-up cat sticker" class="secret-letter-cat" />
+                </article>
             </div>
         </section>
     </main>
@@ -3345,6 +3798,7 @@
                 lyricsActiveIndex: -1,
                 lyricsFadingOut: false,
                 lyricsCompleted: false,
+                lyricsPrewarmed: false,
 
                 // Scene 2: Cake & 15 Candles
                 candlesLit: Array(15).fill(true),
@@ -3364,6 +3818,7 @@
                 memMatchedPairs: 0,
                 memLocked: false,
                 gameCompleted: false,
+                memoryPrebuilt: false,
 
                 // Scene 3C: Post-Game Reaction & Golden Key
                 postgameStep: 0,
@@ -3382,7 +3837,14 @@
                 laughNoCount: 0,
 
                 // Scene 5: Prediction
-                predictionRevealed: false
+                predictionRevealed: false,
+
+                // Scene 6: Closing & Secret Personal Letter
+                closingReady: false,
+                secretLetterShown: false,
+                secretLetterClickable: false,
+                secretLetterOpening: false,
+                secretLetterOpened: false
             };
 
             /* =====================================================================
@@ -3465,13 +3927,10 @@
             }
 
             function preloadPikachuAssets() {
-                ALL_PIKACHU_FILES.forEach((file) => {
-                    const img = new Image();
-                    img.onerror = () => {
-                        showSandboxLoaderPill();
-                    };
-                    img.src = resolvedAssetUrls[file];
-                });
+                // Delegated to centralized staged AssetPreloader
+                if (typeof AssetPreloader !== 'undefined') {
+                    AssetPreloader.start();
+                }
             }
 
             function mountPikachuByFile(container, filename) {
@@ -3564,7 +4023,13 @@
                         isPlaying: false,
                         allowed: false,
                         fadedIn: false,
-                        fadeAnimId: null
+                        fadingOut: false,
+                        needsResume: false,
+                        playPromise: null,
+                        fadeAnimId: null,
+                        listenersBound: false,
+                        lastResumeAttemptAt: 0,
+                        retryCount: 0
                     };
                     return track;
                 }
@@ -3572,18 +4037,84 @@
                 const bdayTrack = createTrackController(BDAY_AUDIO_SRC);
                 const otherTrack = createTrackController(OTHER_AUDIO_SRC);
 
+                function isPostCakeScene(sceneId = state.currentScene) {
+                    return !!sceneId && sceneId !== 'scene-greeting' && sceneId !== 'scene-lyrics' && sceneId !== 'scene-cake';
+                }
+
+                function tryRecoverOtherTrack(fromUserGesture = false) {
+                    if (userMuted || !otherTrack.allowed || otherTrack.fadingOut || !isPostCakeScene()) return false;
+                    const a = otherTrack.audio;
+                    if (!a || (!a.paused && !a.ended && !otherTrack.needsResume)) return true;
+                    const now = Date.now();
+                    if (!fromUserGesture && (now - otherTrack.lastResumeAttemptAt < 450 || otherTrack.retryCount >= 3)) {
+                        return false;
+                    }
+                    otherTrack.lastResumeAttemptAt = now;
+                    if (!fromUserGesture) otherTrack.retryCount++;
+                    return startTrack(otherTrack, TARGET_OTHER_VOLUME, fromUserGesture ? 300 : 450);
+                }
+
                 function ensureTrackAudio(track) {
                     if (!track.audio) {
                         const a = new Audio(track.src);
                         a.loop = true;
                         a.preload = 'auto';
                         a.volume = 0;
+                        track.audio = a;
+                    }
+                    if (!track.listenersBound) {
+                        track.listenersBound = true;
+                        const a = track.audio;
+
+                        a.addEventListener('playing', () => {
+                            if (track.fadingOut || !track.allowed || userMuted) return;
+                            track.isPlaying = true;
+                            track.needsResume = false;
+                            track.retryCount = 0;
+                            updateMusicUI();
+                        });
+
+                        a.addEventListener('ended', () => {
+                            // Defensive safeguard in case a browser or server fails to loop natively with a.loop = true
+                            if (track === otherTrack && track.allowed && !userMuted && !track.fadingOut && isPostCakeScene()) {
+                                a.loop = true;
+                                try { a.currentTime = 0; } catch (_) { }
+                                otherTrack.needsResume = true;
+                                tryRecoverOtherTrack(false);
+                            }
+                        });
+
+                        a.addEventListener('pause', () => {
+                            if (track === otherTrack && track.allowed && !userMuted && !track.fadingOut && isPostCakeScene()) {
+                                track.isPlaying = false;
+                                track.needsResume = true;
+                                updateMusicUI();
+                                if (!document.hidden) {
+                                    setTimeout(() => tryRecoverOtherTrack(false), 120);
+                                }
+                            }
+                        });
+
+                        a.addEventListener('canplay', () => {
+                            if (track === otherTrack && track.allowed && !userMuted && !track.fadingOut && track.needsResume && !document.hidden && isPostCakeScene()) {
+                                tryRecoverOtherTrack(false);
+                            }
+                        });
+
+                        a.addEventListener('stalled', () => {
+                            if (track === otherTrack && track.allowed && !userMuted && !track.fadingOut) {
+                                track.needsResume = true;
+                            }
+                        });
+
                         a.addEventListener('error', () => {
                             track.isPlaying = false;
                             cancelTrackFade(track);
+                            if (track === otherTrack && track.allowed && !userMuted && !track.fadingOut) {
+                                track.needsResume = true;
+                            }
                             updateMusicUI();
                         });
-                        track.audio = a;
                     }
                     return track.audio;
                 }
@@ -3631,64 +4162,91 @@
                 function prepareTrack(track, onRejected) {
                     track.allowed = true;
                     track.fadedIn = false;
+                    track.fadingOut = false;
+                    track.needsResume = false;
                     if (userMuted) return false;
                     try {
                         const audio = ensureTrackAudio(track);
-                        cancelTrackFade(track);
-                        setTrackVolume(track, 0);
-                        const playPromise = audio.play();
-                        track.isPlaying = true;
-                        if (playPromise && typeof playPromise.then === 'function') {
-                            playPromise.then(() => {
-                                if (!track.allowed || userMuted) {
-                                    audio.pause();
-                                    setTrackVolume(track, 0);
-                                    track.isPlaying = false;
-                                    updateMusicUI();
-                                    return;
-                                }
-                                track.isPlaying = true;
-                                updateMusicUI();
-                            }).catch(() => {
-                                track.isPlaying = false;
-                                updateMusicUI();
-                                if (onRejected) onRejected();
-                            });
-                        }
-                        updateMusicUI();
-                        return true;
-                    } catch (_) {
-                        track.isPlaying = false;
-                        return false;
-                    }
-                }
-
-                function startTrack(track, targetVol, fadeMs = 650, onRejected = null) {
-                    if (!track.allowed || userMuted) return false;
-                    try {
-                        const audio = ensureTrackAudio(track);
-                        if (!audio.paused && track.isPlaying) {
-                            if (!track.fadedIn && track.fadeAnimId === null) {
-                                track.fadedIn = true;
-                                if (audio.volume <= 0.02 && (audio.currentTime || 0) < 1.5) {
-                                    try { audio.currentTime = 0; } catch (_) { }
-                                }
-                                rampTrackVolume(track, audio.volume, targetVol, fadeMs);
-                            }
+                        audio.loop = true;
+                        if (!audio.paused && !audio.ended) {
+                            track.isPlaying = true;
                             updateMusicUI();
                             return true;
                         }
                         cancelTrackFade(track);
                         setTrackVolume(track, 0);
                         const playPromise = audio.play();
-                        track.isPlaying = true;
-                        track.fadedIn = true;
-                        rampTrackVolume(track, 0, targetVol, fadeMs);
+                        track.playPromise = playPromise || null;
                         if (playPromise && typeof playPromise.then === 'function') {
                             playPromise.then(() => {
-                                if (!track.allowed || userMuted) {
-                                    cancelTrackFade(track);
+                                if (track.playPromise === playPromise) track.playPromise = null;
+                                if (!track.allowed || userMuted || track.fadingOut) {
+                                    track.fadingOut = true;
                                     audio.pause();
+                                    track.fadingOut = false;
+                                    setTrackVolume(track, 0);
+                                    track.isPlaying = false;
+                                    updateMusicUI();
+                                    return;
+                                }
+                                track.isPlaying = true;
+                                track.needsResume = false;
+                                updateMusicUI();
+                            }).catch(() => {
+                                if (track.playPromise === playPromise) track.playPromise = null;
+                                cancelTrackFade(track);
+                                track.isPlaying = false;
+                                track.fadedIn = false;
+                                track.needsResume = true;
+                                updateMusicUI();
+                                if (onRejected) onRejected();
+                            });
+                        } else {
+                            track.isPlaying = true;
+                        }
+                        updateMusicUI();
+                        return true;
+                    } catch (_) {
+                        track.isPlaying = false;
+                        track.needsResume = true;
+                        return false;
+                    }
+                }
+
+                function startTrack(track, targetVol, fadeMs = 650, onRejected = null) {
+                    if (!track.allowed || userMuted) return false;
+                    track.fadingOut = false;
+                    try {
+                        const audio = ensureTrackAudio(track);
+                        audio.loop = true;
+                        if (!audio.paused && !audio.ended) {
+                            track.isPlaying = true;
+                            track.needsResume = false;
+                            if (!track.fadedIn || (track.fadeAnimId === null && Math.abs((audio.volume || 0) - targetVol) > 0.02)) {
+                                track.fadedIn = true;
+                                rampTrackVolume(track, audio.volume || 0, targetVol, fadeMs);
+                            }
+                            updateMusicUI();
+                            return true;
+                        }
+                        cancelTrackFade(track);
+                        if (audio.ended) {
+                            try { audio.currentTime = 0; } catch (_) { }
+                        }
+                        const startVol = audio.volume > 0.01 ? audio.volume : 0;
+                        setTrackVolume(track, startVol);
+                        const playPromise = audio.play();
+                        track.playPromise = playPromise || null;
+                        track.fadedIn = true;
+                        rampTrackVolume(track, startVol, targetVol, fadeMs);
+                        if (playPromise && typeof playPromise.then === 'function') {
+                            playPromise.then(() => {
+                                if (track.playPromise === playPromise) track.playPromise = null;
+                                if (!track.allowed || userMuted || track.fadingOut) {
+                                    cancelTrackFade(track);
+                                    track.fadingOut = true;
+                                    audio.pause();
+                                    track.fadingOut = false;
                                     setTrackVolume(track, 0);
                                     track.isPlaying = false;
                                     track.fadedIn = false;
@@ -3696,21 +4254,28 @@
                                     return;
                                 }
                                 track.isPlaying = true;
+                                track.needsResume = false;
                                 updateMusicUI();
                             }).catch(() => {
+                                if (track.playPromise === playPromise) track.playPromise = null;
                                 cancelTrackFade(track);
                                 track.isPlaying = false;
                                 track.fadedIn = false;
+                                track.needsResume = true;
                                 setTrackVolume(track, 0);
                                 updateMusicUI();
                                 if (onRejected) onRejected();
                             });
+                        } else {
+                            track.isPlaying = true;
+                            track.needsResume = false;
                         }
                         updateMusicUI();
                         return true;
                     } catch (_) {
                         track.isPlaying = false;
                         track.fadedIn = false;
+                        track.needsResume = true;
                         return false;
                     }
                 }
@@ -3720,11 +4285,14 @@
                     track.allowed = false;
                     track.isPlaying = false;
                     track.fadedIn = false;
+                    track.needsResume = false;
+                    track.fadingOut = true;
                     cancelTrackFade(track);
                     updateMusicUI();
 
                     const audio = track.audio;
                     if (!audio || audio.paused) {
+                        track.fadingOut = false;
                         if (audio) {
                             setTrackVolume(track, 0);
                             try { audio.currentTime = 0; } catch (_) { }
@@ -3735,9 +4303,11 @@
                     const startVol = audio.volume > 0 ? audio.volume : fallbackVol;
                     rampTrackVolume(track, startVol, 0, durationMs, () => {
                         if (!track.allowed && track.audio) {
+                            track.fadingOut = true;
                             track.audio.pause();
                             try { track.audio.currentTime = 0; } catch (_) { }
                         }
+                        track.fadingOut = false;
                     });
                 }
 
@@ -3822,6 +4392,60 @@
                     fadeOutTrack(bdayTrack, TARGET_BDAY_VOLUME, durationMs);
                 }
 
+                function preloadOtherMusic() {
+                    ensureTrackAudio(otherTrack);
+                }
+
+                const audioPreloadPromises = {};
+                function preloadAudioAsset(key) {
+                    if (audioPreloadPromises[key]) return audioPreloadPromises[key];
+                    let audio = null;
+                    if (key === 'bday') audio = ensureTrackAudio(bdayTrack);
+                    else if (key === 'other') audio = ensureTrackAudio(otherTrack);
+                    else if (key === 'clap') audio = ensureClapAudio();
+                    if (!audio) return Promise.resolve({ status: 'failed', error: 'unknown-audio-key' });
+
+                    audio.preload = 'auto';
+                    if (audio.readyState >= 2) {
+                        audioPreloadPromises[key] = Promise.resolve({ status: 'ready', readyState: audio.readyState });
+                        return audioPreloadPromises[key];
+                    }
+
+                    audioPreloadPromises[key] = new Promise((resolve) => {
+                        let settled = false;
+                        let timerId = null;
+                        const finish = (status, error = null) => {
+                            if (settled) return;
+                            settled = true;
+                            if (timerId) clearTimeout(timerId);
+                            audio.removeEventListener('canplay', onReady);
+                            audio.removeEventListener('canplaythrough', onReady);
+                            audio.removeEventListener('loadeddata', onReady);
+                            audio.removeEventListener('error', onErr);
+                            resolve({ status, readyState: audio.readyState, error });
+                        };
+                        const onReady = () => finish('ready');
+                        const onErr = () => finish('failed', 'audio-load-error');
+
+                        audio.addEventListener('canplay', onReady);
+                        audio.addEventListener('canplaythrough', onReady);
+                        audio.addEventListener('loadeddata', onReady);
+                        audio.addEventListener('error', onErr);
+                        // Non-blocking fallback so mobile browsers that defer background audio load never stall later stages
+                        timerId = setTimeout(() => {
+                            finish(audio.readyState >= 1 ? 'ready' : 'deferred');
+                        }, 2400);
+
+                        // Trigger initial load ONLY if not yet buffering or playing
+                        try {
+                            if (audio.paused && audio.networkState === 0 && audio.readyState === 0) {
+                                audio.load();
+                            }
+                        } catch (_) { }
+                    });
+                    return audioPreloadPromises[key];
+                }
+
                 function prepareOtherMusic() {
                     return prepareTrack(otherTrack);
                 }
@@ -3896,18 +4520,26 @@
                     if (track.isPlaying && !userMuted) {
                         userMuted = true;
                         track.isPlaying = false;
+                        track.needsResume = false;
+                        track.fadingOut = true;
                         cancelTrackFade(track);
                         if (track.audio && !track.audio.paused) {
                             const startVol = track.audio.volume > 0 ? track.audio.volume : targetVol;
                             rampTrackVolume(track, startVol, 0, 260, () => {
                                 if (userMuted && track.audio) {
+                                    track.fadingOut = true;
                                     track.audio.pause();
                                 }
+                                track.fadingOut = false;
                             });
+                        } else {
+                            track.fadingOut = false;
                         }
                     } else {
                         userMuted = false;
                         track.allowed = true;
+                        track.fadingOut = false;
+                        track.needsResume = false;
                         unlockAudio();
                         startTrack(
                             track,
@@ -4172,6 +4804,26 @@
                     candleWaitTimerId = setTimeout(scheduleBackupCheck, initialWaitMs);
                 }
 
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'visible') {
+                        tryRecoverOtherTrack(false);
+                    }
+                });
+
+                const resumeOtherOnUserGesture = (e) => {
+                    if (e.target && typeof e.target.closest === 'function' && e.target.closest('#music-toggle-btn, #asset-loader-pill')) {
+                        return;
+                    }
+                    if (!userMuted && otherTrack.allowed && isPostCakeScene()) {
+                        const a = otherTrack.audio;
+                        if (a && (a.paused || a.ended || otherTrack.needsResume)) {
+                            tryRecoverOtherTrack(true);
+                        }
+                    }
+                };
+                document.addEventListener('pointerdown', resumeOtherOnUserGesture, { capture: true, passive: true });
+                document.addEventListener('keydown', resumeOtherOnUserGesture, { capture: true });
+
                 return {
                     unlockAudio,
                     prepareLyricsMusic,
@@ -4180,6 +4832,8 @@
                     prepareCakeMusic,
                     startBirthdayMusic,
                     fadeOutAndStopBirthdayMusic,
+                    preloadOtherMusic,
+                    preloadAudioAsset,
                     prepareOtherMusic,
                     startOtherMusic,
                     stopBirthdayMusic,
@@ -5205,12 +5859,19 @@
                     rafId = requestAnimationFrame(tick);
                 }
 
-                function start() {
+                function warm() {
                     if (!canvas || !ctx || running) return;
                     PetalSprites.init();
                     resize();
-                    const count = w < 480 ? 4 : 6;
-                    petals = Array.from({ length: count }, (_, idx) => createLowerPetal(idx, count, true));
+                    if (!petals.length) {
+                        const count = w < 480 ? 4 : 6;
+                        petals = Array.from({ length: count }, (_, idx) => createLowerPetal(idx, count, true));
+                    }
+                }
+
+                function start() {
+                    if (!canvas || !ctx || running) return;
+                    warm();
                     drawFrame();
                     if (prefersReducedMotion) return;
                     running = true;
@@ -5232,7 +5893,7 @@
                     if (petals.length && !running) drawFrame();
                 });
 
-                return { start, stop };
+                return { warm, start, stop };
             })();
 
             function clearLyricsExitTimers() {
@@ -5335,7 +5996,13 @@
                 });
             }
 
-            function initLyricsStage() {
+            function initLyricsStage(forceRebuild = false) {
+                if (!forceRebuild && state.lyricsPrewarmed && !state.lyricsActive && !state.lyricsCompleted && lyricsLineEls.length === BIRTHDAY_LYRICS.length) {
+                    state.lyricsActiveIndex = -1;
+                    state.lyricsFadingOut = false;
+                    layoutLyricsLines(-1, false);
+                    return;
+                }
                 resetLyricsGarland();
                 const stage = document.getElementById('lyrics-stage');
                 if (!stage) return;
@@ -5353,6 +6020,7 @@
                 state.lyricsActiveIndex = -1;
                 state.lyricsFadingOut = false;
                 state.lyricsCompleted = false;
+                state.lyricsPrewarmed = true;
                 layoutLyricsLines(-1, false);
             }
 
@@ -5574,7 +6242,7 @@
                 const palette = {
                     sage: { fill: 'url(#flagGradSage)', border: '#6B8061', text: '#FFFDF8' },
                     teal: { fill: 'url(#flagGradTeal)', border: '#557373', text: '#FFFDF8' },
-                    ivory: { fill: 'url(#flagGradIvory)', border: '#CCB794', text: '#3A322B' },
+                    ivory: { fill: 'url(#flagGradIvory)', border: '#B99E72', text: '#352D26' },
                     mustard: { fill: 'url(#flagGradMustard)', border: '#AF8E46', text: '#382F24' },
                     terracotta: { fill: 'url(#flagGradTerracotta)', border: '#9E624B', text: '#FFFDF8' }
                 };
@@ -5588,20 +6256,20 @@
                         p2: { x: 346, y: 14 },
                         tStart: 0.22,
                         tEnd: 0.78,
-                        w: 26,
-                        h: 30,
+                        w: 27,
+                        h: 31,
                         baseDelay: 120
                     },
                     {
                         letters: 'BIRTHDAY'.split(''),
                         swatches: ['terracotta', 'ivory', 'teal', 'mustard', 'sage', 'terracotta', 'ivory', 'teal'],
-                        p0: { x: 16, y: 58 },
-                        p1: { x: 190, y: 92 },
-                        p2: { x: 364, y: 58 },
+                        p0: { x: 16, y: 62 },
+                        p1: { x: 190, y: 96 },
+                        p2: { x: 364, y: 62 },
                         tStart: 0.14,
                         tEnd: 0.86,
-                        w: 25,
-                        h: 29,
+                        w: 26,
+                        h: 30,
                         baseDelay: 380
                     }
                 ];
@@ -5771,6 +6439,7 @@
                     },
                     () => {
                         if (state.currentScene !== 'scene-cake') return;
+                        SoundEngine.preloadOtherMusic();
                         if (continueCue) continueCue.classList.add('visible');
                         state.cakeReadyToContinue = true;
                     }
@@ -5930,8 +6599,16 @@
                 }
             }
 
-            function handleNpcAdvance() {
+            let lastNpcAdvanceAt = 0;
+            function handleNpcAdvance(e) {
                 if (state.isTransitioning || state.currentScene !== 'scene-npc') return;
+                if (e && e.target && typeof e.target.closest === 'function' && e.target.closest('#btn-start-memory, #music-toggle-btn, #asset-loader-pill')) {
+                    return;
+                }
+                const now = performance.now();
+                if (now - lastNpcAdvanceAt < 55) return;
+                lastNpcAdvanceAt = now;
+
                 // Tap while typing -> complete current sentence immediately (never skip!)
                 if (state.npcTyping) {
                     finishCurrentNpcLine();
@@ -5944,11 +6621,12 @@
                 }
             }
 
-            document.getElementById('rpg-dialogue-box').addEventListener('click', handleNpcAdvance);
+            document.getElementById('scene-npc').addEventListener('click', handleNpcAdvance);
             document.getElementById('rpg-dialogue-box').addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    handleNpcAdvance();
+                    e.stopPropagation();
+                    handleNpcAdvance(e);
                 }
             });
 
@@ -5956,7 +6634,9 @@
                 e.stopPropagation();
                 if (!state.npcComplete || state.isTransitioning) return;
                 SoundEngine.playSoftChime(659.25, 0.35);
-                initMemoryGame();
+                if (!state.memoryPrebuilt || state.gameCompleted || state.memMatchedPairs > 0) {
+                    initMemoryGame();
+                }
                 transitionToScene('scene-memory', 'light');
             });
 
@@ -6074,6 +6754,7 @@
                     cardEl.addEventListener('click', () => handleMemoryCardTap(i, cardEl));
                     grid.appendChild(cardEl);
                 });
+                state.memoryPrebuilt = true;
             }
 
             function handleMemoryCardTap(index, cardEl) {
@@ -6673,21 +7354,347 @@
                 }
             });
 
+            /* =====================================================================
+               EXPERIENCE SIX: CLOSING SECRET LETTER POST-CREDIT FLOW
+               Tap anywhere -> small sealed letter + popping !! on left -> unfold
+               to warm-ivory handwritten note with peeking thumbs-up cat sticker
+               ===================================================================== */
+            let closingReadyTimer = null;
+            let secretLetterEnableTimer = null;
+
+            function scheduleClosingSecretCue() {
+                if (state.closingReady || state.secretLetterShown || closingReadyTimer) return;
+                const delayMs = prefersReducedMotion ? 120 : 520;
+                closingReadyTimer = setTimeout(() => {
+                    closingReadyTimer = null;
+                    if (state.currentScene !== 'scene-closing' || state.secretLetterShown) return;
+                    state.closingReady = true;
+                    document.getElementById('scene-closing').classList.add('closing-awaiting-tap');
+                    document.getElementById('closing-continue-cue').classList.add('visible');
+                }, delayMs);
+            }
+
+            function revealSecretLetterTrigger(e) {
+                if (state.isTransitioning || state.currentScene !== 'scene-closing') return;
+                if (!state.closingReady || state.secretLetterShown) return;
+                if (e && e.target && typeof e.target.closest === 'function' && e.target.closest('#music-toggle-btn, #asset-loader-pill, #secret-letter-trigger')) {
+                    return;
+                }
+                if (e) e.stopPropagation();
+
+                state.secretLetterShown = true;
+                state.secretLetterClickable = false;
+
+                const sceneClosing = document.getElementById('scene-closing');
+                const cue = document.getElementById('closing-continue-cue');
+                const trigger = document.getElementById('secret-letter-trigger');
+
+                sceneClosing.classList.remove('closing-awaiting-tap');
+                cue.classList.remove('visible');
+
+                SoundEngine.playSoftChime(659.25, 0.28);
+                trigger.setAttribute('aria-hidden', 'false');
+                trigger.removeAttribute('tabindex');
+                trigger.classList.add('visible');
+
+                // Prevent initial tap (or fast touch bounce) from accidentally triggering the small letter click
+                secretLetterEnableTimer = setTimeout(() => {
+                    secretLetterEnableTimer = null;
+                    if (state.currentScene === 'scene-closing' && !state.secretLetterOpened) {
+                        state.secretLetterClickable = true;
+                        trigger.classList.add('ready');
+                    }
+                }, prefersReducedMotion ? 80 : 420);
+            }
+
+            function openSecretLetter(e) {
+                if (e) e.stopPropagation();
+                if (state.currentScene !== 'scene-closing' || !state.secretLetterShown || !state.secretLetterClickable) return;
+                if (state.secretLetterOpening || state.secretLetterOpened) return;
+
+                state.secretLetterOpening = true;
+                state.secretLetterOpened = true;
+                state.secretLetterClickable = false;
+
+                const trigger = document.getElementById('secret-letter-trigger');
+                const bangs = document.getElementById('secret-letter-bangs');
+                const overlay = document.getElementById('secret-letter-overlay');
+
+                bangs.classList.add('dismissed');
+                trigger.classList.remove('ready');
+                trigger.classList.add('opening');
+                SoundEngine.playChord([523.25, 659.25, 783.99]);
+
+                setTimeout(() => {
+                    overlay.classList.add('visible');
+                    overlay.setAttribute('aria-hidden', 'false');
+                    trigger.setAttribute('aria-hidden', 'true');
+                    trigger.setAttribute('tabindex', '-1');
+                }, prefersReducedMotion ? 40 : 280);
+
+                setTimeout(() => {
+                    trigger.classList.add('opened');
+                    state.secretLetterOpening = false;
+                }, prefersReducedMotion ? 90 : 620);
+            }
+
+            document.getElementById('scene-closing').addEventListener('click', revealSecretLetterTrigger);
+            document.getElementById('secret-letter-trigger').addEventListener('click', openSecretLetter);
+
             document.getElementById('btn-to-closing').addEventListener('click', () => {
                 if (!state.predictionRevealed || state.isTransitioning) return;
                 SoundEngine.playChord([523.25, 659.25, 783.99]);
-                transitionToScene('scene-closing', 'full');
+                transitionToScene('scene-closing', 'full', scheduleClosingSecretCue);
             });
+
+            /* =====================================================================
+               CENTRALIZED STAGED ASSET PRELOADER
+               Quietly prepares images (with capped decode concurrency), web fonts,
+               audio buffers (reusing SoundEngine's single Audio elements), SVG paths,
+               and later scene DOM elements during the opening rose-branch animation.
+               ===================================================================== */
+            const AssetPreloader = (function () {
+                let started = false;
+                const entries = {};
+                const imageElements = new Map();
+
+                function record(key, kind, priority, status, error = null) {
+                    entries[key] = {
+                        kind,
+                        priority,
+                        status,
+                        error,
+                        updatedAt: Math.round(performance.now())
+                    };
+                }
+
+                function nextIdle(timeoutMs = 240) {
+                    return new Promise((resolve) => {
+                        if (typeof window.requestIdleCallback === 'function') {
+                            window.requestIdleCallback(() => resolve(), { timeout: timeoutMs });
+                        } else {
+                            requestAnimationFrame(() => setTimeout(resolve, 16));
+                        }
+                    });
+                }
+
+                async function preloadFonts() {
+                    const fontSpecs = [
+                        { key: 'font:cormorant-400', desc: '400 16px "Cormorant Garamond"' },
+                        { key: 'font:cormorant-500', desc: '500 16px "Cormorant Garamond"' },
+                        { key: 'font:cormorant-600', desc: '600 16px "Cormorant Garamond"' },
+                        { key: 'font:cormorant-400i', desc: 'italic 400 16px "Cormorant Garamond"' },
+                        { key: 'font:nunito-400', desc: '400 16px "Nunito"' },
+                        { key: 'font:nunito-600', desc: '600 16px "Nunito"' },
+                        { key: 'font:nunito-700', desc: '700 16px "Nunito"' },
+                        { key: 'font:dancing-500', desc: '500 16px "Dancing Script"' },
+                        { key: 'font:dancing-600', desc: '600 16px "Dancing Script"' }
+                    ];
+                    if (!document.fonts || typeof document.fonts.load !== 'function') {
+                        fontSpecs.forEach((f) => record(f.key, 'font', 0, 'deferred'));
+                        return;
+                    }
+                    fontSpecs.forEach((f) => record(f.key, 'font', 0, 'loading'));
+                    await Promise.all(fontSpecs.map(async (f) => {
+                        try {
+                            await document.fonts.load(f.desc);
+                            record(f.key, 'font', 0, 'ready');
+                        } catch (err) {
+                            record(f.key, 'font', 0, 'failed', err ? String(err) : 'font-load-error');
+                        }
+                    }));
+                    try {
+                        await document.fonts.ready;
+                    } catch (_) { }
+                }
+
+                function preloadImageEntry({ key, src, priority, isPikachu = false, domImg = null }) {
+                    if (entries[key] && entries[key].status === 'ready') {
+                        return Promise.resolve(entries[key]);
+                    }
+                    record(key, 'image', priority, 'loading');
+                    return new Promise((resolve) => {
+                        const img = domImg || imageElements.get(src) || new Image();
+                        if (!domImg) imageElements.set(src, img);
+
+                        let settled = false;
+                        const finalizeDecode = () => {
+                            if (settled) return;
+                            settled = true;
+                            if (typeof img.decode === 'function') {
+                                img.decode().catch(() => { }).finally(() => {
+                                    record(key, 'image', priority, 'ready');
+                                    resolve(entries[key]);
+                                });
+                            } else {
+                                record(key, 'image', priority, 'ready');
+                                resolve(entries[key]);
+                            }
+                        };
+
+                        const failLoad = (reason) => {
+                            if (settled) return;
+                            settled = true;
+                            if (isPikachu) showSandboxLoaderPill();
+                            record(key, 'image', priority, 'failed', reason);
+                            resolve(entries[key]);
+                        };
+
+                        const alreadyAssignedSrc = !!(img.getAttribute('src') && (domImg || img.getAttribute('src') === src));
+                        if (alreadyAssignedSrc && img.complete) {
+                            if (img.naturalWidth > 0) {
+                                finalizeDecode();
+                            } else {
+                                failLoad('naturalWidth-zero');
+                            }
+                            return;
+                        }
+
+                        const cleanup = () => {
+                            img.removeEventListener('load', onLoad);
+                            img.removeEventListener('error', onError);
+                        };
+                        const onLoad = () => {
+                            cleanup();
+                            finalizeDecode();
+                        };
+                        const onError = () => {
+                            cleanup();
+                            failLoad('image-load-error');
+                        };
+
+                        img.addEventListener('load', onLoad, { once: true });
+                        img.addEventListener('error', onError, { once: true });
+                        if (!domImg && img.getAttribute('src') !== src) {
+                            img.src = src;
+                        }
+                        if (img.complete && img.naturalWidth > 0) {
+                            cleanup();
+                            finalizeDecode();
+                        }
+                    });
+                }
+
+                async function runImageBatchWithLimit(items, limit = 2) {
+                    let cursor = 0;
+                    async function worker() {
+                        while (cursor < items.length) {
+                            const item = items[cursor++];
+                            await preloadImageEntry(item);
+                            await nextIdle(120);
+                        }
+                    }
+                    const workers = [];
+                    for (let i = 0; i < Math.min(limit, items.length); i++) {
+                        workers.push(worker());
+                    }
+                    await Promise.all(workers);
+                }
+
+                async function preloadAudioStaged() {
+                    const audioOrder = [
+                        { key: 'audio:bday', id: 'bday', priority: 1 },
+                        { key: 'audio:clap', id: 'clap', priority: 2 },
+                        { key: 'audio:soft', id: 'other', priority: 2 }
+                    ];
+                    for (const item of audioOrder) {
+                        record(item.key, 'audio', item.priority, 'loading');
+                        try {
+                            const res = await SoundEngine.preloadAudioAsset(item.id);
+                            record(item.key, 'audio', item.priority, res.status || 'ready', res.error || null);
+                        } catch (err) {
+                            record(item.key, 'audio', item.priority, 'failed', err ? String(err) : 'audio-preload-error');
+                        }
+                        await nextIdle(160);
+                    }
+                }
+
+                function prepareSceneAnimations() {
+                    record('anim:petal-sprites', 'animation', 0, 'loading');
+                    try {
+                        PetalSprites.init();
+                        LyricsLowerPetals.warm();
+                        record('anim:petal-sprites', 'animation', 0, 'ready');
+                    } catch (err) {
+                        record('anim:petal-sprites', 'animation', 0, 'failed', String(err));
+                    }
+
+                    record('anim:lyrics-stage', 'animation', 1, 'loading');
+                    try {
+                        if (!state.lyricsPrewarmed && state.currentScene === 'scene-greeting') {
+                            initLyricsStage(true);
+                        }
+                        record('anim:lyrics-stage', 'animation', 1, 'ready');
+                    } catch (err) {
+                        record('anim:lyrics-stage', 'animation', 1, 'failed', String(err));
+                    }
+
+                    record('anim:memory-grid', 'animation', 2, 'loading');
+                    try {
+                        if (!state.memoryPrebuilt && state.currentScene !== 'scene-memory' && !state.gameCompleted) {
+                            initMemoryGame();
+                        }
+                        record('anim:memory-grid', 'animation', 2, 'ready');
+                    } catch (err) {
+                        record('anim:memory-grid', 'animation', 2, 'failed', String(err));
+                    }
+                }
+
+                function start() {
+                    if (started) return;
+                    started = true;
+
+                    const catDomImg = document.querySelector('.secret-letter-cat');
+                    const imagePlan = [
+                        { key: 'img:happy.png', src: resolvedAssetUrls['happy.png'], priority: 1, isPikachu: true },
+                        { key: 'img:what-a-fool.png', src: resolvedAssetUrls['what-a-fool.png'], priority: 1, isPikachu: true },
+                        { key: 'img:serious.png', src: resolvedAssetUrls['serious.png'], priority: 1, isPikachu: true },
+                        { key: 'img:what-did-you-say.png', src: resolvedAssetUrls['what-did-you-say.png'], priority: 2, isPikachu: true },
+                        { key: 'img:ohh-shit.png', src: resolvedAssetUrls['ohh-shit.png'], priority: 2, isPikachu: true },
+                        { key: 'img:cat.png', src: PHOTO_BASE_PATH + 'cat.png', priority: 3, isPikachu: false, domImg: catDomImg }
+                    ];
+                    imagePlan.forEach((item) => record(item.key, 'image', item.priority, 'pending'));
+
+                    // Yield after opening animation first frame so SVG branch drawing starts smoothly
+                    requestAnimationFrame(async () => {
+                        await nextIdle(160);
+                        const fontsPromise = preloadFonts();
+                        await nextIdle(140);
+                        prepareSceneAnimations();
+
+                        // Run prioritized images (capped concurrency = 2) and sequential audio in background
+                        await Promise.all([
+                            fontsPromise,
+                            preloadAudioStaged(),
+                            runImageBatchWithLimit(imagePlan, 2)
+                        ]);
+                    });
+                }
+
+                function getStatus() {
+                    const summary = { started, total: 0, ready: 0, loading: 0, pending: 0, deferred: 0, failed: 0, entries: {} };
+                    Object.keys(entries).forEach((k) => {
+                        const e = entries[k];
+                        summary.total++;
+                        summary[e.status] = (summary[e.status] || 0) + 1;
+                        summary.entries[k] = { ...e };
+                    });
+                    return summary;
+                }
+
+                return { start, getStatus };
+            })();
+            window.__bdPreloadStatus = () => AssetPreloader.getStatus();
 
             /* =====================================================================
                BOOT APPLICATION ON WINDOW LOAD
                ===================================================================== */
             window.addEventListener('load', () => {
                 initSandboxAssetLoader();
-                preloadPikachuAssets();
                 AmbientPetals.init();
                 initCakeInteractions();
                 initOpeningSequence();
+                AssetPreloader.start();
             });
         })();
     </script>
