@@ -436,8 +436,8 @@
 
         .envelope-wrapper {
             position: relative;
-            width: min(44vw, 176px);
-            aspect-ratio: 180 / 240;
+            width: min(64vw, 246px);
+            aspect-ratio: 240 / 160;
             opacity: 0;
             transform: translate(0, 14px) scale(0.92);
             transition:
@@ -469,7 +469,7 @@
             height: 100%;
             background: linear-gradient(170deg, #FFFEFB 0%, #F9F2E5 60%, #EFE4D1 100%);
             border-radius: 7px;
-            border: 1px solid rgba(176, 145, 92, 0.72);
+            border: 1px solid rgba(176, 145, 92, 0.74);
             box-shadow:
                 0 14px 28px rgba(68, 53, 38, 0.11),
                 0 4px 10px rgba(68, 53, 38, 0.06),
@@ -490,7 +490,10 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 44%;
+            height: 60%;
+            border-top-left-radius: 6px;
+            border-top-right-radius: 6px;
+            overflow: hidden;
             transform-origin: top center;
             transition: transform 0.65s cubic-bezier(0.32, 0.05, 0.25, 1) 0.14s;
             z-index: 3;
@@ -503,7 +506,7 @@
         .wax-seal {
             position: absolute;
             left: 50%;
-            top: 42%;
+            top: 56%;
             transform: translate(-50%, -50%);
             width: 24px;
             height: 24px;
@@ -2700,11 +2703,11 @@
             <!-- Stage D/E/F: Delivered Envelope & Transforming Birthday Stationery Card -->
             <div class="letter-stage">
                 <div class="envelope-prompt-stack">
-                    <!-- Refined Upright Portrait Stationery Envelope -->
+                    <!-- Traditional Landscape Rectangular Stationery Envelope -->
                     <div id="delivered-envelope" class="envelope-wrapper" role="button" tabindex="0"
                         aria-label="Open birthday letter">
                         <div class="envelope-body">
-                            <svg viewBox="0 0 180 240" width="100%" height="100%"
+                            <svg viewBox="0 0 240 160" width="100%" height="100%"
                                 style="position:absolute;inset:0;border-radius:6px;overflow:hidden;" aria-hidden="true">
                                 <defs>
                                     <pattern id="deliveredPaperTex" width="12" height="12" patternUnits="userSpaceOnUse">
@@ -2718,13 +2721,21 @@
                                         <stop offset="55%" stop-color="#F8F0E2" />
                                         <stop offset="100%" stop-color="#EFE3CF" />
                                     </linearGradient>
+                                    <linearGradient id="deliveredSideShadeLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#F4EAD9" stop-opacity="0.58" />
+                                        <stop offset="100%" stop-color="#FAF3E7" stop-opacity="0.18" />
+                                    </linearGradient>
+                                    <linearGradient id="deliveredSideShadeRight" x1="100%" y1="0%" x2="0%" y2="0%">
+                                        <stop offset="0%" stop-color="#F4EAD9" stop-opacity="0.58" />
+                                        <stop offset="100%" stop-color="#FAF3E7" stop-opacity="0.18" />
+                                    </linearGradient>
                                     <linearGradient id="deliveredLowerWash" x1="0%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" stop-color="#F6EDE0" stop-opacity="0.25" />
-                                        <stop offset="100%" stop-color="#EADCC7" stop-opacity="0.62" />
+                                        <stop offset="0%" stop-color="#F7EFE2" stop-opacity="0.45" />
+                                        <stop offset="100%" stop-color="#EBDEC9" stop-opacity="0.72" />
                                     </linearGradient>
                                     <linearGradient id="deliveredFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                                         <stop offset="0%" stop-color="#FFFEFC" />
-                                        <stop offset="70%" stop-color="#FAF3E7" />
+                                        <stop offset="72%" stop-color="#FAF3E7" />
                                         <stop offset="100%" stop-color="#F2E7D3" />
                                     </linearGradient>
                                     <radialGradient id="deliveredWaxGrad" cx="38%" cy="32%" r="68%">
@@ -2735,28 +2746,34 @@
                                 </defs>
 
                                 <!-- Refined ivory cotton paper base -->
-                                <rect width="180" height="240" rx="6" fill="url(#deliveredPocketGrad)" />
-                                <rect width="180" height="240" rx="6" fill="url(#deliveredPaperTex)" />
+                                <rect width="240" height="160" rx="6" fill="url(#deliveredPocketGrad)" />
 
-                                <!-- Gentle lower panel shading and clean symmetrical fold lines tucked under flap -->
-                                <path d="M 0,240 L 76,94 L 104,94 L 180,240 Z" fill="url(#deliveredLowerWash)" />
-                                <path d="M 1,239 L 76,94 M 179,239 L 104,94" fill="none"
-                                    stroke="rgba(176, 146, 94, 0.36)" stroke-width="0.9" stroke-linecap="round" />
+                                <!-- Left and right traditional diagonal folded panels -->
+                                <path d="M 0,0 L 90,68 L 0,160 Z" fill="url(#deliveredSideShadeLeft)" />
+                                <path d="M 240,0 L 150,68 L 240,160 Z" fill="url(#deliveredSideShadeRight)" />
 
-                                <!-- Soft subtle paper shadow directly beneath the symmetrical closed flap -->
-                                <path class="envelope-flap-shadow" d="M 2,12 L 84,96 Q 90,101.5 96,96 L 178,12"
-                                    fill="none" stroke="rgba(72, 56, 38, 0.09)" stroke-width="2.6" stroke-linecap="round" />
+                                <!-- Lower folded flap with subtle ivory depth and traditional diagonal folds -->
+                                <path d="M 0,160 L 90,68 L 150,68 L 240,160 Z" fill="url(#deliveredLowerWash)" />
+                                <rect width="240" height="160" rx="6" fill="url(#deliveredPaperTex)" />
+                                <path d="M 1.5,158.5 L 90,68 M 238.5,158.5 L 150,68" fill="none"
+                                    stroke="rgba(176, 146, 94, 0.42)" stroke-width="0.95" stroke-linecap="round" />
+
+                                <!-- Soft subtle paper shadow directly beneath the triangular closing flap -->
+                                <path class="envelope-flap-shadow" d="M 3,3 L 114,89 Q 120,94 126,89 L 237,3"
+                                    fill="none" stroke="rgba(72, 56, 38, 0.10)" stroke-width="2.6" stroke-linecap="round" />
                             </svg>
 
-                            <!-- Symmetrical Portrait Top Flap -->
+                            <!-- Traditional Triangular Top Closing Flap -->
                             <div class="envelope-flap">
-                                <svg viewBox="0 0 180 106" width="100%" height="100%" preserveAspectRatio="none"
+                                <svg viewBox="0 0 240 96" width="100%" height="100%" preserveAspectRatio="none"
                                     aria-hidden="true">
-                                    <path d="M 0.6,7 Q 0.6,0.6 7,0.6 L 173,0.6 Q 179.4,0.6 179.4,7 L 179.4,11 L 96,95 Q 90,101 84,95 L 0.6,11 Z"
-                                        fill="url(#deliveredFlapGrad)" stroke="rgba(174, 144, 90, 0.76)" stroke-width="1"
-                                        stroke-linejoin="round" />
-                                    <path d="M 0.6,7 Q 0.6,0.6 7,0.6 L 173,0.6 Q 179.4,0.6 179.4,7 L 179.4,11 L 96,95 Q 90,101 84,95 L 0.6,11 Z"
+                                    <path d="M 1.5,0.6 L 238.5,0.6 L 125.5,89 Q 120,93.5 114.5,89 Z"
+                                        fill="url(#deliveredFlapGrad)" />
+                                    <path d="M 1.5,0.6 L 238.5,0.6 L 125.5,89 Q 120,93.5 114.5,89 Z"
                                         fill="url(#deliveredPaperTex)" />
+                                    <path d="M 1.8,1.5 L 114.5,89 Q 120,93.5 125.5,89 L 238.2,1.5" fill="none"
+                                        stroke="rgba(174, 144, 90, 0.78)" stroke-width="1" stroke-linejoin="round"
+                                        stroke-linecap="round" />
                                 </svg>
                             </div>
 
