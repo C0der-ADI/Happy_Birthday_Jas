@@ -532,11 +532,11 @@
         /* Revealed Birthday Stationery Card */
         .greeting-card {
             position: absolute;
-            width: min(89vw, 396px);
+            width: min(88vw, 378px);
             background: var(--card-white);
             border-radius: 18px;
             border: 1px solid var(--border-gold);
-            padding: clamp(24px, 5.5vw, 36px) clamp(20px, 5vw, 32px);
+            padding: clamp(28px, 6.2vw, 40px) clamp(20px, 5vw, 32px);
             text-align: center;
             box-shadow:
                 0 20px 50px rgba(76, 61, 45, 0.08),
@@ -569,8 +569,40 @@
        ===================================================================== */
         #scene-cake {
             justify-content: space-between;
-            padding-top: calc(54px + var(--safe-top));
-            padding-bottom: calc(18px + var(--safe-bottom));
+            padding-top: calc(46px + var(--safe-top));
+            padding-bottom: calc(16px + var(--safe-bottom));
+        }
+
+        .cake-banner-wrap {
+            width: min(94vw, 390px);
+            aspect-ratio: 380 / 116;
+            max-height: 19dvh;
+            flex-shrink: 0;
+            pointer-events: none;
+            margin-top: clamp(2px, 1dvh, 10px);
+        }
+
+        .banner-string {
+            opacity: 0;
+            transition: opacity 0.65s ease;
+        }
+
+        .cake-banner-wrap.ready .banner-string {
+            opacity: 1;
+        }
+
+        .banner-flag {
+            opacity: 0;
+            transform-origin: 0px 0px;
+            transform: translateY(-7px) rotate(-5deg) scale(0.92);
+            transition:
+                opacity 0.58s ease,
+                transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cake-banner-wrap.ready .banner-flag {
+            opacity: 1;
+            transform: translateY(0) rotate(0deg) scale(1);
         }
 
         .cake-stage {
@@ -587,7 +619,7 @@
         .cake-svg {
             width: 100%;
             height: auto;
-            max-height: min(55dvh, 385px);
+            max-height: min(49dvh, 355px);
             overflow: visible;
             filter: drop-shadow(0 16px 26px rgba(72, 58, 42, 0.08));
         }
@@ -993,6 +1025,10 @@
             justify-content: space-between;
             padding-top: calc(56px + var(--safe-top));
             padding-bottom: calc(22px + var(--safe-bottom));
+        }
+
+        .door-title-wrap {
+            margin-top: clamp(18px, 4.5dvh, 40px);
         }
 
         .door-perspective {
@@ -2239,9 +2275,8 @@
 
                 <!-- Revealed Stationery Birthday Greeting Card -->
                 <article id="greeting-card" class="greeting-card" aria-hidden="true">
-                    <p class="eyebrow mb-3">December 8 · XV</p>
                     <!-- Delicate Multi-Layered White Rose Botanical Illustration -->
-                    <div class="flex justify-center my-2">
+                    <div class="flex justify-center mb-3">
                         <svg width="132" height="84" viewBox="0 0 156 98" fill="none" aria-hidden="true">
                             <path d="M18,66 C44,58 64,54 78,52 C92,54 112,58 138,66" stroke="#6B7E62"
                                 stroke-width="1.35" stroke-linecap="round" />
@@ -2266,25 +2301,25 @@
                     </div>
 
                     <h1
-                        class="font-serif-editorial text-[1.92rem] sm:text-[2.15rem] leading-[1.12] font-medium text-[#2D2926] mt-1 mb-3">
-                        Happy Birthday,<br />Bacchi Madam!
+                        class="font-serif-editorial text-[clamp(1.7rem,6vw,2.08rem)] leading-[1.15] font-medium text-[#2D2926] mt-1 mb-3.5">
+                        Happy Birthday, Zoha!
                     </h1>
 
                     <!-- Subtle champagne-gold hairline divider -->
-                    <div class="flex items-center justify-center gap-3 my-3">
+                    <div class="flex items-center justify-center gap-3 my-3.5">
                         <span class="h-[1px] w-10 bg-[#CBB386]/60"></span>
                         <span class="w-1.5 h-1.5 rounded-full bg-[#CBB386]"></span>
                         <span class="h-[1px] w-10 bg-[#CBB386]/60"></span>
                     </div>
 
-                    <p class="font-serif-editorial italic text-[1.08rem] text-[#6B6158] leading-relaxed">
+                    <p class="font-serif-editorial italic text-[1.08rem] text-[#6B6158] leading-relaxed mt-1">
                         "A little surprise, made just for you..."
                     </p>
                 </article>
 
                 <p id="greeting-continue-cue" class="tap-cue"
                     style="position:absolute;bottom:calc(22px + var(--safe-bottom));">
-                    Tap anywhere to begin your little surprise.
+                    Tap anywhere to continue
                 </p>
             </div>
         </section>
@@ -2659,9 +2694,56 @@
          EXPERIENCE TWO: FIFTEEN LITTLE LIGHTS (WHITE ROSE BUTTERCREAM CAKE)
          =================================================================== -->
         <section id="scene-cake" class="scene" aria-label="Birthday Cake and Fifteen Candles">
-            <div class="text-center">
-                <h2 class="scene-title">Fifteen Little Lights</h2>
-                <p id="cake-subtitle" class="scene-subtitle mt-0.5">"15 candles glowing softly."</p>
+            <!-- Hanging Paper-Flag Birthday Banner (HAPPY / BIRTHDAY) -->
+            <div id="cake-bday-banner" class="cake-banner-wrap" role="img" aria-label="Happy Birthday">
+                <svg id="cake-banner-svg" viewBox="0 0 380 116" width="100%" height="100%"
+                    preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                    <defs>
+                        <!-- Subtle cotton/paper grain overlay -->
+                        <pattern id="bannerPaperTex" width="10" height="10" patternUnits="userSpaceOnUse">
+                            <circle cx="2" cy="3" r="0.55" fill="#4A3D31" fill-opacity="0.06" />
+                            <circle cx="7" cy="7" r="0.5" fill="#FFFDF9" fill-opacity="0.14" />
+                            <path d="M 0,5 L 10,5 M 5,0 L 5,10" stroke="#6E5A44" stroke-width="0.25"
+                                stroke-opacity="0.05" />
+                        </pattern>
+                        <!-- Muted Botanical Flag Paper Gradients -->
+                        <linearGradient id="flagGradSage" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#A6B89D" />
+                            <stop offset="100%" stop-color="#839879" />
+                        </linearGradient>
+                        <linearGradient id="flagGradTeal" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#8EACAB" />
+                            <stop offset="100%" stop-color="#6B8B8B" />
+                        </linearGradient>
+                        <linearGradient id="flagGradIvory" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF" />
+                            <stop offset="100%" stop-color="#F1E6D4" />
+                        </linearGradient>
+                        <linearGradient id="flagGradMustard" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#EBD08E" />
+                            <stop offset="100%" stop-color="#CEAD62" />
+                        </linearGradient>
+                        <linearGradient id="flagGradTerracotta" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#DA9F88" />
+                            <stop offset="100%" stop-color="#BC7C64" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Gently Curved Hanging Twine Strings -->
+                    <path class="banner-string" d="M 34,14 Q 190,40 346,14" fill="none" stroke="#B6A07C"
+                        stroke-width="1.35" stroke-linecap="round" />
+                    <path class="banner-string" d="M 16,58 Q 190,92 364,58" fill="none" stroke="#B6A07C"
+                        stroke-width="1.35" stroke-linecap="round" />
+                    <g fill="#C8B28E" class="banner-string">
+                        <circle cx="34" cy="14" r="2" />
+                        <circle cx="346" cy="14" r="2" />
+                        <circle cx="16" cy="58" r="2" />
+                        <circle cx="364" cy="58" r="2" />
+                    </g>
+
+                    <!-- Populated Sequentially by buildCakeBirthdayBanner() -->
+                    <g id="cake-banner-flags"></g>
+                </svg>
             </div>
 
             <!-- Sculpted White Buttercream Rose Cake SVG -->
@@ -2863,10 +2945,11 @@
                 </svg>
             </div>
 
-            <!-- Candle Counter & Continue Cue -->
+            <!-- Candle Instruction & Continue Cue -->
             <div class="wish-banner">
-                <p id="candle-status-text" class="text-xs tracking-[0.14em] uppercase text-[#8A7D70]">
-                    Tap or swipe across the flames · <span id="candles-remaining">15</span> glowing
+                <p id="candle-status-text"
+                    class="text-[11px] sm:text-xs tracking-[0.11em] uppercase text-[#8A7D70] max-w-[320px] leading-snug">
+                    Tap or swipe across the candles to blow them out
                 </p>
                 <p id="cake-continue-cue" class="tap-cue text-xs mt-1">
                     Tap anywhere to continue
@@ -2974,7 +3057,7 @@
          EXPERIENCE FOUR (A): THE MYSTERIOUS DOOR
          =================================================================== -->
         <section id="scene-door" class="scene" aria-label="The Mysterious Door">
-            <div class="text-center">
+            <div class="text-center door-title-wrap">
                 <h2 class="scene-title">Well, look what you've unlocked...</h2>
             </div>
 
@@ -3470,6 +3553,7 @@
                 let candleWaitRafId = null;
                 let candleWaitTimerId = null;
                 let candleOnStartCb = null;
+                let candleOnClapDoneCb = null;
                 let candleEndedHandler = null;
                 let pendingTargetBoundary = null;
 
@@ -3795,6 +3879,14 @@
                             }, true);
                         }
                         if (candleOnStartCb) candleOnStartCb();
+                        if (candleOnClapDoneCb) {
+                            setTimeout(() => {
+                                if (candleOnClapDoneCb && state.currentScene === 'scene-cake') {
+                                    candleOnClapDoneCb();
+                                    candleOnClapDoneCb = null;
+                                }
+                            }, 320);
+                        }
                         updateMusicUI();
                         return;
                     }
@@ -3870,10 +3962,17 @@
                     }
                 }
 
-                function playClapSound(fadeInMs = 760, delayMs = 0) {
+                function playClapSound(fadeInMs = 760, delayMs = 0, onClapEnded = null) {
                     if (clapPlayed) return;
                     clapPlayed = true;
                     cancelClapFade();
+                    let endedNotified = false;
+                    const notifyClapEnded = () => {
+                        if (endedNotified) return;
+                        endedNotified = true;
+                        if (onClapEnded) onClapEnded();
+                    };
+
                     const launch = () => {
                         clapDelayTimer = null;
                         if (state.currentScene !== 'scene-cake') return;
@@ -3882,10 +3981,34 @@
                             audio.pause();
                             try { audio.currentTime = 0; } catch (_) { }
                             audio.volume = fadeInMs > 0 ? 0 : TARGET_CLAP_VOLUME;
+
+                            let backupTimer = null;
+                            const finishClap = () => {
+                                if (backupTimer) {
+                                    clearTimeout(backupTimer);
+                                    backupTimer = null;
+                                }
+                                audio.removeEventListener('ended', finishClap);
+                                audio.removeEventListener('error', finishClap);
+                                notifyClapEnded();
+                            };
+                            audio.addEventListener('ended', finishClap, { once: true });
+                            audio.addEventListener('error', finishClap, { once: true });
+
                             const playPromise = audio.play();
-                            if (playPromise && typeof playPromise.catch === 'function') {
-                                playPromise.catch(() => { });
+                            if (playPromise && typeof playPromise.then === 'function') {
+                                playPromise.then(() => {
+                                    const durMs = (Number.isFinite(audio.duration) && audio.duration > 0)
+                                        ? Math.ceil(audio.duration * 1000) + 250
+                                        : 5400;
+                                    backupTimer = setTimeout(finishClap, durMs);
+                                }).catch(() => {
+                                    setTimeout(finishClap, 450);
+                                });
+                            } else {
+                                backupTimer = setTimeout(finishClap, 5400);
                             }
+
                             if (fadeInMs > 0) {
                                 const startTime = performance.now();
                                 function step(now) {
@@ -3901,7 +4024,9 @@
                                 }
                                 clapFadeAnimId = requestAnimationFrame(step);
                             }
-                        } catch (_) { }
+                        } catch (_) {
+                            notifyClapEnded();
+                        }
                     };
                     if (delayMs > 0) {
                         clapDelayTimer = setTimeout(launch, delayMs);
@@ -3973,21 +4098,22 @@
                         }, true);
                         const clapDelay = Math.round(fadeMs * 0.35);
                         const clapFade = Math.max(680, Math.round(fadeMs * 0.9));
-                        playClapSound(clapFade, clapDelay);
+                        playClapSound(clapFade, clapDelay, candleOnClapDoneCb);
                     } else {
                         if (audio) {
                             audio.pause();
                             setTrackVolume(bdayTrack, 0);
                             try { audio.currentTime = 0; } catch (_) { }
                         }
-                        playClapSound(720, 0);
+                        playClapSound(720, 0, candleOnClapDoneCb);
                     }
                 }
 
-                function scheduleBirthdayToClapTransition(onTransitionStart) {
+                function scheduleBirthdayToClapTransition(onTransitionStart, onClapEnded) {
                     if (candleTransitionScheduled || candleTransitionExecuted) return;
                     candleTransitionScheduled = true;
                     candleOnStartCb = onTransitionStart || null;
+                    candleOnClapDoneCb = onClapEnded || null;
 
                     const audio = bdayTrack.audio;
                     if (audio) {
@@ -4794,6 +4920,7 @@
                 if (sceneId === 'scene-lyrics') {
                     animateLyricsGarland();
                 } else if (sceneId === 'scene-cake') {
+                    triggerCakeBannerEntrance();
                     if (!state.candlesDone) {
                         SoundEngine.startBirthdayMusic(350);
                     }
@@ -5436,8 +5563,114 @@
             });
 
             /* =====================================================================
-               EXPERIENCE TWO: FIFTEEN LITTLE LIGHTS (CAKE & 15 CANDLES)
+               EXPERIENCE TWO: BIRTHDAY BANNER, CAKE & 15 CANDLES
                ===================================================================== */
+            function buildCakeBirthdayBanner() {
+                const container = document.getElementById('cake-banner-flags');
+                if (!container) return;
+                const svgNS = 'http://www.w3.org/2000/svg';
+                container.innerHTML = '';
+
+                const palette = {
+                    sage: { fill: 'url(#flagGradSage)', border: '#6B8061', text: '#FFFDF8' },
+                    teal: { fill: 'url(#flagGradTeal)', border: '#557373', text: '#FFFDF8' },
+                    ivory: { fill: 'url(#flagGradIvory)', border: '#CCB794', text: '#3A322B' },
+                    mustard: { fill: 'url(#flagGradMustard)', border: '#AF8E46', text: '#382F24' },
+                    terracotta: { fill: 'url(#flagGradTerracotta)', border: '#9E624B', text: '#FFFDF8' }
+                };
+
+                const rows = [
+                    {
+                        letters: 'HAPPY'.split(''),
+                        swatches: ['sage', 'ivory', 'mustard', 'terracotta', 'teal'],
+                        p0: { x: 34, y: 14 },
+                        p1: { x: 190, y: 40 },
+                        p2: { x: 346, y: 14 },
+                        tStart: 0.22,
+                        tEnd: 0.78,
+                        w: 26,
+                        h: 30,
+                        baseDelay: 120
+                    },
+                    {
+                        letters: 'BIRTHDAY'.split(''),
+                        swatches: ['terracotta', 'ivory', 'teal', 'mustard', 'sage', 'terracotta', 'ivory', 'teal'],
+                        p0: { x: 16, y: 58 },
+                        p1: { x: 190, y: 92 },
+                        p2: { x: 364, y: 58 },
+                        tStart: 0.14,
+                        tEnd: 0.86,
+                        w: 25,
+                        h: 29,
+                        baseDelay: 380
+                    }
+                ];
+
+                rows.forEach((row) => {
+                    const count = row.letters.length;
+                    row.letters.forEach((ch, idx) => {
+                        const t = count === 1 ? 0.5 : row.tStart + (idx / (count - 1)) * (row.tEnd - row.tStart);
+                        const u = 1 - t;
+                        const x = u * u * row.p0.x + 2 * u * t * row.p1.x + t * t * row.p2.x;
+                        const y = u * u * row.p0.y + 2 * u * t * row.p1.y + t * t * row.p2.y;
+                        const dx = 2 * u * (row.p1.x - row.p0.x) + 2 * t * (row.p2.x - row.p1.x);
+                        const dy = 2 * u * (row.p1.y - row.p0.y) + 2 * t * (row.p2.y - row.p1.y);
+                        const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+                        const theme = palette[row.swatches[idx % row.swatches.length]];
+                        const hw = row.w / 2;
+                        const h = row.h;
+                        const delayMs = row.baseDelay + idx * 55;
+
+                        const outer = document.createElementNS(svgNS, 'g');
+                        outer.setAttribute('transform', `translate(${x.toFixed(2)}, ${y.toFixed(2)}) rotate(${angleDeg.toFixed(2)})`);
+
+                        const inner = document.createElementNS(svgNS, 'g');
+                        inner.setAttribute('class', 'banner-flag');
+                        inner.style.transitionDelay = `${delayMs}ms`;
+
+                        // Soft paper drop shadow + folded top string collar + swallowtail notched flag + stitch rim + clear letter
+                        inner.innerHTML = `
+                            <path d="M ${-hw},1 L ${hw},1 L ${hw - 1.5},${h + 1} L 0,${h - 5} L ${-hw + 1.5},${h + 1} Z"
+                                fill="#5E4D3B" fill-opacity="0.11" transform="translate(0.8, 1.8)" />
+                            <path d="M ${-hw},-1.5 L ${hw},-1.5 L ${hw - 1.5},${h} L 0,${h - 6} L ${-hw + 1.5},${h} Z"
+                                fill="${theme.fill}" stroke="${theme.border}" stroke-width="0.9" stroke-linejoin="round" />
+                            <path d="M ${-hw},-1.5 L ${hw},-1.5 L ${hw - 1.5},${h} L 0,${h - 6} L ${-hw + 1.5},${h} Z"
+                                fill="url(#bannerPaperTex)" />
+                            <path d="M ${-hw + 2.3},3.2 L ${hw - 2.3},3.2 L ${hw - 3.3},${h - 2.6} L 0,${h - 7.8} L ${-hw + 3.3},${h - 2.6} Z"
+                                fill="none" stroke="#FFFDF9" stroke-opacity="0.34" stroke-width="0.65" stroke-dasharray="2 1.8" />
+                            <rect x="${-hw + 0.5}" y="-2.2" width="${row.w - 1}" height="3.2" rx="1.2"
+                                fill="#FAF3E6" fill-opacity="0.72" stroke="${theme.border}" stroke-width="0.55" />
+                            <text x="0" y="${(h * 0.54).toFixed(1)}" text-anchor="middle" dominant-baseline="central"
+                                fill="${theme.text}" font-family="'Cormorant Garamond', Georgia, serif"
+                                font-size="${(h * 0.56).toFixed(1)}" font-weight="600" letter-spacing="0.02em">${ch}</text>
+                        `;
+                        outer.appendChild(inner);
+                        container.appendChild(outer);
+                    });
+                });
+            }
+
+            let cakeBannerTimer = null;
+            function triggerCakeBannerEntrance() {
+                const wrap = document.getElementById('cake-bday-banner');
+                if (!wrap) return;
+                if (cakeBannerTimer) {
+                    clearTimeout(cakeBannerTimer);
+                    cakeBannerTimer = null;
+                }
+                if (prefersReducedMotion) {
+                    wrap.classList.add('ready');
+                    return;
+                }
+                wrap.classList.remove('ready');
+                void wrap.offsetHeight;
+                cakeBannerTimer = setTimeout(() => {
+                    wrap.classList.add('ready');
+                    cakeBannerTimer = null;
+                }, 80);
+            }
+
             const CANDLE_POSITIONS = [
                 // Back arched row (7 candles)
                 { x: 124, y: 124, h: 35 },
@@ -5523,23 +5756,25 @@
             function onAllCandlesExtinguished() {
                 if (state.candlesDone) return;
                 state.candlesDone = true;
-                SoundEngine.playChord([523.25, 659.25, 783.99, 1046.5]);
-                SoundEngine.scheduleBirthdayToClapTransition(() => {
-                    const musicBtn = document.getElementById('music-toggle-btn');
-                    if (musicBtn) musicBtn.style.display = 'none';
-                });
+                state.cakeReadyToContinue = false;
 
                 const statusEl = document.getElementById('candle-status-text');
-                const subtitleEl = document.getElementById('cake-subtitle');
                 const continueCue = document.getElementById('cake-continue-cue');
+                if (statusEl) statusEl.classList.add('hidden');
+                if (continueCue) continueCue.classList.remove('visible');
 
-                statusEl.classList.add('hidden');
-                subtitleEl.textContent = '"Every single wish is yours tonight."';
-
-                setTimeout(() => {
-                    continueCue.classList.add('visible');
-                    state.cakeReadyToContinue = true;
-                }, 1050);
+                SoundEngine.playChord([523.25, 659.25, 783.99, 1046.5]);
+                SoundEngine.scheduleBirthdayToClapTransition(
+                    () => {
+                        const musicBtn = document.getElementById('music-toggle-btn');
+                        if (musicBtn) musicBtn.style.display = 'none';
+                    },
+                    () => {
+                        if (state.currentScene !== 'scene-cake') return;
+                        if (continueCue) continueCue.classList.add('visible');
+                        state.cakeReadyToContinue = true;
+                    }
+                );
             }
 
             function checkCandlePointerHit(clientX, clientY) {
@@ -5566,6 +5801,7 @@
             }
 
             function initCakeInteractions() {
+                buildCakeBirthdayBanner();
                 buildFifteenCandles();
                 const cakeStage = document.getElementById('cake-stage');
                 const sceneCake = document.getElementById('scene-cake');
@@ -5623,8 +5859,8 @@
             const NPC_LINES = [
                 { text: "Hey! I'm Priyanshu.", img: 'happy.png' },
                 { text: "Well... not exactly. I'm his representative!", img: 'what-a-fool.png' },
-                { text: "Anyway, you want to open that mysterious door, right?", img: 'happy.png' },
-                { text: "Well, you'll need a key for that.", img: 'serious.png' },
+                { text: "Anyway, there's something special I made for you.", img: 'happy.png' },
+                { text: "But you'll need a key for that.", img: 'serious.png' },
                 { text: "So... play this little game and earn it!", img: 'happy.png' }
             ];
 
@@ -5911,7 +6147,7 @@
                ===================================================================== */
             const POSTGAME_LINES = [
                 { text: 'Oh... you actually won?', mood: 'disappointed' },
-                { text: 'I thought Easy task is Harder for you.', mood: 'nonsense' },
+                { text: 'I thought easy tasks would be harder for you.', mood: 'nonsense' },
                 { text: 'Here, take the key. No need to say thanks.', mood: 'suspicious' }
             ];
 
@@ -5936,7 +6172,7 @@
 
                 setTimeout(() => {
                     mountPikachu(pikaMount, item.mood);
-                    captionEl.textContent = `"${item.text}"`;
+                    captionEl.textContent = item.text;
                     captionEl.style.opacity = '1';
                     captionEl.style.transform = 'translateY(0)';
                     pikaMount.style.transform = 'scale(1)';
@@ -6052,7 +6288,7 @@
                 { id: 10, sender: 'mind', mood: 'nonsense', text: "I think you should say something more nice" },
                 { id: 11, sender: 'me', mood: 'cheerful', text: "i hope you will grow into a kind and wonderful woman" },
                 { id: 12, sender: 'me', mood: 'cheerful', text: "more sense of humour and more mature" },
-                { id: 13, sender: 'mind', mood: 'suspicious', text: "uhh... she is already way too mature considering her age" },
+                { id: 13, sender: 'mind', mood: 'suspicious', text: "Uhh... you do know ki yeh bacchi nahi hai, even though uski age bacchi wali hai?" },
 
                 // CLEAR SCREEN: fresh visual sequence
                 { clearScreen: true },
@@ -6067,7 +6303,7 @@
 
                 // SEQUENCE 4 — THE FINAL EXCHANGE
                 { id: 17, sender: 'me', mood: 'cheerful', text: "aur jyada serious maat ho jana Bacchi Madam" },
-                { id: 18, sender: 'me', mood: 'cheerful', text: "you know because i like your teasing" },
+                { id: 18, sender: 'me', mood: 'cheerful', text: "You know, because I like who you are." },
                 { id: 19, sender: 'mind', mood: 'nonsense', text: "yeh makkhan laga raha hai" },
                 { id: 20, sender: 'me', mood: 'disappointed', text: "so what.." },
                 { id: 21, sender: 'mind', mood: 'suspicious', text: "tujhe pata hai na ki yeh 15 saal ki hai" },

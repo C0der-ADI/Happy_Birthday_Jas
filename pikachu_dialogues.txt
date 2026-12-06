@@ -1,0 +1,135 @@
+================================================================================
+ALL DIALOGUES & INCLUDED PIKACHU IMAGES (from bd.html)
+================================================================================
+
+Pikachu Image Mapping (PIKACHU_ASSETS):
+- cheerful     -> happy.png
+- suspicious   -> serious.png
+- disappointed -> what-did-you-say.png
+- shocked      -> ohh-shit.png
+- nonsense     -> what-a-fool.png
+
+
+--------------------------------------------------------------------------------
+1. PIKACHU INTRODUCTION (Scene: #scene-npc | Nameplate: PRIYANSHU)
+--------------------------------------------------------------------------------
+1. [happy.png]
+   "Hey! I'm Priyanshu."
+
+2. [what-a-fool.png]
+   "Well... not exactly. I'm his representative!"
+
+3. [happy.png]
+   "Anyway, you want to open that mysterious door, right?"
+
+4. [serious.png]
+   "Well, you'll need a key for that."
+
+5. [happy.png]
+   "So... play this little game and earn it!"
+
+
+--------------------------------------------------------------------------------
+2. POST-GAME REACTION (Scene: #scene-postgame)
+--------------------------------------------------------------------------------
+1. [what-did-you-say.png | mood: disappointed]
+   "Oh... you actually won?"
+
+2. [what-a-fool.png | mood: nonsense]
+   "I thought Easy task is Harder for you."
+
+3. [serious.png | mood: suspicious]
+   "Here, take the key. No need to say thanks."
+
+
+--------------------------------------------------------------------------------
+3. ME VS MY MIND CONVERSATION (Scene: #scene-chat)
+--------------------------------------------------------------------------------
+
+[Sequence 1 — The Initial Exchange]
+#1  | ME      | [happy.png | mood: cheerful]
+    "Hello beautiful girl!! Happy Birthday!!"
+
+#2  | ME      | [happy.png | mood: cheerful]
+    "Many many returns of the Day!"
+
+#3  | MY MIND | [serious.png | mood: suspicious]
+    "why are you wishing her twice? isn't this whole website is to WISH HER?!"
+
+#4  | ME      | [happy.png | mood: cheerful]
+    "..."
+
+#5  | MY MIND | [serious.png | mood: suspicious]
+    "and how did you know she is beautiful? did you see her?"
+
+#6  | ME      | [what-did-you-say.png | mood: disappointed]
+    "*ignore*"
+
+--- (Clear Screen) ---
+
+[Sequence 2 — The Birthday Wishes]
+#7  | ME      | [happy.png | mood: cheerful]
+    "anyway"
+
+#8  | ME      | [happy.png | mood: cheerful]
+    "Congratulations, 15 saal ki hogayi ho tum..."
+
+#9  | ME      | [happy.png | mood: cheerful]
+    "aur 3 saal baad tum Adult ho jaogi"
+
+#10 | MY MIND | [what-a-fool.png | mood: nonsense]
+    "I think you should say something more nice"
+
+#11 | ME      | [happy.png | mood: cheerful]
+    "i hope you will grow into a kind and wonderful woman"
+
+#12 | ME      | [happy.png | mood: cheerful]
+    "more sense of humour and more mature"
+
+#13 | MY MIND | [serious.png | mood: suspicious]
+    "uhh... she is already way too mature considering her age"
+
+--- (Clear Screen) ---
+
+[Sequence 3 — The Personality Wish]
+#14 | ME      | [happy.png | mood: cheerful]
+    "par jyada change maat hona warna tum aur TUM nehi rahogi"
+
+#15 | ME      | [happy.png | mood: cheerful]
+    "and i wish tumhare sare sapne sach ho"
+
+#16 | MY MIND | [serious.png | mood: suspicious]
+    "are you ignoring me?"
+
+--- (Clear Screen) ---
+
+[Sequence 4 — The Final Exchange]
+#17 | ME      | [happy.png | mood: cheerful]
+    "aur jyada serious maat ho jana Bacchi Madam"
+
+#18 | ME      | [happy.png | mood: cheerful]
+    "you know because i like your teasing"
+
+#19 | MY MIND | [what-a-fool.png | mood: nonsense]
+    "yeh makkhan laga raha hai"
+
+#20 | ME      | [what-did-you-say.png | mood: disappointed]
+    "so what.."
+
+#21 | MY MIND | [serious.png | mood: suspicious]
+    "tujhe pata hai na ki yeh 15 saal ki hai"
+
+#22 | ME      | [what-did-you-say.png | mood: disappointed]
+    "toh?"
+
+#23 | MY MIND | [what-a-fool.png | mood: nonsense]
+    "POCSO lag jayega gadhe"
+
+#24 | ME      | [ohh-shit.png | mood: shocked]
+    "..."
+
+#25 | MY MIND | [what-a-fool.png | mood: nonsense]
+    "..."
+
+#26 | ME      | [ohh-shit.png | mood: shocked | dramatic]
+    "ohh shit"
