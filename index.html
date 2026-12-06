@@ -3479,6 +3479,7 @@
                         audio: null,
                         isPlaying: false,
                         allowed: false,
+                        fadedIn: false,
                         fadeAnimId: null
                     };
                     return track;
@@ -3545,6 +3546,7 @@
 
                 function prepareTrack(track, onRejected) {
                     track.allowed = true;
+                    track.fadedIn = false;
                     if (userMuted) return false;
                     try {
                         const audio = ensureTrackAudio(track);
@@ -3582,8 +3584,11 @@
                     try {
                         const audio = ensureTrackAudio(track);
                         if (!audio.paused && track.isPlaying) {
-                            if (audio.volume < targetVol && track.fadeAnimId === null) {
-                                try { audio.currentTime = 0; } catch (_) { }
+                            if (!track.fadedIn && track.fadeAnimId === null) {
+                                track.fadedIn = true;
+                                if (audio.volume <= 0.02 && (audio.currentTime || 0) < 1.5) {
+                                    try { audio.currentTime = 0; } catch (_) { }
+                                }
                                 rampTrackVolume(track, audio.volume, targetVol, fadeMs);
                             }
                             updateMusicUI();
@@ -3593,6 +3598,7 @@
                         setTrackVolume(track, 0);
                         const playPromise = audio.play();
                         track.isPlaying = true;
+                        track.fadedIn = true;
                         rampTrackVolume(track, 0, targetVol, fadeMs);
                         if (playPromise && typeof playPromise.then === 'function') {
                             playPromise.then(() => {
@@ -3601,6 +3607,7 @@
                                     audio.pause();
                                     setTrackVolume(track, 0);
                                     track.isPlaying = false;
+                                    track.fadedIn = false;
                                     updateMusicUI();
                                     return;
                                 }
@@ -3609,6 +3616,7 @@
                             }).catch(() => {
                                 cancelTrackFade(track);
                                 track.isPlaying = false;
+                                track.fadedIn = false;
                                 setTrackVolume(track, 0);
                                 updateMusicUI();
                                 if (onRejected) onRejected();
@@ -3618,6 +3626,7 @@
                         return true;
                     } catch (_) {
                         track.isPlaying = false;
+                        track.fadedIn = false;
                         return false;
                     }
                 }
@@ -3626,6 +3635,7 @@
                     if (!track.allowed && track.fadeAnimId !== null) return;
                     track.allowed = false;
                     track.isPlaying = false;
+                    track.fadedIn = false;
                     cancelTrackFade(track);
                     updateMusicUI();
 
@@ -3700,6 +3710,7 @@
                     try { audio.currentTime = 0; } catch (_) { }
                     if (!audio.paused && !userMuted) {
                         bdayTrack.isPlaying = true;
+                        bdayTrack.fadedIn = true;
                         rampTrackVolume(bdayTrack, audio.volume, TARGET_BDAY_VOLUME, fadeMs, null, true);
                         updateMusicUI();
                         return true;
@@ -3740,6 +3751,7 @@
                     cancelPendingCandleTransition();
                     bdayTrack.allowed = false;
                     bdayTrack.isPlaying = false;
+                    bdayTrack.fadedIn = false;
                     cancelTrackFade(bdayTrack);
                     if (bdayTrack.audio) {
                         bdayTrack.audio.loop = false;
