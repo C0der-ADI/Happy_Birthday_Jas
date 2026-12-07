@@ -1538,12 +1538,14 @@
         }
 
         .laugh-card {
+            position: relative;
+            overflow: visible;
             width: min(88vw, 350px);
-            min-height: 204px;
+            min-height: 224px;
             background: var(--card-white);
             border: 1px solid var(--border-gold);
             border-radius: 18px;
-            padding: 26px 22px;
+            padding: 44px 22px 26px 22px;
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -1562,6 +1564,44 @@
             display: none !important;
         }
 
+        /* Peeking Pikachu expression badge overlapping upper-left corner of laugh card */
+        .laugh-pika-badge {
+            position: absolute;
+            left: clamp(-22px, -5vw, -14px);
+            top: clamp(-48px, -11.5vw, -38px);
+            width: clamp(82px, 21vw, 96px);
+            height: clamp(82px, 21vw, 96px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            user-select: none;
+            z-index: 4;
+            transform: rotate(-8deg);
+            filter:
+                drop-shadow(0 7px 14px rgba(72, 58, 42, 0.16))
+                drop-shadow(0 1px 3px rgba(72, 58, 42, 0.10));
+            transition: opacity 0.22s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .laugh-pika-badge.swapping {
+            opacity: 0;
+            transform: rotate(-11deg) scale(0.92);
+        }
+
+        .laugh-pika-badge img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: transparent;
+            transition: transform 0.22s ease;
+        }
+
+        .laugh-pika-badge.mirrored img {
+            transform: scaleX(-1);
+        }
+
         .laugh-response-text {
             font-family: var(--font-serif);
             font-style: italic;
@@ -1574,16 +1614,35 @@
             align-items: center;
             justify-content: center;
             margin: 2px 0 0 0;
+            transition: opacity 0.26s ease, transform 0.26s ease;
         }
 
-        .laugh-gift-text {
+        .laugh-response-text.fading-out {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+
+        .laugh-forced-text {
             font-family: var(--font-serif);
-            font-style: italic;
-            font-weight: 400;
-            font-size: clamp(1.26rem, 4.3vw, 1.38rem);
-            line-height: 1.38;
+            font-size: clamp(1.32rem, 4.7vw, 1.52rem);
+            line-height: 1.28;
+            font-weight: 600;
+            letter-spacing: 0.015em;
             color: var(--text-primary);
-            margin: 0;
+            margin: 4px 0 0 0;
+            animation: laughForcedIn 0.48s cubic-bezier(0.22, 1.15, 0.36, 1) forwards;
+        }
+
+        @keyframes laughForcedIn {
+            0% {
+                opacity: 0;
+                transform: translateY(10px) scale(0.95);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .laugh-actions {
@@ -1592,10 +1651,6 @@
             justify-content: center;
             gap: 12px;
             margin-top: 22px;
-        }
-
-        .laugh-next-wrap {
-            margin-top: 20px;
         }
 
         /* =====================================================================
@@ -1727,18 +1782,18 @@
 
         .secret-letter-trigger {
             position: absolute;
-            left: max(22px, calc(50% - 186px));
-            bottom: clamp(26px, 7.2dvh, 72px);
+            left: max(18px, calc(50% - 186px));
+            top: clamp(46px, 7.6dvh, 72px);
             z-index: 12;
-            width: clamp(72px, 19vw, 86px);
-            aspect-ratio: 1.42 / 1;
+            width: clamp(82px, 22.5vw, 100px);
+            aspect-ratio: 240 / 160;
             border: 0;
             padding: 0;
             background: transparent;
             opacity: 0;
             pointer-events: none;
             cursor: default;
-            transform: translateY(14px) scale(0.68) rotate(-10deg);
+            transform: translateY(-12px) scale(0.76);
             transition:
                 opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1747,7 +1802,7 @@
 
         .secret-letter-trigger.visible {
             opacity: 1;
-            transform: translateY(0) scale(1) rotate(-5deg);
+            transform: translateY(0) scale(1);
         }
 
         .secret-letter-trigger.ready {
@@ -1758,7 +1813,7 @@
         .secret-letter-trigger.opening {
             opacity: 0;
             pointer-events: none;
-            transform: translate(18px, -16px) scale(1.18) rotate(0deg);
+            transform: translate(18px, 16px) scale(1.16);
             transition:
                 opacity 0.38s ease 0.22s,
                 transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1774,13 +1829,13 @@
             position: relative;
             width: 100%;
             height: 100%;
-            border-radius: 7px;
-            background: linear-gradient(155deg, #FFFEFB 0%, #EFE5D3 100%);
-            border: 1.15px solid rgba(174, 144, 90, 0.92);
+            border-radius: 6px;
+            background: linear-gradient(170deg, #FFFEFB 0%, #F9F2E5 60%, #EFE4D1 100%);
+            border: 1px solid rgba(174, 144, 90, 0.84);
             box-shadow:
-                0 10px 26px rgba(68, 53, 38, 0.17),
-                0 3px 9px rgba(68, 53, 38, 0.10),
-                inset 0 0 0 2.5px rgba(255, 253, 250, 0.72);
+                0 12px 26px rgba(68, 53, 38, 0.14),
+                0 4px 10px rgba(68, 53, 38, 0.08),
+                inset 0 0 0 1px rgba(255, 253, 250, 0.78);
             overflow: visible;
         }
 
@@ -1790,6 +1845,9 @@
             left: 0;
             width: 100%;
             height: 60%;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            overflow: hidden;
             transform-origin: top center;
             transition: transform 0.48s cubic-bezier(0.32, 0.05, 0.25, 1);
             z-index: 3;
@@ -1802,18 +1860,15 @@
         .secret-env-seal {
             position: absolute;
             left: 50%;
-            top: 53%;
+            top: 56%;
             transform: translate(-50%, -50%);
-            width: 21px;
-            height: 21px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 30%, #FFFDF8 0%, #EADCBF 70%, #D5BF97 100%);
-            border: 1.15px solid rgba(164, 134, 80, 0.94);
-            box-shadow: 0 2px 6px rgba(68, 53, 38, 0.20);
+            width: 16px;
+            height: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 4;
+            filter: drop-shadow(0 1.5px 3px rgba(68, 53, 38, 0.20));
             transition: opacity 0.26s ease, transform 0.26s ease;
         }
 
@@ -1822,11 +1877,11 @@
             transform: translate(-50%, -50%) scale(0.65);
         }
 
-        /* Playful popping !! alert above sealed letter */
+        /* Playful popping !! alert beside upper-left sealed letter */
         .secret-letter-bangs {
             position: absolute;
-            top: -26px;
-            right: -12px;
+            top: -20px;
+            right: -14px;
             display: inline-flex;
             align-items: flex-end;
             gap: 2px;
@@ -1834,7 +1889,7 @@
             font-family: var(--font-serif);
             font-style: italic;
             font-weight: 700;
-            font-size: 1.48rem;
+            font-size: 1.38rem;
             line-height: 1;
             color: #8E6E37;
             text-shadow: 0 2px 6px rgba(130, 102, 54, 0.26);
@@ -1927,7 +1982,7 @@
                 0 20px 50px rgba(68, 53, 38, 0.11),
                 0 4px 14px rgba(68, 53, 38, 0.06);
             opacity: 0;
-            transform: translate(-18%, 24%) scale(0.46) rotate(-7deg);
+            transform: translate(-18%, -22%) scale(0.46) rotate(-6deg);
             transition:
                 opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 0.92s cubic-bezier(0.22, 1, 0.36, 1);
@@ -2280,11 +2335,13 @@
                     inset 0 0 0 1px rgba(255, 253, 250, 0.78);
             }
 
-            #delivered-envelope svg path[stroke*="176, 146, 94"] {
+            #delivered-envelope svg path[stroke*="176, 146, 94"],
+            #secret-letter-trigger svg path[stroke*="176, 146, 94"] {
                 stroke: rgba(152, 120, 66, 0.68) !important;
             }
 
-            #delivered-envelope .envelope-flap svg path[stroke] {
+            #delivered-envelope .envelope-flap svg path[stroke],
+            #secret-letter-trigger .secret-env-flap svg path[stroke] {
                 stroke: rgba(152, 120, 66, 0.92) !important;
                 stroke-width: 1.15;
             }
@@ -4082,23 +4139,20 @@
             <!-- Conversation Ending: "Did that make you laugh?" -->
             <div id="laugh-overlay" class="laugh-overlay" aria-hidden="true">
                 <div class="laugh-card">
+                    <div id="laugh-pika-badge" class="laugh-pika-badge" aria-hidden="true">
+                        <img id="laugh-pika-img" src="assests/photos/happy.png" alt="Pikachu" draggable="false" />
+                    </div>
                     <p id="laugh-eyebrow" class="eyebrow mb-2">Be Honest</p>
                     <h3 id="laugh-question" class="font-serif-editorial text-[1.6rem] leading-snug text-[#2D2926]">
                         Did that make you laugh?
                     </h3>
                     <p id="laugh-response" class="laugh-response-text hidden"></p>
-                    <p id="laugh-gift-message" class="laugh-gift-text hidden"></p>
+                    <p id="laugh-forced-msg" class="laugh-forced-text hidden"></p>
 
                     <div id="laugh-buttons-initial" class="laugh-actions">
                         <button id="btn-laugh-yes" type="button"
                             class="btn-ivory-gold px-7 py-2.5 text-[1rem]">YES</button>
                         <button id="btn-laugh-no" type="button" class="btn-ivory-gold px-7 py-2.5 text-[1rem]">NO</button>
-                    </div>
-
-                    <div id="laugh-buttons-next" class="laugh-next-wrap hidden">
-                        <button id="btn-to-prediction" type="button" class="btn-ivory-gold text-[1rem] px-7 py-2.5">
-                            Continue
-                        </button>
                     </div>
                 </div>
             </div>
@@ -4117,9 +4171,8 @@
                 <div class="prediction-card-inner">
                     <!-- Concealed Front Face -->
                     <div class="prediction-face prediction-front">
-                        <div class="flex flex-col items-center gap-1 pt-2">
+                        <div class="flex flex-col items-center pt-2">
                             <span class="font-serif-editorial text-[1.45rem] tracking-[0.22em] text-[#A68A56]">XV</span>
-                            <span class="text-[0.66rem] tracking-[0.28em] text-[#8E8175] uppercase">DEC 8</span>
                         </div>
 
                         <!-- Subtle Crescent Moon & White Rose Botanical Emblem (No gemstones) -->
@@ -4253,37 +4306,86 @@
                 Tap anywhere to continue
             </p>
 
-            <!-- Secret Left-Side Sealed Envelope + Popping Exclamation Marks -->
+            <!-- Secret Upper-Left Sealed Envelope + Popping Exclamation Marks (Exact First-Page Landscape Style) -->
             <button id="secret-letter-trigger" class="secret-letter-trigger" type="button"
                 aria-label="Open secret personal letter" aria-hidden="true" tabindex="-1">
                 <span id="secret-letter-bangs" class="secret-letter-bangs" aria-hidden="true">
                     <span>!</span><span>!</span>
                 </span>
                 <div class="secret-env-body">
-                    <svg viewBox="0 0 100 70" width="100%" height="100%"
-                        style="position:absolute;inset:0;border-radius:6px;">
-                        <path d="M 0,70 L 50,36 L 100,70 Z" fill="#EAE0CE" stroke="rgba(176,146,94,0.74)"
-                            stroke-width="1.18" />
-                        <path d="M 0,0 L 42,34 L 0,70 Z" fill="#F5ECDD" stroke="rgba(176,146,94,0.64)"
-                            stroke-width="1.12" />
-                        <path d="M 100,0 L 58,34 L 100,70 Z" fill="#F5ECDD" stroke="rgba(176,146,94,0.64)"
-                            stroke-width="1.12" />
-                        <path d="M 1,3 L 50,40 L 99,3" fill="none" stroke="rgba(92,72,48,0.14)" stroke-width="2.4"
-                            stroke-linejoin="round" />
+                    <svg viewBox="0 0 240 160" width="100%" height="100%"
+                        style="position:absolute;inset:0;border-radius:5px;overflow:hidden;" aria-hidden="true">
+                        <defs>
+                            <pattern id="secretPaperTex" width="12" height="12" patternUnits="userSpaceOnUse">
+                                <circle cx="2.5" cy="3.5" r="0.45" fill="#6E5A44" fill-opacity="0.04" />
+                                <circle cx="8.5" cy="9" r="0.4" fill="#FFFDF8" fill-opacity="0.22" />
+                                <path d="M 0,6 L 12,6 M 6,0 L 6,12" stroke="#8C775B" stroke-width="0.18"
+                                    stroke-opacity="0.04" />
+                            </pattern>
+                            <linearGradient id="secretPocketGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#FFFEFB" />
+                                <stop offset="55%" stop-color="#F8F0E2" />
+                                <stop offset="100%" stop-color="#EFE3CF" />
+                            </linearGradient>
+                            <linearGradient id="secretSideShadeLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#F4EAD9" stop-opacity="0.58" />
+                                <stop offset="100%" stop-color="#FAF3E7" stop-opacity="0.18" />
+                            </linearGradient>
+                            <linearGradient id="secretSideShadeRight" x1="100%" y1="0%" x2="0%" y2="0%">
+                                <stop offset="0%" stop-color="#F4EAD9" stop-opacity="0.58" />
+                                <stop offset="100%" stop-color="#FAF3E7" stop-opacity="0.18" />
+                            </linearGradient>
+                            <linearGradient id="secretLowerWash" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#F7EFE2" stop-opacity="0.45" />
+                                <stop offset="100%" stop-color="#EBDEC9" stop-opacity="0.72" />
+                            </linearGradient>
+                            <linearGradient id="secretFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#FFFEFC" />
+                                <stop offset="72%" stop-color="#FAF3E7" />
+                                <stop offset="100%" stop-color="#F2E7D3" />
+                            </linearGradient>
+                            <radialGradient id="secretWaxGrad" cx="38%" cy="32%" r="68%">
+                                <stop offset="0%" stop-color="#F5E8CE" />
+                                <stop offset="58%" stop-color="#DBC08F" />
+                                <stop offset="100%" stop-color="#B6935A" />
+                            </radialGradient>
+                        </defs>
+
+                        <rect width="240" height="160" rx="6" fill="url(#secretPocketGrad)" />
+                        <path d="M 0,0 L 90,68 L 0,160 Z" fill="url(#secretSideShadeLeft)" />
+                        <path d="M 240,0 L 150,68 L 240,160 Z" fill="url(#secretSideShadeRight)" />
+                        <path d="M 0,160 L 90,68 L 150,68 L 240,160 Z" fill="url(#secretLowerWash)" />
+                        <rect width="240" height="160" rx="6" fill="url(#secretPaperTex)" />
+                        <path d="M 1.5,158.5 L 90,68 M 238.5,158.5 L 150,68" fill="none"
+                            stroke="rgba(176, 146, 94, 0.42)" stroke-width="1.35" stroke-linecap="round" />
+                        <path d="M 3,3 L 114,89 Q 120,94 126,89 L 237,3" fill="none"
+                            stroke="rgba(72, 56, 38, 0.11)" stroke-width="2.8" stroke-linecap="round" />
                     </svg>
                     <div class="secret-env-flap">
-                        <svg viewBox="0 0 100 42" width="100%" height="100%" preserveAspectRatio="none">
-                            <path d="M 1,1 L 50,38 L 99,1 Z" fill="#FFFEFA" stroke="rgba(174,144,90,0.88)"
-                                stroke-width="1.25" />
-                            <path d="M 9,3.2 L 50,34.5 L 91,3.2" fill="none" stroke="rgba(176,146,94,0.34)"
-                                stroke-width="0.9" />
+                        <svg viewBox="0 0 240 96" width="100%" height="100%" preserveAspectRatio="none"
+                            aria-hidden="true">
+                            <path d="M 1.5,0.6 L 238.5,0.6 L 125.5,89 Q 120,93.5 114.5,89 Z"
+                                fill="url(#secretFlapGrad)" />
+                            <path d="M 1.5,0.6 L 238.5,0.6 L 125.5,89 Q 120,93.5 114.5,89 Z"
+                                fill="url(#secretPaperTex)" />
+                            <path d="M 1.8,1.5 L 114.5,89 Q 120,93.5 125.5,89 L 238.2,1.5" fill="none"
+                                stroke="rgba(174, 144, 90, 0.84)" stroke-width="1.45" stroke-linejoin="round"
+                                stroke-linecap="round" />
                         </svg>
                     </div>
                     <div class="secret-env-seal" aria-hidden="true">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                            <path d="M12,6 C15,6 17,9 15,12 C13,15 9,14 9,11 C9,9 11,8 12.5,9.5" stroke="#8C6D37"
-                                stroke-width="1.75" stroke-linecap="round" />
-                            <path d="M8,16 Q12,18 16,16" stroke="#5F7456" stroke-width="1.5" stroke-linecap="round" />
+                        <svg width="16" height="16" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="14.2" fill="url(#secretWaxGrad)" stroke="#9A7944"
+                                stroke-width="1.15" />
+                            <circle cx="18" cy="18" r="10.8" stroke="#9B7A46" stroke-opacity="0.58"
+                                stroke-width="0.85" />
+                            <circle cx="18" cy="18" r="9.6" stroke="#FFFDF8" stroke-opacity="0.34"
+                                stroke-width="0.6" />
+                            <path
+                                d="M18,12.6 C20.2,12.6 22.1,14.6 22,17.1 C21.9,20.3 19.4,22.2 17.2,21.9 C14.8,21.6 13.4,19.1 14.1,16.8 C14.9,14.5 17.4,13.9 18.8,15.7 C19.9,17.2 18.2,19.2 16.8,18.5"
+                                stroke="#7B5C2E" stroke-width="1.35" stroke-linecap="round" />
+                            <path d="M13,22.8 Q15.5,24.2 18,23.5 Q20.5,24.2 23,22.8" stroke="#5E7255"
+                                stroke-width="1.2" stroke-linecap="round" />
                         </svg>
                     </div>
                 </div>
@@ -4942,6 +5044,18 @@
                 }
 
                 const audioPreloadPromises = {};
+                const audioByteCache = {};
+                function warmAudioFetch(src) {
+                    if (!src || audioByteCache[src]) return audioByteCache[src] || Promise.resolve();
+                    if (typeof window.fetch !== 'function' || window.location.protocol === 'file:') {
+                        return Promise.resolve();
+                    }
+                    audioByteCache[src] = fetch(src, { cache: 'force-cache' })
+                        .then((r) => (r && r.ok ? r.arrayBuffer() : null))
+                        .catch(() => null);
+                    return audioByteCache[src];
+                }
+
                 function preloadAudioAsset(key) {
                     if (audioPreloadPromises[key]) return audioPreloadPromises[key];
                     let audio = null;
@@ -4951,6 +5065,8 @@
                     if (!audio) return Promise.resolve({ status: 'failed', error: 'unknown-audio-key' });
 
                     audio.preload = 'auto';
+                    warmAudioFetch(audio.src);
+
                     if (audio.readyState >= 2) {
                         audioPreloadPromises[key] = Promise.resolve({ status: 'ready', readyState: audio.readyState });
                         return audioPreloadPromises[key];
@@ -4976,10 +5092,10 @@
                         audio.addEventListener('canplaythrough', onReady);
                         audio.addEventListener('loadeddata', onReady);
                         audio.addEventListener('error', onErr);
-                        // Non-blocking fallback so mobile browsers that defer background audio load never stall later stages
+                        // Non-blocking fallback so browsers that defer background audio decode wait modestly
                         timerId = setTimeout(() => {
                             finish(audio.readyState >= 1 ? 'ready' : 'deferred');
-                        }, 2400);
+                        }, 2800);
 
                         // Trigger initial load ONLY if not yet buffering or playing
                         try {
@@ -7882,16 +7998,89 @@
             });
 
             /* =====================================================================
-               CONVERSATION ENDING: "Did that make you laugh?" (YES / NO)
+               CONVERSATION ENDING: 4-STAGE PIKACHU REACTION ("Did that make you laugh?")
                ===================================================================== */
-            const LAUGH_NO_RESPONSES = [
-                'Not even a tiny secret smile? Come on, be honest...',
-                'Tough crowd, Bacchi Madam! Let\'s pretend you giggled a little?',
-                'Alright, alright, my mind tried its best!'
+            const LAUGH_NO_STAGES = [
+                {
+                    text: 'Not even a tiny little smile? Come on, be honest...',
+                    file: 'what-a-fool.png',
+                    mirrored: true
+                },
+                {
+                    text: 'Just say the truth na... it really made you smile didn\'t it...',
+                    file: 'serious.png',
+                    mirrored: true
+                },
+                {
+                    text: 'Uhh... really?? Well my mind tried its best, so...',
+                    file: 'ohh-shit.png',
+                    mirrored: false
+                }
             ];
+
             let laughHandlersBound = false;
+            let laughAutoTimer = null;
+            let laughSwapTimer = null;
+            let laughFadeTimer = null;
+            let laughAutoTransitioning = false;
+            let laughForcedStageReady = false;
+
+            function clearLaughTimers() {
+                if (laughAutoTimer) {
+                    clearTimeout(laughAutoTimer);
+                    laughAutoTimer = null;
+                }
+                if (laughSwapTimer) {
+                    clearTimeout(laughSwapTimer);
+                    laughSwapTimer = null;
+                }
+                if (laughFadeTimer) {
+                    clearTimeout(laughFadeTimer);
+                    laughFadeTimer = null;
+                }
+            }
+
+            function setLaughPikachu(filename, mirrored, animate = true) {
+                const badge = document.getElementById('laugh-pika-badge');
+                const img = document.getElementById('laugh-pika-img');
+                if (!badge || !img) return;
+
+                if (laughSwapTimer) {
+                    clearTimeout(laughSwapTimer);
+                    laughSwapTimer = null;
+                }
+
+                const applyExpression = () => {
+                    const src = resolvedAssetUrls[filename] || (PHOTO_BASE_PATH + filename);
+                    img.dataset.pikaFile = filename;
+                    if (img.getAttribute('src') !== src) {
+                        img.src = src;
+                    }
+                    badge.classList.toggle('mirrored', !!mirrored);
+                    badge.dataset.file = filename;
+                };
+
+                if (!animate || prefersReducedMotion || (badge.dataset.file === filename && badge.classList.contains('mirrored') === !!mirrored)) {
+                    badge.classList.remove('swapping');
+                    applyExpression();
+                    return;
+                }
+
+                badge.classList.add('swapping');
+                laughSwapTimer = setTimeout(() => {
+                    laughSwapTimer = null;
+                    applyExpression();
+                    requestAnimationFrame(() => {
+                        badge.classList.remove('swapping');
+                    });
+                }, 130);
+            }
 
             function resetLaughOverlayUI() {
+                clearLaughTimers();
+                laughAutoTransitioning = false;
+                laughForcedStageReady = false;
+
                 document.getElementById('laugh-eyebrow').classList.remove('hidden');
                 const questionEl = document.getElementById('laugh-question');
                 questionEl.textContent = 'Did that make you laugh?';
@@ -7899,14 +8088,19 @@
 
                 const resp = document.getElementById('laugh-response');
                 resp.textContent = '';
+                resp.classList.remove('fading-out');
                 resp.classList.add('hidden');
 
-                const giftEl = document.getElementById('laugh-gift-message');
-                giftEl.textContent = '';
-                giftEl.classList.add('hidden');
+                const forcedEl = document.getElementById('laugh-forced-msg');
+                forcedEl.textContent = '';
+                forcedEl.classList.add('hidden');
 
-                document.getElementById('laugh-buttons-initial').classList.remove('hidden');
-                document.getElementById('laugh-buttons-next').classList.add('hidden');
+                const actions = document.getElementById('laugh-buttons-initial');
+                actions.classList.remove('hidden');
+                document.getElementById('btn-laugh-yes').classList.remove('hidden');
+                document.getElementById('btn-laugh-no').classList.remove('hidden');
+
+                setLaughPikachu('happy.png', false, false);
             }
 
             function showLaughOverlay() {
@@ -7919,6 +8113,38 @@
                 SoundEngine.playSoftChime(587.33, 0.32);
             }
 
+            function enterForcedAgreementStage() {
+                const overlay = document.getElementById('laugh-overlay');
+                if (!overlay || !overlay.classList.contains('visible')) return;
+
+                const resp = document.getElementById('laugh-response');
+                const forcedEl = document.getElementById('laugh-forced-msg');
+                const actions = document.getElementById('laugh-buttons-initial');
+                const yesBtn = document.getElementById('btn-laugh-yes');
+                const noBtn = document.getElementById('btn-laugh-no');
+
+                resp.classList.add('fading-out');
+                setLaughPikachu('serious.png', true, true);
+
+                laughFadeTimer = setTimeout(() => {
+                    laughFadeTimer = null;
+                    resp.textContent = '';
+                    resp.classList.remove('fading-out');
+                    resp.classList.add('hidden');
+
+                    forcedEl.textContent = 'YOU HAVE TO AGREE THAT YOU SMILED!!';
+                    forcedEl.classList.remove('hidden');
+
+                    noBtn.classList.add('hidden');
+                    yesBtn.classList.remove('hidden');
+                    actions.classList.remove('hidden');
+
+                    laughAutoTransitioning = false;
+                    laughForcedStageReady = true;
+                    SoundEngine.playSoftChime(659.25, 0.28);
+                }, prefersReducedMotion ? 30 : 240);
+            }
+
             function bindLaughOverlayHandlers() {
                 if (laughHandlersBound) return;
                 laughHandlersBound = true;
@@ -7926,52 +8152,53 @@
                 document.getElementById('btn-laugh-yes').addEventListener('click', (e) => {
                     e.stopPropagation();
                     const overlay = document.getElementById('laugh-overlay');
-                    if (!overlay.classList.contains('visible')) return;
+                    if (!overlay.classList.contains('visible') || laughAutoTransitioning || state.isTransitioning) return;
 
+                    clearLaughTimers();
                     SoundEngine.playChord([523.25, 659.25, 783.99]);
-                    document.getElementById('laugh-eyebrow').classList.add('hidden');
-                    document.getElementById('laugh-question').classList.add('hidden');
-                    document.getElementById('laugh-buttons-initial').classList.add('hidden');
-
-                    const resp = document.getElementById('laugh-response');
-                    resp.textContent = '';
-                    resp.classList.add('hidden');
-
-                    const giftEl = document.getElementById('laugh-gift-message');
-                    giftEl.textContent = 'That was a gift from me... to make you laugh.';
-                    giftEl.classList.remove('hidden');
-
-                    document.getElementById('laugh-buttons-next').classList.remove('hidden');
+                    transitionToScene('scene-prediction', 'full');
                 });
 
                 document.getElementById('btn-laugh-no').addEventListener('click', (e) => {
                     e.stopPropagation();
                     const overlay = document.getElementById('laugh-overlay');
                     if (!overlay.classList.contains('visible')) return;
+                    if (laughAutoTransitioning || laughForcedStageReady || state.laughNoCount >= 3) return;
 
                     state.laughNoCount++;
                     SoundEngine.playSoftChime(440, 0.25);
 
-                    const lineIdx = Math.min(state.laughNoCount - 1, LAUGH_NO_RESPONSES.length - 1);
+                    const cfg = LAUGH_NO_STAGES[state.laughNoCount - 1];
                     const resp = document.getElementById('laugh-response');
-                    resp.textContent = LAUGH_NO_RESPONSES[lineIdx];
+                    resp.classList.remove('fading-out');
+                    resp.textContent = cfg.text;
                     resp.classList.remove('hidden');
 
-                    // Permanently hide eyebrow & question after first NO click while keeping YES / NO active
+                    // Permanently hide eyebrow & question after the first NO click
                     document.getElementById('laugh-eyebrow').classList.add('hidden');
                     document.getElementById('laugh-question').classList.add('hidden');
-                    document.getElementById('laugh-buttons-initial').classList.remove('hidden');
-                    document.getElementById('laugh-buttons-next').classList.add('hidden');
+
+                    setLaughPikachu(cfg.file, cfg.mirrored, true);
+
+                    if (state.laughNoCount < 3) {
+                        document.getElementById('laugh-buttons-initial').classList.remove('hidden');
+                        document.getElementById('btn-laugh-yes').classList.remove('hidden');
+                        document.getElementById('btn-laugh-no').classList.remove('hidden');
+                    } else {
+                        // Stage 3: hide YES & NO immediately, lock clicks, auto-advance after 3 seconds
+                        laughAutoTransitioning = true;
+                        document.getElementById('laugh-buttons-initial').classList.add('hidden');
+                        document.getElementById('btn-laugh-yes').classList.add('hidden');
+                        document.getElementById('btn-laugh-no').classList.add('hidden');
+
+                        if (!laughAutoTimer) {
+                            laughAutoTimer = setTimeout(() => {
+                                laughAutoTimer = null;
+                                enterForcedAgreementStage();
+                            }, prefersReducedMotion ? 120 : 3000);
+                        }
+                    }
                 });
-
-                document.getElementById('btn-to-prediction').addEventListener('click', goToPredictionScene);
-            }
-
-            function goToPredictionScene(e) {
-                if (e) e.stopPropagation();
-                if (state.isTransitioning) return;
-                SoundEngine.playSoftChime(659.25, 0.35);
-                transitionToScene('scene-prediction', 'full');
             }
 
             bindLaughOverlayHandlers();
@@ -8120,7 +8347,7 @@
                     rafId = requestAnimationFrame(drawFrame);
                 }
 
-                function start() {
+                function warm() {
                     if (!canvas || !ctx || prefersReducedMotion) return;
                     PetalSprites.init();
                     resize();
@@ -8128,6 +8355,11 @@
                         const count = w < 480 ? 11 : 17;
                         petals = Array.from({ length: count }, () => createPetal(true));
                     }
+                }
+
+                function start() {
+                    if (!canvas || !ctx || prefersReducedMotion) return;
+                    warm();
                     if (!running) {
                         running = true;
                         drawFrame();
@@ -8145,7 +8377,7 @@
 
                 window.addEventListener('resize', resize);
 
-                return { start, stop };
+                return { warm, start, stop };
             })();
 
             function openSecretLetter(e) {
@@ -8317,13 +8549,13 @@
                     });
                 }
 
-                async function runImageBatchWithLimit(items, limit = 2) {
+                async function runImageBatchWithLimit(items, limit = 3) {
                     let cursor = 0;
                     async function worker() {
                         while (cursor < items.length) {
                             const item = items[cursor++];
                             await preloadImageEntry(item);
-                            await nextIdle(120);
+                            await nextIdle(60);
                         }
                     }
                     const workers = [];
@@ -8336,10 +8568,10 @@
                 async function preloadAudioStaged() {
                     const audioOrder = [
                         { key: 'audio:bday', id: 'bday', priority: 1 },
-                        { key: 'audio:clap', id: 'clap', priority: 2 },
-                        { key: 'audio:soft', id: 'other', priority: 2 }
+                        { key: 'audio:clap', id: 'clap', priority: 1 },
+                        { key: 'audio:soft', id: 'other', priority: 1 }
                     ];
-                    for (const item of audioOrder) {
+                    await Promise.all(audioOrder.map(async (item) => {
                         record(item.key, 'audio', item.priority, 'loading');
                         try {
                             const res = await SoundEngine.preloadAudioAsset(item.id);
@@ -8347,8 +8579,7 @@
                         } catch (err) {
                             record(item.key, 'audio', item.priority, 'failed', err ? String(err) : 'audio-preload-error');
                         }
-                        await nextIdle(160);
-                    }
+                    }));
                 }
 
                 function prepareSceneAnimations() {
@@ -8356,6 +8587,7 @@
                     try {
                         PetalSprites.init();
                         LyricsLowerPetals.warm();
+                        ClosingPetals.warm();
                         record('anim:petal-sprites', 'animation', 0, 'ready');
                     } catch (err) {
                         record('anim:petal-sprites', 'animation', 0, 'failed', String(err));
@@ -8387,28 +8619,29 @@
                     started = true;
 
                     const catDomImg = document.querySelector('.secret-letter-cat');
+                    const laughBadgeImg = document.getElementById('laugh-pika-img');
                     const imagePlan = [
-                        { key: 'img:happy.png', src: resolvedAssetUrls['happy.png'], priority: 1, isPikachu: true },
+                        { key: 'img:happy.png', src: resolvedAssetUrls['happy.png'], priority: 1, isPikachu: true, domImg: laughBadgeImg },
                         { key: 'img:what-a-fool.png', src: resolvedAssetUrls['what-a-fool.png'], priority: 1, isPikachu: true },
                         { key: 'img:serious.png', src: resolvedAssetUrls['serious.png'], priority: 1, isPikachu: true },
                         { key: 'img:what-did-you-say.png', src: resolvedAssetUrls['what-did-you-say.png'], priority: 2, isPikachu: true },
                         { key: 'img:ohh-shit.png', src: resolvedAssetUrls['ohh-shit.png'], priority: 2, isPikachu: true },
-                        { key: 'img:cat.png', src: PHOTO_BASE_PATH + 'cat.png', priority: 3, isPikachu: false, domImg: catDomImg }
+                        { key: 'img:cat.png', src: PHOTO_BASE_PATH + 'cat.png', priority: 2, isPikachu: false, domImg: catDomImg }
                     ];
                     imagePlan.forEach((item) => record(item.key, 'image', item.priority, 'pending'));
 
                     // Yield after opening animation first frame so SVG branch drawing starts smoothly
                     requestAnimationFrame(async () => {
-                        await nextIdle(160);
+                        await nextIdle(80);
                         const fontsPromise = preloadFonts();
-                        await nextIdle(140);
+                        await nextIdle(80);
                         prepareSceneAnimations();
 
-                        // Run prioritized images (capped concurrency = 2) and sequential audio in background
+                        // Run prioritized images (concurrency = 3) and concurrent audio preload during opening rose animation
                         await Promise.all([
                             fontsPromise,
                             preloadAudioStaged(),
-                            runImageBatchWithLimit(imagePlan, 2)
+                            runImageBatchWithLimit(imagePlan, 3)
                         ]);
                     });
                 }
