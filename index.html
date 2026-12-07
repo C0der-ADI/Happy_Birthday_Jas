@@ -1781,7 +1781,7 @@
 
         .secret-letter-trigger {
             position: absolute;
-            left: max(18px, calc(50% - 186px));
+            left: max(12px, calc(50% - 310px));
             top: clamp(46px, 7.6dvh, 72px);
             z-index: 12;
             width: clamp(82px, 22.5vw, 100px);
@@ -1793,20 +1793,20 @@
             pointer-events: none;
             cursor: default;
             transform-origin: center center;
-            transform: scale(0.08) rotate(-14deg);
+            transform: scale(0.08) rotate(-20deg);
             -webkit-tap-highlight-color: transparent;
         }
 
         .secret-letter-trigger.visible {
             opacity: 1;
-            transform: scale(1) rotate(0deg);
+            transform: scale(1) rotate(-8deg);
             animation: secretLetterPopOut 0.52s cubic-bezier(0.22, 1.38, 0.36, 1) forwards;
         }
 
         @keyframes secretLetterPopOut {
             0% {
                 opacity: 0;
-                transform: scale(0.08) rotate(-14deg);
+                transform: scale(0.08) rotate(-20deg);
             }
 
             28% {
@@ -1815,16 +1815,16 @@
 
             62% {
                 opacity: 1;
-                transform: scale(1.14) rotate(3.5deg);
+                transform: scale(1.14) rotate(-3deg);
             }
 
             82% {
-                transform: scale(0.96) rotate(-1.5deg);
+                transform: scale(0.96) rotate(-9.5deg);
             }
 
             100% {
                 opacity: 1;
-                transform: scale(1) rotate(0deg);
+                transform: scale(1) rotate(-8deg);
             }
         }
 
@@ -1837,7 +1837,7 @@
             animation: none;
             opacity: 0;
             pointer-events: none;
-            transform: translate(18px, 16px) scale(1.16);
+            transform: translate(18px, 16px) scale(1.16) rotate(0deg);
             transition:
                 opacity 0.32s ease 0.16s,
                 transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
@@ -7576,7 +7576,7 @@
                ===================================================================== */
             const POSTGAME_LINES = [
                 { text: 'Oh... you actually won?', mood: 'disappointed' },
-                { text: 'I thought easy tasks would be harder for you.', mood: 'nonsense' },
+                { text: 'I thought easy tasks are harder for you.', mood: 'nonsense' },
                 { text: 'Here, take the key. No need to say thanks.', mood: 'suspicious' }
             ];
 
